@@ -33,7 +33,7 @@ const Footer = () => {
 
   const socials = [
     { label: "Facebook", icon: FacebookIcon, href: "#" },
-    { label: "WhatsApp", icon: MessageCircle, href: "https://wa.me/237655118623" },
+    { label: "WhatsApp", icon: MessageCircle, href:"https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information" },
   ];
 
   return (
@@ -179,7 +179,8 @@ const Footer = () => {
                     <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       WhatsApp
                     </span>
-                    <a href="https://wa.me/237655118623" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
+                    <a href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
+               className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
                       +237 655 11 86 23
                     </a>
                   </div>

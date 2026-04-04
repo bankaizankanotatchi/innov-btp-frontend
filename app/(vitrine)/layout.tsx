@@ -314,7 +314,7 @@ function Navbar() {
 
             {/* Desktop CTA */}
              <a
-              href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-immo2.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
+              href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
               className="whatsapp-btn hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-sm text-xs font-semibold uppercase transition-all duration-300 hover:-translate-y-0.5"
               style={{ letterSpacing: "0.12em" }}
             >

@@ -392,8 +392,8 @@ const Contact = () => {
               <div className="space-y-2 md:space-y-4">
                 <div className="flex items-center gap-4 group">
                   <a
-                    href="https://wa.me/237655118623?text=Bonjour%2C%20je%20viens%20du%20site%20INNOV-BTP%20et%20j%27aimerais%20avoir%20plus%20d%27informations"
-                    target="_blank"
+                   href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
+              target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 w-full group"
                   >
