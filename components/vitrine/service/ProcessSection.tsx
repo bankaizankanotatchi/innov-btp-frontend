@@ -110,8 +110,8 @@ const ProcessSection = () => {
             <div>
               {/* Tag */}
               <div className="p-fade-up p-d1 mb-5">
-                <span className="inline-block bg-[#F5C22A] text-[#0D1B2A] text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1">
-                  {"// NOTRE PROCESSUS"}
+                <span className="inline-block bg-[#F5C22A] text-[#0D1B2A] text-[12px] font-bold tracking-[0.2em] uppercase px-3 py-1">
+                  {"NOTRE PROCESSUS"}
                 </span>
               </div>
               <h2
@@ -162,7 +162,7 @@ const ProcessSection = () => {
                 </svg>
 
                 {/* Numéro étape */}
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5C22A] mb-3">
+                <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#F5C22A] mb-3">
                   Étape {String(step.step).padStart(2, "0")}
                 </p>
 

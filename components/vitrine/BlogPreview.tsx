@@ -115,7 +115,7 @@ export default function BlogPreview() {
         {/* Accent vert top */}
         <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: "#2EAA2E" }} />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-8 md:py-12">
 
           {/* ── En-tête ── */}
           <div className="bp-a1 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-12">
@@ -123,7 +123,7 @@ export default function BlogPreview() {
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-10" style={{ background: "#2EAA2E" }} />
                 <span
-                  className="text-[10px] font-black uppercase tracking-[0.3em]"
+                  className="text-[12px] font-black uppercase tracking-[0.3em]"
                   style={{ color: "#2EAA2E" }}
                 >
                   Blog & Actualités
@@ -191,11 +191,11 @@ export default function BlogPreview() {
               {/* Contenu */}
               <div className="p-7">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#2EAA2E" }}>
+                  <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: "#2EAA2E" }}>
                     {featured.date}
                   </span>
                   <span className="w-1 h-1 rounded-full bg-[#1A2B5F]/15" />
-                  <span className="text-[10px] text-[#0D1B2A]/40">{featured.readTime} de lecture</span>
+                  <span className="text-[12px] text-[#0D1B2A]/40">{featured.readTime} de lecture</span>
                 </div>
 
                 <h3
@@ -260,11 +260,11 @@ export default function BlogPreview() {
                   </div>
 
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase" style={{ color: "#2EAA2E" }}>
+                    <span className="text-[12px] font-bold uppercase" style={{ color: "#2EAA2E" }}>
                       {post.date}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-[#1A2B5F]/15" />
-                    <span className="text-[10px] text-[#0D1B2A]/40">{post.readTime}</span>
+                    <span className="text-[12px] text-[#0D1B2A]/40">{post.readTime}</span>
                   </div>
 
                   <h3
@@ -274,7 +274,7 @@ export default function BlogPreview() {
                     {post.title}
                   </h3>
 
-                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest" style={{ color: "#2EAA2E" }}>
+                  <div className="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest" style={{ color: "#2EAA2E" }}>
                     <span>Lire</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-2.5 h-2.5 side-arrow">
                       <path d="M3 8h10M8 3l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />

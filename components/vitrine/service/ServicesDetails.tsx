@@ -241,7 +241,7 @@ export default function ServicesDetailSection() {
           <div className="mb-12 md:mb-16">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-10" style={{ background: "#2EAA2E" }} />
-              <span className="text-[10px] font-black uppercase tracking-[0.28em]" style={{ color: "#2EAA2E" }}>
+              <span className="text-[12px] font-black uppercase tracking-[0.28em]" style={{ color: "#2EAA2E" }}>
                 Ce que nous faisons
               </span>
             </div>
@@ -289,7 +289,7 @@ export default function ServicesDetailSection() {
                       >
                         {s.titre}
                       </p>
-                      <p className="text-[10px] mt-0.5 truncate" style={{ color: i === actif ? "#2EAA2E" : "#94a3b8" }}>
+                      <p className="text-[12px] mt-0.5 truncate" style={{ color: i === actif ? "#2EAA2E" : "#94a3b8" }}>
                         {s.sousTitre}
                       </p>
                     </div>
@@ -316,7 +316,7 @@ export default function ServicesDetailSection() {
                   {service.icon}
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.25em] mb-1" style={{ color: "#F5C518" }}>
+                  <p className="text-[12px] font-black uppercase tracking-[0.25em] mb-1" style={{ color: "#F5C518" }}>
                     Service {String(service.id).padStart(2, "0")}
                   </p>
                   <h3 className="font-black text-[#0D1B2A] leading-tight"
@@ -337,7 +337,7 @@ export default function ServicesDetailSection() {
 
               {/* Points clés */}
               <div className="mb-10">
-                <p className="text-[10px] font-black uppercase tracking-[0.22em] mb-4" style={{ color: "#1A2B5F" }}>
+                <p className="text-[12px] font-black uppercase tracking-[0.22em] mb-4" style={{ color: "#1A2B5F" }}>
                   Points clés
                 </p>
                 <ul className="flex flex-col gap-3">
@@ -396,7 +396,7 @@ export default function ServicesDetailSection() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-black text-sm text-[#0D1B2A]">{s.titre}</p>
-                    <p className="text-[10px] mt-0.5" style={{ color: ouvert === i ? "#2EAA2E" : "#94a3b8" }}>
+                    <p className="text-[12px] mt-0.5" style={{ color: ouvert === i ? "#2EAA2E" : "#94a3b8" }}>
                       {s.sousTitre}
                     </p>
                   </div>

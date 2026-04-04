@@ -64,6 +64,16 @@ function MosaicCard({
           transform: hovered ? "scale(1.04)" : "scale(1)",
         }}
       />
+      {/* Texte — toujours visible en bas gauche */}
+      <div className="absolute bottom-0 left-0 p-5 z-10">
+        <h3
+          className="uppercase leading-tight text-md md:text-xs  text-white font-semibold"
+         
+        >
+          {titre}
+        </h3>
+      </div>
+
 
       {/* Overlay texte */}
       <div
@@ -84,21 +94,9 @@ function MosaicCard({
             transition: "width 0.4s ease 0.1s",
           }}
         />
-        <h3
-          className="font-black uppercase text-white leading-tight mb-2"
-          style={{
-            fontSize: "clamp(0.9rem, 1.6vw, 1.15rem)",
-            letterSpacing: "0.06em",
-            transform: hovered ? "translateY(0)" : "translateY(12px)",
-            transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.05s",
-          }}
-        >
-          {titre}
-        </h3>
         <p
-          className="text-white/80 leading-relaxed"
+          className="text-white leading-relaxed text-xm md:text-xs font-semibold"
           style={{
-            fontSize: "clamp(0.7rem, 1.1vw, 0.8rem)",
             transform: hovered ? "translateY(0)" : "translateY(12px)",
             transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.12s",
           }}
@@ -162,24 +160,23 @@ const Mission = () => {
         className={`bg-white overflow-hidden pb-16 md:pb-24 ${visible ? "ms-visible" : ""}`}
       >
         {/* ── HEADER ── */}
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-16 pb-12">
+        <div className="px-6 md:px-12 lg:px-16 pt-16 pb-12">
           <div className="flex flex-col gap-8">
             <h2
-              className="anim-2 font-black text-[#0D1B2A] uppercase leading-none tracking-tight"
-              style={{ fontSize: "clamp(1.8rem, 3.8vw, 3.2rem)" }}
+              className="anim-2 font-black text-[#0D1B2A] uppercase leading-none tracking-tight text-2xl md:text-5xl"
             >
               Des espaces fiables<br />construits avec expertise
 
             </h2>
 
-            <div className="anim-3 max-w-sm">
-              <p className="text-[13.5px] text-gray-500 leading-relaxed mb-5">
+            <div className="anim-3 max-w-lg">
+              <p className="text-[13.5px] md:text-[15px] text-gray-500 leading-relaxed mb-5">
                 INNOV-BTP SARL propose des solutions de construction innovantes et durables,
                 alliant équipes qualifiées et technologies modernes pour livrer des projets d&apos;excellence.
               </p>
               <Link href="/contact" className="cta-join">
                 <span className="text-[#F5C22A]">↗</span>
-                <span>Rejoignez-nous maintenant</span>
+                <span className="text-md md:text-lg font-semibold">Rejoignez-nous maintenant</span>
               </Link>
             </div>
           </div>

@@ -76,7 +76,7 @@ function ArticleCard({
 
         {/* Badge */}
         <span
-          className={`absolute top-4 left-4 text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full
+          className={`absolute top-4 left-4 text-[12px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full
             ${isAstuce ? "bg-[#F5C518] text-[#0F172A]" : "bg-[#2EAA2E] text-white"}`}
         >
           {article.badge}
@@ -94,7 +94,7 @@ function ArticleCard({
             <circle cx="8" cy="8" r="6" />
             <path d="M8 5v3l2 1.5" strokeLinecap="round" />
           </svg>
-          <span className="text-[10px] text-white font-medium">
+          <span className="text-[12px] text-white font-medium">
             {article.readTime}
           </span>
         </div>
@@ -282,7 +282,7 @@ export default function BlogPage() {
         {/* Contenu hero */}
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
           {/* Label */}
-          <div className="h-anim-2 flex items-center gap-3 mb-4">
+          <div className="h-anim-2 mt-8 flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-[#F5C518]" />
             <span className="gold-shimmer text-xs font-semibold uppercase tracking-[0.22em]">
               Construction & Expertise BTP
@@ -391,7 +391,7 @@ export default function BlogPage() {
             <div className="flex-1 h-px bg-linear-to-r from-transparent via-[#F5C518]/25 to-transparent" />
             <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#F5C518]/25 bg-white">
               <div className="w-1.5 h-1.5 rounded-full bg-[#F5C518]" />
-              <span className="text-[10px] text-gray-400 uppercase tracking-widest font-semibold">
+              <span className="text-[12px] text-gray-400 uppercase tracking-widest font-semibold">
                 Savoir-faire
               </span>
               <div className="w-1.5 h-1.5 rounded-full bg-[#2EAA2E]" />

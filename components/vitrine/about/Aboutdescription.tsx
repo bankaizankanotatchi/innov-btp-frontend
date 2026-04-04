@@ -67,7 +67,7 @@ const AboutDescription = () => {
             <div className="ad-logo flex items-center justify-center">
               <div className="relative w-55 h-55">
                 <Image
-                  src="/logo.png"
+                  src="/logo.svg"
                   alt="INNOV-BTP Logo"
                   fill
                   className="object-contain"

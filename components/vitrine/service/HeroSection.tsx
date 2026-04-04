@@ -140,7 +140,7 @@ const HeroSection = () => {
           content:"";
           position:absolute;
           inset:0;
-          background:#2EAA2E;
+          background:rgba(245,194,42,0.72);
           transform:scaleX(0);
           transform-origin:left;
           transition:transform .35s ease;

@@ -4,7 +4,8 @@ import HeroSection from '@/components/vitrine/HeroSection'
 import Mission from '@/components/vitrine/Mission'
 import Projet from '@/components/vitrine/Projet'
 import ServicesGridSection from '@/components/vitrine/ServicesGridSection'
-import SponsorsSection from '@/components/vitrine/Snopsors'
+import SponsorsSection from '@/components/vitrine/Snopsor'
+import Temoignages from '@/components/vitrine/Temoignages'
 import React from 'react'
 
 const HomePage = () => {
@@ -15,8 +16,9 @@ const HomePage = () => {
       <ServicesGridSection />
       <BlogPreview />
       <Projet />
+      <Temoignages /> 
       <SponsorsSection />
-      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20 mb-10 md:mb-20">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20 my-4 md:my-8 md:mb-20">
         <CTA />
       </div>
     </>

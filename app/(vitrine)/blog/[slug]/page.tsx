@@ -135,7 +135,7 @@ export default function ArticleDetailPage() {
             {/* Badge */}
             <div className="a2">
               <span
-                className={`inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full mb-4
+                className={`inline-block text-[12px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full mb-4
                   ${isAstuce ? "bg-[#D6AB23] text-[#0a1428]" : "bg-[#164D86] text-white"}`}
               >
                 {article.badge}
@@ -153,7 +153,7 @@ export default function ArticleDetailPage() {
             {/* Meta */}
             <div className="a4 flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#D6AB23] flex items-center justify-center text-[#0a1428] text-[10px] font-bold">
+                <div className="w-7 h-7 rounded-full bg-[#D6AB23] flex items-center justify-center text-[#0a1428] text-[12px] font-bold">
                   II
                 </div>
                 <span className="text-white/70 text-xs">{article.author}</span>
@@ -218,7 +218,7 @@ export default function ArticleDetailPage() {
                   </div>
                 </div>
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full
+                  className={`text-[12px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full
                     ${isAstuce ? "bg-[#D6AB23]/15 text-[#b8900f]" : "bg-[#164D86]/10 text-[#164D86]"}`}
                 >
                   {article.badge}
@@ -238,7 +238,7 @@ export default function ArticleDetailPage() {
                       </svg>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Précédent</p>
+                      <p className="text-[12px] text-gray-400 uppercase tracking-wider mb-0.5">Précédent</p>
                       <p className="text-xs font-semibold text-[#0a1428] leading-snug line-clamp-2 group-hover:text-[#164D86] transition-colors">
                         {prevArticle.title}
                       </p>
@@ -252,7 +252,7 @@ export default function ArticleDetailPage() {
                     className="nav-card flex items-center gap-3 p-4 rounded-xl border border-[#164D86]/10 bg-white shadow-sm group text-right justify-end sm:col-start-2"
                   >
                     <div className="min-w-0">
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Suivant</p>
+                      <p className="text-[12px] text-gray-400 uppercase tracking-wider mb-0.5">Suivant</p>
                       <p className="text-xs font-semibold text-[#0a1428] leading-snug line-clamp-2 group-hover:text-[#164D86] transition-colors">
                         {nextArticle.title}
                       </p>

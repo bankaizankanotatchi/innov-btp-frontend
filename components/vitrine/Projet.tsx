@@ -36,7 +36,7 @@ function ProjetCard({
   const [hovered, setHovered] = useState(false);
 
   return (
-    <div
+    <Link href="/projet"
       className="relative overflow-hidden cursor-pointer group"
       style={{ aspectRatio: "4/3" }}
       onMouseEnter={() => setHovered(true)}
@@ -100,7 +100,7 @@ function ProjetCard({
           <path d="M7 17L17 7M17 7H7M17 7v10" />
         </svg>
       </div>
-    </div>
+    </Link>
   );
 }
 

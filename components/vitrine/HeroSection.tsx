@@ -183,7 +183,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 fade-animate">
           <img
             src="/images/hero_acceuil.png"
-            alt="Innov-Immo luxury interior"
+            alt="Innov-Btpluxury interior"
             className="w-full h-full object-cover bg-kenburns"
             style={{
               transformOrigin: "center center",
@@ -220,8 +220,8 @@ const HeroSection = () => {
 
               {/* Headline */}
               <h1
-                className="hero-font text-animate-2 text-white leading-none mb-6"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)", fontWeight: 300, lineHeight: 1.0 }}
+                className="hero-font text-animate-2 text-white leading-none mb-6 text-2xl md:text-5xl"
+                style={{ fontWeight: 300, lineHeight: 1.0 }}
               >
                 SOLUTIONS DE CONSTRUCTION DE 
                 <br />
@@ -257,7 +257,7 @@ const HeroSection = () => {
                     letterSpacing: "0.15em",
                   }}
                 >
-                  <span>Découvrir nos services</span>
+                  <span>Qui somme nous?</span>
                 </Link>
               </div>
             </div>

@@ -429,7 +429,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Email</p>
-                    <p className="text-base font-semibold text-[#0d1b2e]">innovbtpsarl2019@gmail.com</p>
+                    <p className="text-base font-semibold text-[#0d1b2e]">contact@innov-btp.com</p>
                   </div>
                 </div>
 

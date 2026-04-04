@@ -1,7 +1,7 @@
 import { Phone, Mail, MessageCircle, ArrowRight } from "lucide-react";
 import Image from 'next/image';
 import Link from "next/link";
-import logo from "@/public/logo.png";
+import logo from "@/public/logo_white.svg";
 
 const FacebookIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -72,7 +72,7 @@ const Footer = () => {
             {/* Brand block */}
             <div className="lg:col-span-4">
               <div className="mb-4">
-                <span className="text-[10px] tracking-[0.35em] uppercase font-medium text-[rgba(77,184,72,0.7)]">
+                <span className="text-[12px] tracking-[0.35em] uppercase font-medium text-[rgba(77,184,72,0.7)]">
                   Eco-construction pour une Afrique émergente
                 </span>
               </div>
@@ -116,7 +116,7 @@ const Footer = () => {
 
             {/* Services */}
             <div className="lg:col-span-3">
-              <h4 className="text-[10px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
+              <h4 className="text-[12px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
                 Nos Services
               </h4>
               <ul className="space-y-2.5">
@@ -133,7 +133,7 @@ const Footer = () => {
 
             {/* Navigation */}
             <div className="lg:col-span-2">
-              <h4 className="text-[10px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
+              <h4 className="text-[12px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
                 Navigation
               </h4>
               <ul className="space-y-2.5">
@@ -150,7 +150,7 @@ const Footer = () => {
 
             {/* Contact */}
             <div className="lg:col-span-2">
-              <h4 className="text-[10px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
+              <h4 className="text-[12px] tracking-[0.28em] uppercase font-semibold mb-3 text-[#4DB848]">
                 Nous contacter
               </h4>
 
@@ -161,7 +161,7 @@ const Footer = () => {
                     <Phone size={13} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <span className="block text-[10px] tracking-widest uppercase mb-0.5 text-white/25">
+                    <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       Téléphone
                     </span>
                     <a href="tel:+237670359259" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
@@ -176,7 +176,7 @@ const Footer = () => {
                     <MessageCircle size={13} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <span className="block text-[10px] tracking-widest uppercase mb-0.5 text-white/25">
+                    <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       WhatsApp
                     </span>
                     <a href="https://wa.me/237655118623" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
@@ -191,11 +191,11 @@ const Footer = () => {
                     <Mail size={13} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <span className="block text-[10px] tracking-widest uppercase mb-0.5 text-white/25">
+                    <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       Email
                     </span>
-                    <a href="mailto:innovbtpsarl2019@gmail.com" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200 break-all">
-                      innovbtpsarl2019@gmail.com
+                    <a href="mailto:contact@innov-btp.com" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200 break-all">
+                      contact@innov-btp.com
                     </a>
                   </div>
                 </li>
@@ -209,7 +209,7 @@ const Footer = () => {
                     </svg>
                   </div>
                   <div>
-                    <span className="block text-[10px] tracking-widest uppercase mb-0.5 text-white/25">
+                    <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       Horaires
                     </span>
                     <span className="text-white/80 text-[13px] leading-[1.6]">

@@ -105,25 +105,6 @@ export default function HeroSection() {
             <span className="shimmer-gold">projet de construction</span>
           </h1>
 
-          {/* Séparateur or */}
-          <div
-            className="hero-line mb-3"
-            style={{
-              width: 72,
-              height: 2,
-              background: "linear-gradient(90deg, #F5C518, rgba(245,197,24,0.2))",
-              borderRadius: 2,
-            }}
-          />
-
-          {/* Sous-titre */}
-          <p
-            className="hero-sub text-white/80 leading-relaxed max-w-xl"
-            style={{ fontSize: "clamp(0.85rem, 1.2vw, 1rem)" }}
-          >
-            Que ce soit pour la construction de bâtiments, la rénovation, les travaux publics ou le conseil technique,
-            notre équipe INNOV-BTP vous accompagne avec professionnalisme, rigueur et transparence.
-          </p>
         </div>
       </div>
     </section>

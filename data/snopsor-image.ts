@@ -1,0 +1,18 @@
+export const sponsors = [
+  { name: "Sponsor 1", logo: "/sponsor/AFRILAND.svg" },
+  { name: "Sponsor 2", logo: "/sponsor/logo_immo.svg" },
+  { name: "Sponsor 3", logo: "/sponsor/COGENI.svg" },
+  { name: "Sponsor 4", logo: "/sponsor/longstar.svg" },
+  { name: "Sponsor 5", logo: "/sponsor/PROMETAL.svg" },
+  { name: "Sponsor 6", logo: "/sponsor/SONECOM.svg" },
+  { name: "Sponsor 7", logo: "/sponsor/sorepcosa.svg" },
+  { name: "Sponsor 8", logo: "/sponsor/STEPAPCASARL.svg" },
+  { name: "Sponsor 9", logo: "/sponsor/AFRILAND.svg" },
+  { name: "Sponsor 10", logo: "/sponsor/COGENI.svg" },
+  { name: "Sponsor 11", logo: "/sponsor/longstar.svg" },
+  { name: "Sponsor 12", logo: "/sponsor/PROMETAL.svg" },
+  { name: "Sponsor 13", logo: "/sponsor/SONECOM.svg" },
+  { name: "Sponsor 14", logo: "/sponsor/sorepcosa.svg" },
+  { name: "Sponsor 15", logo: "/sponsor/STEPAPCASARL.svg" },
+  { name: "Sponsor 16", logo: "/sponsor/logo_immo.svg" },
+];

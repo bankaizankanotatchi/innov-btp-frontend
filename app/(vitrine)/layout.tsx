@@ -282,7 +282,7 @@ function Navbar() {
             <Link href="/" className="flex items-center select-none">
               {/* Logo blanc (visible sur fond transparent) */}
               <Image 
-                src="/logo.png" 
+                src="/logo_white.svg" 
                 alt="logo" 
                 className="logo-white h-20 w-20 transition-all duration-300" 
                 height={100} 
@@ -290,7 +290,7 @@ function Navbar() {
               />
               {/* Logo sombre (visible sur fond blanc) */}
               <Image 
-                src="/logo.png" 
+                src="/logo.svg" 
                 alt="logo" 
                 className="logo-dark h-20 w-20 transition-all duration-300" 
                 height={100} 
@@ -366,7 +366,7 @@ function Navbar() {
         >
           <div className="flex items-center justify-between px-7" style={{ borderBottom: "1px solid rgba(22,77,134,0.07)" }}>
             <Link href="/" onClick={handleClose} className="flex items-center justify-center select-none">
-              <Image src="/logo.png" alt="logo" className="h-28 w-28" height={100} width={100} />
+              <Image src="/logo.svg" alt="logo" className="h-28 w-28" height={100} width={100} />
             </Link>
             <button
               onClick={handleClose}

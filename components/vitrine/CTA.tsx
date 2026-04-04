@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import logo from '@/public/logo.jpeg'
 
 const CTA = () => {
   return (
@@ -50,15 +49,15 @@ const CTA = () => {
           <div className="grid grid-cols-3 gap-4 pt-2">
             <div>
               <p className="text-xl md:text-2xl font-black text-[#F5C22A]">100%</p>
-              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mt-0.5">Satisfaction client</p>
+              <p className="text-[9px] md:text-[12px] text-white/40 uppercase tracking-widest mt-0.5">Satisfaction client</p>
             </div>
             <div className="border-x border-white/10 px-4">
               <p className="text-xl md:text-2xl font-black text-[#F5C22A]">+50</p>
-              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mt-0.5">Projets réalisés</p>
+              <p className="text-[9px] md:text-[12px] text-white/40 uppercase tracking-widest mt-0.5">Projets réalisés</p>
             </div>
             <div>
               <p className="text-xl md:text-2xl font-black text-[#F5C22A]">5+</p>
-              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mt-0.5">Ans d&apos;expérience</p>
+              <p className="text-[9px] md:text-[12px] text-white/40 uppercase tracking-widest mt-0.5">Ans d&apos;expérience</p>
             </div>
           </div>
         </div>
@@ -66,14 +65,7 @@ const CTA = () => {
         {/* ── DROITE ── */}
         <div className="shrink-0 flex flex-col items-center gap-4 w-full lg:w-auto">
 
-          {/* Logo */}
-          <Image
-            src={logo}
-            alt="INNOV-BTP"
-            width={80}
-            height={80}
-            className="rounded-xl opacity-90 mb-2"
-          />
+
 
           {/* Bouton principal */}
           <a

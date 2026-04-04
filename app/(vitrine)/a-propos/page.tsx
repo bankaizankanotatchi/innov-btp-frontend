@@ -3,7 +3,8 @@ import HeroSection from "@/components/vitrine/about/HeroSection";
 import Mission from "@/components/vitrine/about/Mission";
 import Vision from "@/components/vitrine/about/Vision";
 import Contact from "@/components/vitrine/Contact";
-import SponsorsSection from '@/components/vitrine/Snopsors'
+import SponsorsSection from "@/components/vitrine/Snopsor";
+import Temoignages from "@/components/vitrine/Temoignages";
 
 
 const Apropos = () => {
@@ -13,7 +14,8 @@ const Apropos = () => {
       <AboutDescription />
       <Mission />
       <Vision />
-      <SponsorsSection />
+      <Temoignages />
+       <SponsorsSection />
       <Contact />
     </>
   );
