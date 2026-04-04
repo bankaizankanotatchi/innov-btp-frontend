@@ -58,15 +58,29 @@ const Vision = () => {
           box-shadow: 0 24px 60px rgba(10,20,45,0.12);
         }
 
+        /* Le SVG couvre exactement la carte, stroke centré sur le bord */
         .vision-card .border-svg {
           position: absolute; inset: 0;
           width: 100%; height: 100%;
-          pointer-events: none; border-radius: 16px; overflow: visible;
+          pointer-events: none;
+          overflow: hidden; /* clip le stroke qui déborde vers l'extérieur */
+          border-radius: 16px;
         }
+        /*
+          viewBox 0 0 100 100, stroke-width 1.5 → demi-épaisseur = 0.75
+          offset = 0.75 pour que le stroke reste à l'intérieur
+          rx/ry calqués sur border-radius: 16px → 16/largeur*100
+          La carte fait environ 380px de large en desktop,
+          16px ≈ 4.2% → on utilise rx="4" ry="4" (valeur visuelle proche)
+        */
         .vision-card .border-svg rect {
-          fill: none; stroke: #2EAA2E; stroke-width: 2.5;
-          stroke-dasharray: 1000; stroke-dashoffset: 1000;
-          stroke-linecap: round; transition: stroke-dashoffset 0s;
+          fill: none;
+          stroke: #2EAA2E;
+          stroke-width: 0.75;
+          stroke-dasharray: 1000;
+          stroke-dashoffset: 1000;
+          stroke-linecap: round;
+          transition: stroke-dashoffset 0s;
         }
         .vision-card:hover .border-svg rect {
           stroke-dashoffset: 0;
@@ -137,8 +151,13 @@ const Vision = () => {
                 className={`v-fade-up ${index === 1 ? "v-delay-2" : ""} ${index === 2 ? "v-delay-3" : ""} vision-card flex h-full flex-col rounded-2xl bg-white p-8`}
                 style={{ border: "1px solid rgba(46,170,46,0.12)", boxShadow: "0 10px 30px rgba(0,0,0,0.03)" }}
               >
-                <svg className="border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1.25" y="1.25" width="97.5" height="97.5" rx="15" ry="15" />
+                <svg
+                  className="border-svg"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect x="0.75" y="0.75" width="98.5" height="98.5" rx="4" ry="4" />
                 </svg>
 
                 <h3 className="mb-3 text-xl font-semibold md:text-2xl" style={{ color: "#1A2B5F" }}>

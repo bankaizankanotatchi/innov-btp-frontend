@@ -58,7 +58,7 @@ export default function HeroSection() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(105deg, #1A2B5F 0%, rgba(46,170,46,0.65) 45%, rgba(26,43,95,0.45) 100%)",
+            "linear-gradient(105deg, #1A2B5F 0%, rgba(46,170,46,0.65) 35%, rgba(26,43,95,0.45) 100%)",
         }}
       />
       {/* Grain texture */}

@@ -61,20 +61,36 @@ const AboutDescription = () => {
           </p>
 
           {/* Logo + texte secondaire */}
-          <div className="ad-u2 grid items-center gap-10 md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
+          <div className="ad-u2 grid items-center gap-5 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr]">
 
-            {/* Logo */}
-            <div className="ad-logo flex items-center justify-center">
-              <div className="relative w-55 h-55">
-                <Image
-                  src="/logo.svg"
-                  alt="INNOV-BTP Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </div>
+{/* Logo */}
+<div className="ad-logo flex items-center justify-center">
+  <div className="relative w-70 h-87 overflow-hidden">
+    <Image
+      src="/pdg.jpeg"
+      alt="PDG INNOV-BTP SARL"
+      fill
+      className="object-contain w-full h-full"
+      priority
+    />
+    {/* Ombre du bas vers le texte */}
+    <div
+      className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
+      style={{
+        background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%)",
+      }}
+    />
+    {/* Nom en bas à gauche */}
+    <div className="absolute bottom-3 left-4 z-10">
+      <p className="text-white font-black text-sm leading-tight drop-shadow-md">
+        MOUAFFO KENGNE SERGES BLONDEL
+      </p>
+      <p className="text-white/90 text-[11px] font-medium mt-0.5">
+        PDG, INNOV-BTP SARL
+      </p>
+    </div>
+  </div>
+</div>
 
             {/* Texte secondaire */}
             <p className="text-[clamp(0.88rem,1.2vw,1.02rem)] font-medium text-[#1A2B5F] leading-relaxed text-justify">
