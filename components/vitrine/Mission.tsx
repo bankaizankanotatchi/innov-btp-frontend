@@ -67,8 +67,7 @@ function MosaicCard({
       {/* Texte — toujours visible en bas gauche */}
       <div className="absolute bottom-0 left-0 p-5 z-10">
         <h3
-          className="uppercase leading-tight text-md md:text-xs  text-white font-semibold"
-         
+          className="uppercase leading-tight text-md md:text-md  text-white font-semibold"
         >
           {titre}
         </h3>
@@ -95,7 +94,7 @@ function MosaicCard({
           }}
         />
         <p
-          className="text-white leading-relaxed text-xm md:text-xs font-semibold"
+          className="text-white leading-relaxed text-xm md:text-lg font-semibold"
           style={{
             transform: hovered ? "translateY(0)" : "translateY(12px)",
             transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.12s",
@@ -157,7 +156,7 @@ const Mission = () => {
 
       <section
         ref={sectionRef}
-        className={`bg-white overflow-hidden pb-16 md:pb-24 ${visible ? "ms-visible" : ""}`}
+        className={`bg-white overflow-hidden pb-16 md:pb-24 container mx-auto ${visible ? "ms-visible" : ""}`}
       >
         {/* ── HEADER ── */}
         <div className="px-6 md:px-12 lg:px-16 pt-16 pb-12">

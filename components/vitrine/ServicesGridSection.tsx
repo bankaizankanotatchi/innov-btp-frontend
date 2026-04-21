@@ -66,7 +66,6 @@ export default function ServicesSection() {
       className="relative w-full overflow-hidden bg-white"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
-
         {/* ── GAUCHE : texte ──────────────────────────────────────────────── */}
         <div className="flex flex-col justify-center px-8 md:px-16 lg:px-20 py-2 lg:py-12">
 
@@ -124,12 +123,12 @@ export default function ServicesSection() {
                 </svg>
               </div>
               <h3
-                className="font-black text-xs uppercase tracking-widest mb-2"
+                className="font-black text-lg uppercase tracking-widest mb-2"
                 style={{ color: '#1A2B5F', letterSpacing: '0.12em' }}
               >
                 EXCELLENCE QUALITÉ
               </h3>
-              <p className="text-sm text-gray-500 leading-relaxed">
+              <p className="text-md text-gray-500 leading-relaxed">
                 Chaque projet respecte les plus hauts standards de qualité et de précision de manière constante.
               </p>
             </div>
@@ -148,21 +147,22 @@ export default function ServicesSection() {
                 </svg>
               </div>
               <h3
-                className="font-black text-xs uppercase tracking-widest mb-2"
+                className="font-black text-lg uppercase tracking-widest mb-2"
                 style={{ color: '#1A2B5F', letterSpacing: '0.12em' }}
               >
                 PARTENARIAT DE CONFIANCE
               </h3>
-              <p className="text-sm text-gray-500 leading-relaxed">
+              <p className="text-md text-gray-500 leading-relaxed">
                 Nous accompagnons nos clients avec un service fiable et une communication claire à chaque étape.
               </p>
             </div>
 
+          
           </div>
         </div>
 
         {/* ── DROITE : image + carte stats ─────────────────────────────────── */}
-        <div className="relative min-h-[480px] lg:min-h-0">
+        <div className="relative min-h-120 lg:min-h-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/image_acceuil.png"
@@ -182,7 +182,7 @@ export default function ServicesSection() {
           {/* Carte statistique */}
           <div
             className="absolute bottom-8 left-8 p-8"
-            style={{ background: '#2EAA2E', width: '220px' }}
+            style={{ background: '#2EAA2E', width: '260px' }}
           >
             <div
               className="font-black text-white leading-none"
@@ -191,12 +191,12 @@ export default function ServicesSection() {
               5+
             </div>
             <div
-              className="font-black text-white text-xs uppercase tracking-widest mt-2"
+              className="font-black text-white text-lg uppercase tracking-widest mt-2"
               style={{ letterSpacing: '0.12em' }}
             >
               ANS D&apos;EXPÉRIENCE
             </div>
-            <p className="text-white/80 text-xs mt-3 leading-relaxed">
+            <p className="text-white/80 text-md mt-3 leading-relaxed">
               Des années d&apos;expertise au service de la construction innovante en Afrique.
             </p>
           </div>
