@@ -1,6 +1,6 @@
 "use client";
 import { toast } from "react-toastify";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +10,19 @@ const Contact = () => {
     number: "",
     ville: "",
   });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const productParam = params.get('product');
+      if (productParam) {
+        setFormData(prev => ({
+          ...prev,
+          message: `Bonjour, je souhaite obtenir un devis et plus d'informations concernant le produit suivant : "${productParam}".\n\nMerci de me recontacter.`
+        }));
+      }
+    }
+  }, []);
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [errors, setErrors] = useState({

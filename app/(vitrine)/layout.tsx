@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Projets", href: "/projet" },
+  { label: "Quincaillerie", href: "/quincaillerie" },
   { label: "Blog", href: "/blog" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
@@ -26,17 +27,18 @@ function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
 
+  const isProductDetailPage = pathname.startsWith("/quincaillerie/") && pathname !== "/quincaillerie";
+
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      // Navbar devient fixe avec fond blanc après 20px de scroll
-      setScrolled(y > 20);
-      // Bouton scroll-top apparaît après 400px
+      setScrolled(isProductDetailPage || y > 20);
       setShowScrollTop(y > 400);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname, isProductDetailPage]);
 
   useEffect(() => {
     if (!wasOpenRef.current) return;
@@ -94,6 +96,11 @@ function Navbar() {
           background: white;
           backdrop-filter: blur(10px);
           box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-wrapper.no-shadow {
+          box-shadow: none !important;
+          border-bottom: 1px solid rgba(22, 77, 134, 0.06) !important;
         }
 
         /* ── Nav links état normal (sur fond transparent) ── */
@@ -274,7 +281,7 @@ function Navbar() {
       `}</style>
 
       {/* ── NAVBAR ── */}
-      <header className={`navbar-wrapper ${scrolled ? "scrolled" : ""}`}>
+      <header className={`navbar-wrapper ${scrolled ? "scrolled" : ""} ${isProductDetailPage ? "no-shadow" : ""}`}>
         <div className="max-w-8xl mx-auto px-6 md:px-20">
           <div className="flex items-center justify-between">
 

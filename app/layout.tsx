@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Poppins } from "next/font/google";
 import ToastProvider from "@/providers/AppProvider";
-
+import { AuthProvider } from "@/providers/AuthProvider";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -31,8 +31,10 @@ export default function RootLayout({
         `}</style>
       </head>
       <body className={`${poppins.variable} font-(family-name:--font-poppins) antialiased`}>
-        {children}
-        <ToastProvider />
+        <AuthProvider>
+          {children}
+          <ToastProvider />
+        </AuthProvider>
       </body>
     </html>
   );
