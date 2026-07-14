@@ -1,3 +1,4 @@
+import { Metadata } from 'next'
 import BlogPreview from '@/components/vitrine/BlogPreview'
 import CTA from '@/components/vitrine/CTA'
 import HeroSection from '@/components/vitrine/HeroSection'
@@ -7,6 +8,16 @@ import ServicesGridSection from '@/components/vitrine/ServicesGridSection'
 import SponsorsSection from '@/components/vitrine/Snopsor'
 import Temoignages from '@/components/vitrine/Temoignages'
 import React from 'react'
+
+export const metadata: Metadata = {
+  title: "Accueil - Construction & Génie Civil au Cameroun",
+  description: "Découvrez Innov BTP Sarl, leader de la construction, du génie civil, de la rénovation et de la vente de matériel de quincaillerie professionnelle au Cameroun. Éco-construction et expertise de pointe.",
+  openGraph: {
+    title: "Innov BTP | Leader de la Construction et du Génie Civil au Cameroun",
+    description: "Découvrez nos chantiers de génie civil, notre expertise en éco-construction et notre boutique de quincaillerie professionnelle à Douala.",
+    url: "https://innov-btp.com",
+  }
+};
 
 const HomePage = () => {
   return (

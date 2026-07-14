@@ -9,6 +9,14 @@ const FacebookIcon = () => (
   </svg>
 );
 
+const InstagramIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
 const Footer = () => {
 
   const services = [
@@ -32,8 +40,9 @@ const Footer = () => {
   ];
 
   const socials = [
-    { label: "Facebook", icon: FacebookIcon, href: "#" },
-    { label: "WhatsApp", icon: MessageCircle, href:"https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information" },
+    { label: "Facebook", icon: FacebookIcon, href: "https://web.facebook.com/p/Innov-BTP-100063584620892/" },
+    { label: "Instagram", icon: InstagramIcon, href: "https://www.instagram.com/innov_btp_2019/" },
+    { label: "WhatsApp", icon: MessageCircle, href: "https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information" },
   ];
 
   return (
@@ -67,13 +76,13 @@ const Footer = () => {
         <div className="relative max-w-350 mx-auto px-4 lg:px-6 pt-12 pb-6">
 
           {/* ── MAIN GRID ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 mb-10">
 
             {/* Brand block */}
             <div className="lg:col-span-4">
               <div className="mb-4">
                 <span className="text-[12px] tracking-[0.35em] uppercase font-medium text-[rgba(77,184,72,0.7)]">
-                  Eco-construction pour une Afrique émergente
+                  Agence de construction
                 </span>
               </div>
 
@@ -102,6 +111,8 @@ const Footer = () => {
                   <a
                     key={label}
                     href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={label}
                     className="social-btn w-9 h-9 flex items-center justify-center rounded-[10px] border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.03)]"
                   >
@@ -111,8 +122,6 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Spacer */}
-            <div className="hidden lg:block lg:col-span-1" />
 
             {/* Services */}
             <div className="lg:col-span-3">
@@ -180,7 +189,7 @@ const Footer = () => {
                       WhatsApp
                     </span>
                     <a href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
-               className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
+                      className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
                       +237 655 11 86 23
                     </a>
                   </div>
@@ -223,7 +232,7 @@ const Footer = () => {
               {/* CTA */}
               <a
                 href="/contact"
-                className="mt-5 inline-flex items-center gap-2.5 px-5 py-2.5 text-[11px] font-bold tracking-[0.12em] uppercase rounded-[10px] text-white bg-[#2D7A2D] hover:bg-[#4DB848] shadow-[0_4px_16px_rgba(77,184,72,0.2)] transition-colors duration-200"
+                className="mt-5 inline-flex items-center gap-2 px-3 py-2.5 text-[11px] font-bold tracking-[0.12em] uppercase rounded-[10px] text-white bg-[#2D7A2D] hover:bg-[#4DB848] shadow-[0_4px_16px_rgba(77,184,72,0.2)] transition-colors duration-200"
               >
                 Prendre contact
                 <ArrowRight size={13} strokeWidth={2.2} />

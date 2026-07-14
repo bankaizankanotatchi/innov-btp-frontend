@@ -149,7 +149,7 @@ const Contact = () => {
         ville: "",
       });
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast.error("Une erreur est survenue. Veuillez réessayer plus tard.");
     } finally {
@@ -169,7 +169,7 @@ const Contact = () => {
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-90 h-90 rounded-full bg-[radial-gradient(circle,rgba(245,197,24,0.06),transparent_65%)]" />
 
       <div className="container relative z-10 mx-auto px-4 md:px-8 lg:px-12">
-        
+
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <div className="flex items-center justify-center gap-3 mb-4">
@@ -179,20 +179,10 @@ const Contact = () => {
             </span>
             <div className="w-8 h-0.5 bg-[#2EAA2E] rounded-sm" />
           </div>
-          <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0d1b2e] max-w-3xl mx-auto">
-            Discutons de votre{" "}
-            <span className="bg-linear-to-r from-[#2EAA2E] to-[#1F7A1F] bg-clip-text text-transparent">
-              projet de construction
-            </span>
-          </h2>
-          <p className="text-sm leading-[1.6] text-gray-500 max-w-2xl mx-auto mt-4">
-            Que ce soit pour une étude de faisabilité, la réalisation de travaux ou un aménagement,
-            notre équipe est là pour vous accompagner avec professionnalisme et rigueur.
-          </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
-          
+
           {/* Formulaire */}
           <div className="relative rounded-2xl bg-white p-4 md:p-6 border border-[#2EAA2E]/10 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_24px_60px_rgba(10,20,45,0.12)]">
             <form onSubmit={handleSubmit} className="space-y-2 md:space-y-4">
@@ -206,17 +196,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onFocus={() => handleFocus('name')}
                   onBlur={handleBlur}
-                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${
-                    errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
-                  }`}
+                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
+                    }`}
                 />
-                <label 
-                  htmlFor="name" 
-                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                    isLabelFloating('name')
+                <label
+                  htmlFor="name"
+                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${isLabelFloating('name')
                       ? 'top-2 text-xs text-[#2EAA2E] font-medium'
                       : 'top-1/2 -translate-y-1/2 text-sm text-gray-500'
-                  }`}
+                    }`}
                 >
                   Nom complet <span className="text-[#2EAA2E]">*</span>
                 </label>
@@ -235,17 +223,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onFocus={() => handleFocus('number')}
                   onBlur={handleBlur}
-                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${
-                    errors.number ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
-                  }`}
+                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${errors.number ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
+                    }`}
                 />
-                <label 
-                  htmlFor="number" 
-                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                    isLabelFloating('number')
+                <label
+                  htmlFor="number"
+                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${isLabelFloating('number')
                       ? 'top-2 text-xs text-[#2EAA2E] font-medium'
                       : 'top-1/2 -translate-y-1/2 text-sm text-gray-500'
-                  }`}
+                    }`}
                 >
                   Numéro téléphone <span className="text-[#2EAA2E]">*</span>
                 </label>
@@ -264,17 +250,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onFocus={() => handleFocus('email')}
                   onBlur={handleBlur}
-                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${
-                    errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
-                  }`}
+                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
+                    }`}
                 />
-                <label 
-                  htmlFor="email" 
-                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                    isLabelFloating('email')
+                <label
+                  htmlFor="email"
+                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${isLabelFloating('email')
                       ? 'top-2 text-xs text-[#2EAA2E] font-medium'
                       : 'top-1/2 -translate-y-1/2 text-sm text-gray-500'
-                  }`}
+                    }`}
                 >
                   Email <span className="text-[#2EAA2E]">*</span>
                 </label>
@@ -293,17 +277,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onFocus={() => handleFocus('ville')}
                   onBlur={handleBlur}
-                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${
-                    errors.ville ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
-                  }`}
+                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] ${errors.ville ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
+                    }`}
                 />
-                <label 
-                  htmlFor="ville" 
-                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                    isLabelFloating('ville')
+                <label
+                  htmlFor="ville"
+                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${isLabelFloating('ville')
                       ? 'top-2 text-xs text-[#2EAA2E] font-medium'
                       : 'top-1/2 -translate-y-1/2 text-sm text-gray-500'
-                  }`}
+                    }`}
                 >
                   Ville <span className="text-[#2EAA2E]">*</span>
                 </label>
@@ -322,17 +304,15 @@ const Contact = () => {
                   onFocus={() => handleFocus('message')}
                   onBlur={handleBlur}
                   rows={5}
-                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] resize-none ${
-                    errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
-                  }`}
+                  className={`w-full rounded-xl px-4 pt-6 pb-2 text-gray-700 text-base border transition-all duration-300 focus:outline-none focus:border-[#2EAA2E] focus:ring-2 focus:ring-[#2EAA2E]/20 hover:border-[#2EAA2E] resize-none ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#2EAA2E]/15'
+                    }`}
                 />
-                <label 
-                  htmlFor="message" 
-                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                    isLabelFloating('message')
+                <label
+                  htmlFor="message"
+                  className={`absolute left-4 transition-all duration-200 pointer-events-none ${isLabelFloating('message')
                       ? 'top-2 text-xs text-[#2EAA2E] font-medium'
                       : 'top-6 text-sm text-gray-500'
-                  }`}
+                    }`}
                 >
                   Votre message <span className="text-[#2EAA2E]">*</span>
                 </label>
@@ -405,14 +385,14 @@ const Contact = () => {
               <div className="space-y-2 md:space-y-4">
                 <div className="flex items-center gap-4 group">
                   <a
-                   href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
-              target="_blank"
+                    href="https://wa.me/237655118623?text=Salut%20je%20viens%20du%20site%20web%20innov-btp.com%20et%20j%27aimerai%20avoir%20plus%20d%27information"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 w-full group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-[#164D86]/10 flex items-center justify-center text-[#164D86] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#25D366] group-hover:text-white">
                       <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2c-5.35 0-9.71 4.34-9.716 9.69-.002 1.708.445 3.374 1.29 4.852L2.5 21.5l5.066-1.324c1.416.767 3.01 1.173 4.648 1.174h.004c5.35 0 9.71-4.34 9.716-9.69.003-2.587-1.003-5.019-2.89-6.906zM12.012 19.86h-.003c-1.446 0-2.86-.389-4.075-1.12l-.292-.174-3.013.788.804-2.937-.19-.302a7.96 7.96 0 0 1-1.224-4.25c.005-4.39 3.575-7.96 7.972-7.96 2.13 0 4.13.83 5.635 2.337a7.933 7.933 0 0 1 2.335 5.648c-.005 4.39-3.574 7.96-7.96 7.96zm4.36-5.952c-.24-.12-1.418-.7-1.638-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.012-.373-1.928-1.19-.712-.635-1.193-1.42-1.333-1.66-.14-.24-.015-.37.105-.49.108-.108.24-.282.36-.422.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.302-.74-1.782-.194-.47-.392-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.66 2.62 4.1 3.56.57.22.995.35 1.335.44.56.15 1.07.13 1.475.08.45-.06 1.38-.56 1.575-1.1.195-.54.195-1 .137-1.1-.058-.1-.22-.16-.46-.28z"/>
+                        <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2c-5.35 0-9.71 4.34-9.716 9.69-.002 1.708.445 3.374 1.29 4.852L2.5 21.5l5.066-1.324c1.416.767 3.01 1.173 4.648 1.174h.004c5.35 0 9.71-4.34 9.716-9.69.003-2.587-1.003-5.019-2.89-6.906zM12.012 19.86h-.003c-1.446 0-2.86-.389-4.075-1.12l-.292-.174-3.013.788.804-2.937-.19-.302a7.96 7.96 0 0 1-1.224-4.25c.005-4.39 3.575-7.96 7.972-7.96 2.13 0 4.13.83 5.635 2.337a7.933 7.933 0 0 1 2.335 5.648c-.005 4.39-3.574 7.96-7.96 7.96zm4.36-5.952c-.24-.12-1.418-.7-1.638-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.012-.373-1.928-1.19-.712-.635-1.193-1.42-1.333-1.66-.14-.24-.015-.37.105-.49.108-.108.24-.282.36-.422.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.302-.74-1.782-.194-.47-.392-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.66 2.62 4.1 3.56.57.22.995.35 1.335.44.56.15 1.07.13 1.475.08.45-.06 1.38-.56 1.575-1.1.195-.54.195-1 .137-1.1-.058-.1-.22-.16-.46-.28z" />
                       </svg>
                     </div>
                     <div>
@@ -463,7 +443,7 @@ const Contact = () => {
           </div>
         </div>
 
-         {/* ── CARTE GOOGLE MAPS ────────────────────────────────── */}
+        {/* ── CARTE GOOGLE MAPS ────────────────────────────────── */}
         <div className="max-w-6xl mx-auto mt-8 lg:mt-10">
           <div className="overflow-hidden rounded-2xl border border-[#164D86]/10 shadow-[0_10px_30px_rgba(0,0,0,0.06)]">
 

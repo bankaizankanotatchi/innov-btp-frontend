@@ -76,7 +76,12 @@ const HeroSection = () => {
           100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
         }
 
-        .bg-kenburns { animation: kenburns 18s ease-in-out infinite; }
+        .bg-kenburns {
+          animation: kenburns 18s ease-in-out infinite;
+          will-change: transform;
+          transform: translate3d(0, 0, 0);
+          backface-visibility: hidden;
+        }
 
         .text-animate-1 { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
         .text-animate-2 { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
@@ -223,7 +228,7 @@ const HeroSection = () => {
                 className="hero-font text-animate-2 text-white leading-none mb-6 text-2xl md:text-5xl"
                 style={{ fontWeight: 300, lineHeight: 1.0 }}
               >
-                SOLUTIONS DE CONSTRUCTION DE 
+                SOLUTIONS DE CONSTRUCTION DE
                 <br />
                 <span className="shimmer-text" style={{ fontWeight: 600 }}>
                   BÂTIMENTS.
@@ -248,9 +253,9 @@ const HeroSection = () => {
               </p>
 
               {/* CTA Buttons */}
-              <div  className="text-animate-4 flex flex-wrap items-center gap-4">
+              <div className="text-animate-4 flex flex-wrap items-center gap-4">
                 <Link
-                href="#ServicesGridSection"
+                  href="#ServicesGridSection"
                   className="cta-btn body-font text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-sm text-white cursor-pointer"
                   style={{
                     background: "#2EAA2E",
@@ -258,6 +263,16 @@ const HeroSection = () => {
                   }}
                 >
                   <span>Qui somme nous?</span>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="cta-outline-btn body-font text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-sm text-white cursor-pointer"
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.3)",
+                    letterSpacing: "0.15em",
+                  }}
+                >
+                  Nous contacter
                 </Link>
               </div>
             </div>
