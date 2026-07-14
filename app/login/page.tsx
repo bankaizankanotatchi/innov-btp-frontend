@@ -1,14 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
 import { Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react'
 import { toast } from "react-toastify";
 import Image from 'next/image'
 
-const LoginPage = () => {
+// Component that uses useSearchParams
+const LoginForm = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const redirect = searchParams.get('redirect') || '/dashboard'
@@ -64,11 +65,9 @@ const LoginPage = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-md bg-white p-8 rounded-md border border-slate-200">
         <div className="w-full mx-auto">
-
           <div className='flex items-center justify-center mb-4'>
             <Image src="/logo.svg" alt="logo" className='h-32 w-32' height={100} width={100} />
           </div>
-
         
           <p className="text-[1rem] font-light leading-none mb-6 text-center text-[#0f1e38]">
             Accédez à votre compte pour gérer votre plateforme
@@ -84,7 +83,6 @@ const LoginPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
-
             {/* Username */}
             <div className="space-y-2">
               <label className="block text-[11px] font-medium tracking-widest uppercase text-slate-800">
@@ -167,12 +165,26 @@ const LoginPage = () => {
                 {isLoading ? 'Connexion…' : 'Se connecter'}
               </span>
             </button>
-
           </form>
-
         </div>
       </div>
     </div>
+  )
+}
+
+// Main page component with Suspense
+const LoginPage = () => {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="flex items-center gap-2 text-slate-600">
+          <Loader2 className="animate-spin" size={24} />
+          <span>Chargement...</span>
+        </div>
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   )
 }
 
