@@ -13,8 +13,8 @@ function ProductImage({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {!loaded && (
-        <div className="absolute inset-0 bg-slate-100/70 flex items-center justify-center animate-pulse">
-          <div className="w-5 h-5 border-2 border-[#1A2B5F] border-t-transparent rounded-full animate-spin" />
+        <div className="absolute inset-0 bg-slate-50 flex items-center justify-center">
+          <ShoppingBag className="w-12 h-12 text-[#1A2B5F]/10 stroke-[1.2]" />
         </div>
       )}
       <img
@@ -362,7 +362,7 @@ export default function QuincailleriePageClient() {
                                 className="bg-[#1A2B5F] hover:bg-[#132047] text-white text-center font-bold py-2 px-1.5 sm:py-2.5 rounded-lg text-[10px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 transition-all duration-300 cursor-pointer active:scale-[0.98]"
                               >
                                 <FileText className="w-3.5 h-3.5 shrink-0" />
-                                Devis
+                                <span className="hidden sm:inline">Devis</span>
                               </Link>
 
                               {/* Bouton WhatsApp */}
@@ -373,7 +373,7 @@ export default function QuincailleriePageClient() {
                                 className="bg-[#2EAA2E] hover:bg-[#238323] text-white text-center font-bold py-2 px-1.5 sm:py-2.5 rounded-lg text-[10px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 transition-all duration-300 cursor-pointer active:scale-[0.98]"
                               >
                                 <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                                WhatsApp
+                                <span className="hidden sm:inline">WhatsApp</span>
                               </a>
                             </div>
                           </div>

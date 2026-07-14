@@ -135,8 +135,8 @@ export default function ProductDetailPageClient({ id }: { id: number }) {
                 {product.image_url ? (
                   <>
                     {!imageLoaded && (
-                      <div className="absolute inset-0 bg-slate-100 flex items-center justify-center animate-pulse">
-                        <div className="w-6 h-6 border-2 border-[#1A2B5F] border-t-transparent rounded-full animate-spin" />
+                      <div className="absolute inset-0 bg-slate-50 flex items-center justify-center">
+                        <ShoppingBag className="w-16 h-16 text-[#1A2B5F]/10 stroke-[1.2]" />
                       </div>
                     )}
                     <img

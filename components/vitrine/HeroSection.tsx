@@ -30,11 +30,7 @@ const HeroSection = () => {
     <>
       <style>{`
 
-        @keyframes kenburns {
-          0%   { transform: scale(1.08) translate(0%, 0%); }
-          50%  { transform: scale(1.14) translate(-1.5%, -1%); }
-          100% { transform: scale(1.08) translate(0%, 0%); }
-        }
+        /* Animation kenburns désactivée */
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(40px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -64,23 +60,11 @@ const HeroSection = () => {
           0%, 100% { transform: translateY(0); opacity: 1; }
           50%       { transform: translateY(8px); opacity: 0.4; }
         }
-        @keyframes gradientShift {
-          0%   { background-position: 0% 50%; }
-          50%  { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
         @keyframes particleDrift {
           0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
           33%  { transform: translateY(-30px) translateX(15px) scale(1.2); opacity: 1; }
           66%  { transform: translateY(-15px) translateX(-10px) scale(0.8); opacity: 0.4; }
           100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
-        }
-
-        .bg-kenburns {
-          animation: kenburns 18s ease-in-out infinite;
-          will-change: transform;
-          transform: translate3d(0, 0, 0);
-          backface-visibility: hidden;
         }
 
         .text-animate-1 { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both; }

@@ -16,13 +16,7 @@ export default function HeroSection() {
           0%   { background-position: -200% center; }
           100% { background-position:  200% center; }
         }
-        @keyframes kenburns {
-          0%   { transform: scale(1.06) translate(0%, 0%); }
-          50%  { transform: scale(1.11) translate(-1%, -0.8%); }
-          100% { transform: scale(1.06) translate(0%, 0%); }
-        }
-
-        .hero-img { animation: kenburns 18s ease-in-out infinite; }
+        /* Animation kenburns désactivée */
 
         .hero-badge  { animation: fadeLeft 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
         .hero-title  { animation: fadeUp  0.85s cubic-bezier(0.22,1,0.36,1) 0.30s both; }

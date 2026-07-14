@@ -29,11 +29,7 @@ const HeroSection = () => {
   return (
     <>
       <style>{`
-        @keyframes kenburns {
-          0%   { transform: scale(1.08) translate(0%, 0%); }
-          50%  { transform: scale(1.14) translate(-1.5%, -1%); }
-          100% { transform: scale(1.08) translate(0%, 0%); }
-        }
+        /* Animation kenburns désactivée */
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(40px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -79,7 +75,7 @@ const HeroSection = () => {
           to { width: 80px; }
         }
 
-        .bg-kenburns { animation: kenburns 18s ease-in-out infinite; }
+        /* .bg-kenburns animation désactivée */
 
         .text-animate-1 { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
         .text-animate-2 { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.45s both; }

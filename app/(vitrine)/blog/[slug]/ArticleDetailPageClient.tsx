@@ -39,17 +39,7 @@ export default function ArticleDetailPageClient({ slug }: { slug: string }) {
           0%   { background-position: -200% center; }
           100% { background-position: 200% center; }
         }
-        @keyframes kenburns {
-          0%   { transform: scale(1.05); }
-          50%  { transform: scale(1.09) translate(-0.8%, -0.5%); }
-          100% { transform: scale(1.05); }
-        }
-        @keyframes progressBar {
-          from { width: 0; }
-          to   { width: 100%; }
-        }
-
-        .hero-img  { animation: kenburns 18s ease-in-out infinite; }
+        /* Animation kenburns désactivée */
         .fade-bg   { animation: fadeIn 1.2s ease both; }
 
         .art-visible .a1 { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both; }

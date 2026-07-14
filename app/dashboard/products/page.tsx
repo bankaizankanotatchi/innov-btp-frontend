@@ -31,6 +31,9 @@ export default function ProductsManagement() {
     category_id: '' as string | number, image_url: '', is_active: true
   });
 
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string>('');
+
   const [uploadingImage, setUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -74,23 +77,18 @@ export default function ProductsManagement() {
     }
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setUploadingImage(true);
-    try {
-      const response = await productService.uploadImage(file);
-      setFormData(prev => ({ ...prev, image_url: response.image_url }));
-    } catch (error: any) {
-      toast.error(error.message || "Erreur de téléversement");
-    } finally {
-      setUploadingImage(false);
-    }
+    setImageFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleOpenAdd = () => {
     setEditingProduct(null);
     setFormData({ name: '', description: '', price: 0, stock: 0, category_id: categories[0]?.id || '', image_url: '', is_active: true });
+    setImageFile(null);
+    setPreviewUrl('');
     setModalOpen(true);
   };
 
@@ -102,6 +100,8 @@ export default function ProductsManagement() {
       category_id: product.category_id || '',
       image_url: product.image_url || '', is_active: product.is_active
     });
+    setImageFile(null);
+    setPreviewUrl(product.image_url || '');
     setModalOpen(true);
   };
 
@@ -110,13 +110,28 @@ export default function ProductsManagement() {
     if (!formData.name.trim()) { toast.error("Le nom est requis"); return; }
     setIsSubmitting(true);
     try {
+      let finalImageUrl = formData.image_url || null;
+      if (imageFile) {
+        setUploadingImage(true);
+        try {
+          const response = await productService.uploadImage(imageFile);
+          finalImageUrl = response.image_url;
+        } catch (uploadError: any) {
+          toast.error("Erreur lors du téléversement de l'image");
+          setIsSubmitting(false);
+          setUploadingImage(false);
+          return;
+        }
+        setUploadingImage(false);
+      }
+
       const payload = {
         name: formData.name.trim(),
         description: formData.description.trim() || null,
         price: Number(formData.price),
         stock: Number(formData.stock),
         category_id: formData.category_id ? Number(formData.category_id) : null,
-        image_url: formData.image_url || null,
+        image_url: finalImageUrl,
         is_active: formData.is_active
       };
       if (editingProduct) {
@@ -343,18 +358,18 @@ export default function ProductsManagement() {
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Image du produit</label>
                 <div className="flex items-center gap-4">
                   <div className="relative w-24 h-24 bg-slate-50 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center text-slate-400">
-                    {formData.image_url ? (
+                    {previewUrl ? (
                       <>
-                        <img src={formData.image_url} alt="Prévisualisation" onClick={() => setLightboxImage(formData.image_url)}
+                        <img src={previewUrl} alt="Prévisualisation" onClick={() => setLightboxImage(previewUrl)}
                           className="w-full h-full object-contain cursor-zoom-in hover:opacity-90 transition-opacity" />
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, image_url: '' }))}
+                        <button type="button" onClick={() => { setImageFile(null); setPreviewUrl(''); setFormData(prev => ({ ...prev, image_url: '' })); }}
                           className="absolute top-1 right-1 w-5 h-5 bg-rose-600 text-white rounded-full flex items-center justify-center hover:bg-rose-700">
                           <X className="w-3 h-3" />
                         </button>
                       </>
                     ) : uploadingImage ? <Loader2 className="w-6 h-6 animate-spin text-indigo-500" /> : <ImageIcon className="w-8 h-8 text-slate-300" />}
                   </div>
-                  {!formData.image_url && (
+                  {!previewUrl && (
                     <div className="flex-1">
                       <label className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition">
                         <Upload className="w-3.5 h-3.5" />
