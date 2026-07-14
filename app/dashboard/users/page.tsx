@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { userService } from '@/services/user';
 import { UserProfile } from '@/services/auth';
 import { toast } from 'react-toastify';
+import { clientCache } from '@/services/cache';
 import {
   Plus, Trash2, Users, Loader2, X, UserCheck, UserX,
   ShieldCheck, Search, Key, LayoutList, LayoutGrid, Mail, Shield
@@ -26,10 +27,17 @@ export default function UsersManagement() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const loadUsers = async () => {
-    setLoading(true);
+    const cachedUsers = clientCache.get<UserProfile[]>('users');
+    if (cachedUsers) {
+      setUsers(cachedUsers);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     try {
       const data = await userService.getUsers();
       setUsers(data);
+      clientCache.set('users', data);
     } catch (e) {
       toast.error("Impossible de récupérer la liste des utilisateurs");
     } finally {
@@ -54,6 +62,8 @@ export default function UsersManagement() {
       await userService.createUser({ email, password, full_name: fullName || null, role });
       toast.success("Utilisateur créé !");
       setModalOpen(false);
+      clientCache.invalidate('users');
+      clientCache.invalidate('dashboard-stats');
       loadUsers();
     } catch (error: any) {
       toast.error(error.message || "Erreur de création");
@@ -66,6 +76,8 @@ export default function UsersManagement() {
     try {
       await userService.updateUserStatus(id);
       toast.success("Statut mis à jour !");
+      clientCache.invalidate('users');
+      clientCache.invalidate('dashboard-stats');
       loadUsers();
     } catch (error: any) {
       toast.error(error.message || "Erreur de mise à jour");
@@ -77,6 +89,8 @@ export default function UsersManagement() {
       try {
         await userService.deleteUser(id);
         toast.success("Utilisateur supprimé");
+        clientCache.invalidate('users');
+        clientCache.invalidate('dashboard-stats');
         loadUsers();
       } catch (error: any) {
         toast.error(error.message || "Erreur lors de la suppression");
@@ -91,6 +105,7 @@ export default function UsersManagement() {
     try {
       await userService.updateUser(id, { password: newPass.trim() });
       toast.success("Mot de passe mis à jour !");
+      clientCache.invalidate('users');
       loadUsers();
     } catch (error: any) {
       toast.error(error.message || "Erreur de réinitialisation");
@@ -251,12 +266,12 @@ export default function UsersManagement() {
         </div>
       )}
 
-      {/* ── Modale d'ajout ── */}
+      {/* ── Modale d'ajout (Modal Sheet) ── */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div onClick={() => setModalOpen(false)} className="absolute inset-0 bg-slate-900/40 transition-opacity" />
-          <div className="relative bg-white w-full max-w-md rounded-2xl border border-slate-200 overflow-hidden z-10 animate-fade-in">
-            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+          <div onClick={() => setModalOpen(false)} className="absolute inset-0 bg-slate-900/40 transition-opacity duration-300" />
+          <div className="relative w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col z-10 animate-slide-left">
+            <div className="h-20 border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
               <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                 <Users className="w-4 h-4 text-indigo-500" />
                 Créer un compte d'accès
@@ -267,7 +282,7 @@ export default function UsersManagement() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Nom complet</label>
                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Jean Dupont..."
@@ -283,24 +298,25 @@ export default function UsersManagement() {
                 <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="•••••••• (Min 6 car.)" required
                   className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
-              <div className="flex gap-2 pt-4">
-                <button type="button" onClick={() => setModalOpen(false)}
-                  className="flex-1 py-2.5 px-4 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl text-xs transition">
-                  Annuler
-                </button>
-                <button type="submit" disabled={isSubmitting}
-                  className="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Création...</> : "Créer le compte"}
-                </button>
-              </div>
             </form>
+
+            <div className="h-20 border-t border-slate-200/80 px-6 flex items-center justify-end gap-3 shrink-0">
+              <button type="button" onClick={() => setModalOpen(false)}
+                className="py-2.5 px-4 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl text-xs transition">
+                Annuler
+              </button>
+              <button type="submit" onClick={handleSubmit} disabled={isSubmitting}
+                className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
+                {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Création...</> : "Créer le compte"}
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       <style>{`
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        .animate-fade-in { animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .animate-slide-left { animation: slideLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
       `}</style>
     </div>
   );

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
+import { clientCache } from '@/services/cache';
 import { Search, SlidersHorizontal, ArrowRight, Loader2, ShoppingBag, PhoneCall, FileText, X, Eye } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -46,9 +47,14 @@ export default function QuincailleriePage() {
   // Charger les catégories au démarrage
   useEffect(() => {
     async function fetchCategories() {
+      const cached = clientCache.get<Category[]>('categories');
+      if (cached) {
+        setCategories(cached);
+      }
       try {
         const cats = await categoryService.getCategories();
         setCategories(cats);
+        clientCache.set('categories', cats);
       } catch (e) {
         console.error("Erreur de chargement des catégories", e);
       }
@@ -59,7 +65,24 @@ export default function QuincailleriePage() {
   // Recharger les produits lorsque les filtres changent
   useEffect(() => {
     async function fetchProducts() {
-      setLoading(true);
+      const cacheKey = `products-${JSON.stringify({
+        page,
+        selectedCategory,
+        searchQuery,
+        minPrice,
+        maxPrice
+      })}`;
+      const cached = clientCache.get<any>(cacheKey);
+      
+      if (cached) {
+        setProducts(cached.items);
+        setTotalPages(cached.pages);
+        setTotalProducts(cached.total);
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
+
       try {
         const response = await productService.getProducts({
           page,
@@ -72,6 +95,7 @@ export default function QuincailleriePage() {
         setProducts(response.items);
         setTotalPages(response.pages);
         setTotalProducts(response.total);
+        clientCache.set(cacheKey, response);
       } catch (e) {
         console.error("Erreur de chargement des produits", e);
       } finally {
@@ -97,7 +121,7 @@ export default function QuincailleriePage() {
     <div className="bg-[#f8f9fa] min-h-screen pb-16">
 
       {/* ── HERO BANNER (Positioned behind header) ── */}
-      <div className="relative w-full h-[30vh] md:h-[40vh] overflow-hidden flex items-center justify-center">
+      <div className="relative w-full h-[40vh] md:h-[50vh] overflow-hidden flex items-center justify-center">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img

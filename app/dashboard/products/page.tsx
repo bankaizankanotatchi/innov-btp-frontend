@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
 import { toast } from 'react-toastify';
+import { clientCache } from '@/services/cache';
 import {
   Plus, Edit, Trash2, Upload, Search, X, Loader2,
   Image as ImageIcon, CheckCircle, XCircle, Eye,
@@ -35,7 +36,17 @@ export default function ProductsManagement() {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const loadData = async () => {
-    setLoading(true);
+    const cachedProducts = clientCache.get<Product[]>('admin-products');
+    const cachedCategories = clientCache.get<Category[]>('categories');
+    
+    if (cachedProducts && cachedCategories) {
+      setProducts(cachedProducts);
+      setCategories(cachedCategories);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
     try {
       const [prodList, catList] = await Promise.all([
         productService.getProductsAdmin(),
@@ -43,6 +54,8 @@ export default function ProductsManagement() {
       ]);
       setProducts(prodList);
       setCategories(catList);
+      clientCache.set('admin-products', prodList);
+      clientCache.set('categories', catList);
     } catch (e) {
       toast.error("Impossible de récupérer la liste des produits ou catégories");
     } finally {
@@ -114,6 +127,9 @@ export default function ProductsManagement() {
         toast.success("Produit créé !");
       }
       setModalOpen(false);
+      clientCache.invalidate('products-');
+      clientCache.invalidate('admin-products');
+      clientCache.invalidate('dashboard-stats');
       loadData();
     } catch (error: any) {
       toast.error(error.message || "Erreur lors de l'enregistrement");
@@ -127,6 +143,9 @@ export default function ProductsManagement() {
       try {
         await productService.deleteProduct(id);
         toast.success("Produit supprimé !");
+        clientCache.invalidate('products-');
+        clientCache.invalidate('admin-products');
+        clientCache.invalidate('dashboard-stats');
         loadData();
       } catch (error: any) {
         toast.error(error.message || "Erreur de suppression");

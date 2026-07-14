@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { productService } from '@/services/product';
 import { categoryService } from '@/services/category';
 import { userService } from '@/services/user';
+import { clientCache } from '@/services/cache';
 import {
   ShoppingBag,
   Layers,
@@ -31,6 +32,13 @@ export default function DashboardHome() {
 
   useEffect(() => {
     async function loadStats() {
+      const cached = clientCache.get('dashboard-stats');
+      if (cached) {
+        setStats(cached);
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
       try {
         const [products, categories, users] = await Promise.all([
           productService.getProductsAdmin(),
@@ -41,13 +49,19 @@ export default function DashboardHome() {
         const totalStock = products.reduce((acc, p) => acc + p.stock, 0);
         const valuation = products.reduce((acc, p) => acc + (p.price * p.stock), 0);
 
-        setStats({
+        const newStats = {
           productsCount: products.length,
           categoriesCount: categories.length,
           usersCount: users.length,
           stockValuation: valuation,
           totalStockItems: totalStock
-        });
+        };
+
+        setStats(newStats);
+        clientCache.set('dashboard-stats', newStats);
+        clientCache.set('admin-products', products);
+        clientCache.set('categories', categories);
+        clientCache.set('users', users);
       } catch (error) {
         console.error("Erreur lors de la récupération des statistiques du dashboard", error);
       } finally {
