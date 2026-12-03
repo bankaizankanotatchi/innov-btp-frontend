@@ -26,6 +26,7 @@ const Footer = () => {
     { label: "Accueil", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Projets", href: "/projet" },
+    { label: "Galerie", href: "/galerie" },
     { label: "Blog", href: "/blog" },
     { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
@@ -164,8 +165,8 @@ const Footer = () => {
                     <span className="block text-[12px] tracking-widest uppercase mb-0.5 text-white/25">
                       Téléphone
                     </span>
-                    <a href="tel:+237670359259" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
-                      +237 670 35 92 59
+                    <a href="tel:+237673649658" className="ftr-link text-white/80 text-[13px] leading-[1.6] hover:text-[#4DB848] transition-colors duration-200">
+                      +237 673 64 96 58
                     </a>
                   </div>
                 </li>
@@ -214,7 +215,7 @@ const Footer = () => {
                       Horaires
                     </span>
                     <span className="text-white/80 text-[13px] leading-[1.6]">
-                      Lun – Ven : 7h30 – 17h30
+                      Lun – Sam : 7h30 – 17h30
                     </span>
                   </div>
                 </li>

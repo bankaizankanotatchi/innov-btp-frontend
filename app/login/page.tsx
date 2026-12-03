@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
 import { Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react'
@@ -176,4 +176,10 @@ const LoginPage = () => {
   )
 }
 
-export default LoginPage
+export default function LoginPageWithSuspense() {
+  return (
+    <Suspense fallback={null}>
+      <LoginPage />
+    </Suspense>
+  )
+}

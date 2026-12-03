@@ -1,197 +1,203 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-interface GalerieImage {
+export interface GalerieItem {
+  key: string;
   src: string;
-  alt: string;
+  title: string;
   category: string;
+  description?: string | null;
+  project?: { id: number; name: string } | null;
 }
 
-const CATEGORIES = [
-  "Tous",
-  "Bâtiments résidentiels",
-  "Bâtiments commerciaux & industriels",
-  "Rénovation & réhabilitation",
-  "Voiries & réseaux divers",
-  "Ouvrages d'art",
-  "Aménagements extérieurs",
-];
-const images: GalerieImage[] = [
-  { src: "/images/blog_hero.png", alt: "Galerie", category: "Bâtiments résidentiels" },
-  { src: "/images/contact_hero.png", alt: "Galerie Immo", category: "Bâtiments résidentiels" },
-  { src: "/images/engagement_hero.png", alt: "Galerie Immo 1", category: "Bâtiments commerciaux & industriels" },
-  { src: "/images/hero_acceuil.png", alt: "Galerie Immo 2", category: "Bâtiments commerciaux & industriels" },
-  { src: "/images/image_acceuil.png", alt: "Galerie Immo 3", category: "Bâtiments commerciaux & industriels" },
+const ALL = "Tous";
 
-  { src: "/images/image_acceuil1.png", alt: "Immo 1", category: "Rénovation & réhabilitation" },
-  { src: "/images/image_acceuil2.png", alt: "Immo 2", category: "Rénovation & réhabilitation" },
-  { src: "/images/image_acceuil3.png", alt: "Immo 3", category: "Rénovation & réhabilitation" },
-  { src: "/images/image_acceuil4.png", alt: "Immo 4", category: "Voiries & réseaux divers" },
+export default function GalerieGrid({
+  items,
+  showFilters = true,
+  emptyMessage = "La galerie sera bientôt alimentée.",
+}: {
+  items: GalerieItem[];
+  showFilters?: boolean;
+  emptyMessage?: string;
+}) {
+  const [activeCategory, setActiveCategory] = useState(ALL);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  { src: "/images/projet_hero.png", alt: "Terrain 1", category: "Voiries & réseaux divers" },
-  { src: "/images/projet.png", alt: "Terrain 2", category: "Voiries & réseaux divers" },
-  { src: "/images/projet2.png", alt: "Terrain 3", category: "Voiries & réseaux divers" },
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const it of items) counts.set(it.category, (counts.get(it.category) ?? 0) + 1);
+    return [[ALL, items.length] as const, ...Array.from(counts.entries())];
+  }, [items]);
 
-  { src: "/images/projet3.png", alt: "Engin 1", category: "Ouvrages d'art" },
-  { src: "/images/projet4.png", alt: "Engin 2", category: "Ouvrages d'art" },
-  { src: "/images/projet5.png", alt: "Engin 3", category: "Ouvrages d'art" },
+  const filtered = useMemo(
+    () => (activeCategory === ALL ? items : items.filter((i) => i.category === activeCategory)),
+    [items, activeCategory]
+  );
 
-  { src: "/images/projet6.png", alt: "Voiture 1", category: "Aménagements extérieurs" },
-  { src: "/images/service_hero.png", alt: "Voiture 2", category: "Aménagements extérieurs" },
-];
+  const current = lightboxIndex !== null ? filtered[lightboxIndex] : null;
 
-export default function GalerieGrid() {
-  const [activeCategory, setActiveCategory] = useState("Tous");
-  const [lightbox, setLightbox] = useState<GalerieImage | null>(null);
+  const step = useCallback(
+    (dir: 1 | -1) =>
+      setLightboxIndex((i) => (i === null ? i : (i + dir + filtered.length) % filtered.length)),
+    [filtered.length]
+  );
 
-  const filtered = useMemo(() => {
-    if (activeCategory === "Tous") return images;
-    return images.filter((img) => img.category === activeCategory);
-  }, [activeCategory]);
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIndex, step]);
 
-  const count = (cat: string) => {
-    if (cat === "Tous") return images.length;
-    return images.filter((i) => i.category === cat).length;
-  };
+  if (items.length === 0) {
+    return (
+      <section className="bg-white py-24">
+        <p className="text-center text-gray-500 text-sm max-w-md mx-auto px-6">{emptyMessage}</p>
+      </section>
+    );
+  }
 
   return (
-    <section className="bg-white min-h-screen">
-
+    <section className="bg-white">
       <div className="mx-auto max-w-450 p-4">
-
-        {/* FILTRES */}
-
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
-
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition ${
-                activeCategory === cat
-                  ? "bg-[#164D86] text-white"
-                  : "border border-gray-200 text-gray-500 hover:border-[#164D86]"
-              }`}
-            >
-              {cat} ({count(cat)})
-            </button>
-          ))}
-
-        </div>
-
-        {/* GRID PINTEREST */}
+        {showFilters && categories.length > 2 && (
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {categories.map(([cat, count]) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition ${
+                  activeCategory === cat
+                    ? "bg-[#164D86] text-white"
+                    : "border border-gray-200 text-gray-500 hover:border-[#164D86]"
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            ))}
+          </div>
+        )}
 
         <AnimatePresence mode="wait">
-
           <motion.div
             key={activeCategory}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="
-              columns-1
-              sm:columns-2
-              lg:columns-3
-              xl:columns-4
-              gap-4
-            "
+            transition={{ duration: 0.3 }}
+            className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4"
           >
-
-            {filtered.map((image, index) => (
-
+            {filtered.map((item, index) => (
               <motion.div
-                key={image.src}
-                className="mb-4 cursor-pointer break-inside-avoid"
-                initial={{ opacity: 0, y: 30 }}
+                key={item.key}
+                className="mb-4 break-inside-avoid"
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.03 }}
-                onClick={() => setLightbox(image)}
+                transition={{ delay: Math.min(index, 12) * 0.03 }}
               >
-
                 <div className="relative overflow-hidden rounded-lg shadow-xl group">
-
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={900}
-                    height={700}
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                  {/* overlay */}
-
-                  <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition">
-
-                    <div className="absolute bottom-0 p-4">
-
-                      <span className="text-xs text-yellow-400 uppercase">
-                        {image.category}
-                      </span>
-
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(index)}
+                    className="block w-full cursor-zoom-in"
+                    aria-label={`Agrandir : ${item.title}`}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.title}
+                      width={900}
+                      height={700}
+                      sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition">
+                      <div className="absolute bottom-0 p-4 text-left">
+                        <span className="block text-xs text-yellow-400 uppercase">{item.category}</span>
+                        <span className="block text-sm text-white font-semibold">{item.title}</span>
+                      </div>
                     </div>
+                  </button>
 
-                  </div>
-
+                  {item.project && (
+                    <Link
+                      href={`/projet/${item.project.id}`}
+                      className="absolute top-3 left-3 max-w-[85%] truncate text-[11px] font-bold uppercase tracking-wide bg-[#F5C22A] text-[#0D1B2A] px-2.5 py-1 rounded-full shadow hover:bg-white transition-colors"
+                      title={`Voir le projet ${item.project.name}`}
+                    >
+                      {item.project.name}
+                    </Link>
+                  )}
                 </div>
-
               </motion.div>
-
             ))}
-
           </motion.div>
-
         </AnimatePresence>
-
       </div>
 
-      {/* LIGHTBOX FULLSCREEN */}
-
       <AnimatePresence>
-
-        {lightbox && (
-
+        {current && (
           <motion.div
             className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
+            onClick={() => setLightboxIndex(null)}
+            role="dialog"
+            aria-modal="true"
           >
-
             <motion.div
               className="relative max-w-6xl w-full"
-              initial={{ scale: 0.9 }}
+              initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
+              exit={{ scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
             >
-
               <Image
-                src={lightbox.src}
-                alt={lightbox.alt}
+                src={current.src}
+                alt={current.title}
                 width={1600}
                 height={1200}
-                className="w-full h-auto rounded-lg"
+                sizes="100vw"
+                className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
               />
+              <div className="mt-3 text-white">
+                <p className="font-semibold">{current.title}</p>
+                {current.description && <p className="text-sm text-white/70">{current.description}</p>}
+                {current.project && (
+                  <Link href={`/projet/${current.project.id}`} className="text-sm text-[#F5C22A] underline underline-offset-4">
+                    Voir le projet « {current.project.name} »
+                  </Link>
+                )}
+              </div>
 
-              <button
-                className="absolute top-4 right-4 text-white text-3xl"
-                onClick={() => setLightbox(null)}
-              >
+              <button className="absolute -top-2 right-0 text-white text-3xl p-2" onClick={() => setLightboxIndex(null)} aria-label="Fermer">
                 ✕
               </button>
-
+              {filtered.length > 1 && (
+                <>
+                  <button onClick={() => step(-1)} aria-label="Photo précédente"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl">
+                    ‹
+                  </button>
+                  <button onClick={() => step(1)} aria-label="Photo suivante"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl">
+                    ›
+                  </button>
+                </>
+              )}
             </motion.div>
-
           </motion.div>
-
         )}
-
       </AnimatePresence>
-
     </section>
   );
 }

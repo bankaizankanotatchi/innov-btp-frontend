@@ -1,6 +1,16 @@
 import Image from "next/image";
 
-export default function HeroSection() {
+export default function HeroSection({
+  highlight = "Galerie",
+  title = "Notre",
+  subtitle = "de réalisations de projets.",
+  image = "/images/projet_hero.png",
+}: {
+  highlight?: string;
+  title?: string;
+  subtitle?: string;
+  image?: string;
+}) {
   return (
     <section className="relative w-full overflow-hidden h-[30vh]  md:h-[40vh]">
       <style>{`
@@ -42,8 +52,8 @@ export default function HeroSection() {
       {/* Image de fond */}
       <div className="absolute inset-0 overflow-hidden">
         <Image
-          src="/images/projet_hero.png"
-          alt="Galerie des réalisations Innov-Immo"
+          src={image}
+          alt={`${title} ${highlight}`}
           fill
           priority
           className="object-cover hero-img"
@@ -97,7 +107,7 @@ export default function HeroSection() {
               fontWeight: 700,
             }}
           >
-            Notre <span className="shimmer-gold">Galerie</span>
+            {title} <span className="shimmer-gold">{highlight}</span>
             <br />
             <span
               className="text-white"
@@ -106,7 +116,7 @@ export default function HeroSection() {
                 fontSize: "clamp(1.3rem, 2.6vw, 2.8rem)",
               }}
             >
-              de réalisations de projets.
+              {subtitle}
             </span>
           </h1>
         </div>

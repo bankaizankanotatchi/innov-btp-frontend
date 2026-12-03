@@ -3,56 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import img1 from "@/public/images/image_acceuil1.png";
-import img2 from "@/public/images/image_acceuil2.png";
-import img3 from "@/public/images/image_acceuil3.png";
-import img4 from "@/public/images/image_acceuil4.png";
-import img5 from "@/public/images/image_acceuil.png";
-import img6 from "@/public/images/hero_acceuil.png";
-import { StaticImageData } from "next/image";
+import type { Project } from "@/services/project";
 
-const projets: {
-  src: StaticImageData;
-  categorie: string;
-  titre: string;
-}[] = [
-  { src: img1, categorie: "Génie Civil", titre: "Immeuble Résidentiel Bonapriso" },
-  { src: img2, categorie: "Construction", titre: "Complexe Bureaux Akwa" },
-  { src: img3, categorie: "Réhabilitation", titre: "Rénovation Bâtiment Logpom" },
-  { src: img4, categorie: "Aménagement", titre: "Centre Commercial Makepe" },
-  { src: img5, categorie: "Conception", titre: "Villa Duplex Benoué" },
-  { src: img6, categorie: "Travaux Publics", titre: "Route & VRD Bonabéri" },
-];
-
-function ProjetCard({
-  src,
-  categorie,
-  titre,
-}: {
-  src: StaticImageData;
-  categorie: string;
-  titre: string;
-}) {
+export function ProjetCard({ projet }: { projet: Project }) {
+  const src = projet.images[0]?.image_url;
+  const categorie = projet.client_name || projet.location || "Projet réalisé";
+  const titre = projet.name;
   const [hovered, setHovered] = useState(false);
 
   return (
-    <Link href="/projet"
+    <Link href={`/projet/${projet.id}`}
       className="relative overflow-hidden cursor-pointer group"
       style={{ aspectRatio: "4/3" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* Image */}
+      {src ? (
       <Image
         src={src}
         alt={titre}
         fill
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         className="object-cover"
         style={{
           transform: hovered ? "scale(1.06)" : "scale(1)",
           transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1)",
         }}
       />
+      ) : (
+        <div className="absolute inset-0 bg-[#0D1B2A]" />
+      )}
+
+      {/* Dégradé de lisibilité */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent" />
 
       {/* Overlay au survol */}
       <div
@@ -104,7 +88,7 @@ function ProjetCard({
   );
 }
 
-const Projet = () => {
+const Projet = ({ projets }: { projets: Project[] }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -116,6 +100,8 @@ const Projet = () => {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  if (projets.length === 0) return null;
 
   return (
     <>
@@ -164,7 +150,7 @@ const Projet = () => {
           {/* ── GRILLE 3×2 ── */}
           <div className="pj-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {projets.map((p) => (
-              <ProjetCard key={p.titre} {...p} />
+              <ProjetCard key={p.id} projet={p} />
             ))}
           </div>
 
