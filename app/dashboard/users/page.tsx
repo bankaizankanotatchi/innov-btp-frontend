@@ -216,7 +216,7 @@ export default function UsersManagement() {
                     <td className="px-6 py-4 text-center">
                       {u.role === 'admin'
                         ? <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase tracking-wide border border-indigo-100"><ShieldCheck className="w-3 h-3" />Admin</span>
-                        : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase tracking-wide">User</span>}
+                        : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase tracking-wide">Éditeur</span>}
                     </td>
                     <td className="px-6 py-4 text-center">
                       {u.is_active
@@ -252,7 +252,7 @@ export default function UsersManagement() {
               <div className="flex items-center gap-2">
                 {u.role === 'admin'
                   ? <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase border border-indigo-100"><ShieldCheck className="w-3 h-3" />Admin</span>
-                  : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase"><Shield className="w-3 h-3" />User</span>}
+                  : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase"><Shield className="w-3 h-3" />Éditeur</span>}
                 {u.is_active
                   ? <span className="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-100">Actif</span>
                   : <span className="text-[10px] text-red-600 bg-red-50 px-2 py-0.5 rounded font-semibold border border-red-100">Bloqué</span>}
@@ -282,7 +282,7 @@ export default function UsersManagement() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
+            <form id="user-create-form" onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Nom complet</label>
                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Jean Dupont..."
@@ -295,9 +295,26 @@ export default function UsersManagement() {
               </div>
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Mot de passe *</label>
-                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="•••••••• (Min 6 car.)" required
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="•••••••• (Min 6 car.)" required minLength={6} autoComplete="new-password"
                   className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
+              <fieldset className="space-y-1.5">
+                <legend className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Rôle *</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { value: 'user', label: 'Éditeur', hint: 'Gère le contenu et répond aux messages' },
+                    { value: 'admin', label: 'Administrateur', hint: 'Tout, y compris comptes et historique' },
+                  ].map((r) => (
+                    <label key={r.value}
+                      className={`cursor-pointer rounded-xl border p-3 transition ${role === r.value ? 'border-indigo-500 bg-indigo-50/60 ring-1 ring-indigo-500' : 'border-slate-200 bg-slate-50 hover:border-slate-300'}`}>
+                      <input type="radio" name="role" value={r.value} checked={role === r.value}
+                        onChange={() => setRole(r.value)} className="sr-only" />
+                      <span className="block text-xs font-bold text-slate-900">{r.label}</span>
+                      <span className="block text-[10px] text-slate-500 mt-0.5 leading-snug">{r.hint}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </form>
 
             <div className="h-20 border-t border-slate-200/80 px-6 flex items-center justify-end gap-3 shrink-0">
@@ -305,7 +322,7 @@ export default function UsersManagement() {
                 className="py-2.5 px-4 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl text-xs transition">
                 Annuler
               </button>
-              <button type="submit" onClick={handleSubmit} disabled={isSubmitting}
+              <button type="submit" form="user-create-form" disabled={isSubmitting}
                 className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
                 {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Création...</> : "Créer le compte"}
               </button>

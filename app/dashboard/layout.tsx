@@ -37,7 +37,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [newPassword, setNewPassword] = React.useState('');
   const [updatingProfile, setUpdatingProfile] = React.useState(false);
   const [profileError, setProfileError] = React.useState<string | null>(null);
-  const unreadMessages = useUnreadMessages(!!user && user.role === 'admin');
+  const unreadMessages = useUnreadMessages(!!user);
 
   const menuItems = [
     { label: "Vue d'ensemble", href: "/dashboard", icon: LayoutDashboard },
@@ -46,9 +46,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { label: "Catégories", href: "/dashboard/categories", icon: Layers },
     { label: "Projets", href: "/dashboard/projects", icon: Briefcase },
     { label: "Galerie", href: "/dashboard/gallery", icon: Images },
-    { label: "Historique", href: "/dashboard/history", icon: History },
-    { label: "Utilisateurs", href: "/dashboard/users", icon: Users },
-  ];
+    { label: "Historique", href: "/dashboard/history", icon: History, adminOnly: true },
+    { label: "Utilisateurs", href: "/dashboard/users", icon: Users, adminOnly: true },
+  ].filter((item) => !item.adminOnly || user?.role === 'admin');
 
   if (loading) {
     return (
@@ -189,7 +189,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline-block text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
-              {user.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
+              {user.role === 'admin' ? 'Administrateur' : 'Éditeur'}
             </span>
 
             {/* User Profile Dropdown Menu */}

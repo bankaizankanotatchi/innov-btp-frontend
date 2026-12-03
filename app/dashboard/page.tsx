@@ -43,7 +43,7 @@ export default function DashboardHome() {
         const [products, categories, users] = await Promise.all([
           productService.getProductsAdmin(),
           categoryService.getCategories(),
-          userService.getUsers()
+          user?.role === 'admin' ? userService.getUsers() : Promise.resolve([])
         ]);
 
         const totalStock = products.reduce((acc, p) => acc + p.stock, 0);
@@ -113,7 +113,7 @@ export default function DashboardHome() {
       color: "bg-amber-500",
       link: "/dashboard/products"
     },
-  ];
+  ].filter((card) => card.link !== '/dashboard/users' || user?.role === 'admin');
 
   return (
     <div className="space-y-8">
@@ -205,6 +205,7 @@ export default function DashboardHome() {
               </div>
             </Link>
 
+{user?.role === 'admin' && (
             <Link
               href="/dashboard/users"
               className="p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200/40 text-left transition flex flex-col justify-between h-28"
@@ -215,6 +216,7 @@ export default function DashboardHome() {
                 <span className="text-[10px] text-slate-400 mt-0.5 block">Modifier les accès d'équipe</span>
               </div>
             </Link>
+            )}
 
             <div
               className="p-4 bg-emerald-50 rounded-xl border border-emerald-100 text-left flex flex-col justify-between h-28"

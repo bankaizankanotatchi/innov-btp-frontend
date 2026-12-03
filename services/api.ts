@@ -16,6 +16,36 @@ class ApiError extends Error {
   }
 }
 
+const FIELD_LABELS: Record<string, string> = {
+  email: 'Email',
+  password: 'Mot de passe',
+  full_name: 'Nom complet',
+  role: 'Rôle',
+  name: 'Nom',
+  title: 'Intitulé',
+};
+
+/** FastAPI renvoie `detail` en texte (400/403/404) ou en liste d'erreurs (422). */
+function formatDetail(detail: unknown): string | null {
+  if (!detail) return null;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((d: { loc?: unknown[]; msg?: string; type?: string }) => {
+        const field = Array.isArray(d?.loc) ? String(d.loc[d.loc.length - 1]) : '';
+        const label = FIELD_LABELS[field] ?? field;
+        let msg = d?.msg ?? 'valeur invalide';
+        if (d?.type === 'value_error' && field === 'email') msg = 'adresse invalide';
+        else if (d?.type === 'string_too_short') msg = 'trop court';
+        else if (d?.type === 'missing') msg = 'obligatoire';
+        else if (d?.type === 'string_pattern_mismatch') msg = 'valeur non autorisée';
+        return label ? `${label} : ${msg}` : msg;
+      })
+      .join(' · ');
+  }
+  return null;
+}
+
 let isRefreshing = false;
 let refreshSubscribers: ((token: string) => void)[] = [];
 
@@ -87,7 +117,7 @@ export async function apiFetch(path: string, options: ApiRequestOptions = {}): P
         // pas de JSON dans la réponse d'erreur
       }
       throw new ApiError(
-        info?.detail || 'Une erreur est survenue lors de la requête API',
+        formatDetail(info?.detail) || 'Une erreur est survenue lors de la requête API',
         response.status,
         info
       );
