@@ -12,8 +12,8 @@ import Pagination from '@/components/ui/Pagination';
 const EMPTY_FORM = { image_url: '', title: '', description: '', category_id: '' as string | number };
 
 const inputClass =
-  'w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold';
-const labelClass = 'text-[10px] font-bold text-slate-500 uppercase tracking-wide';
+  'w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold';
+const labelClass = 'text-[10px] font-semibold text-slate-500';
 
 export default function GalleryManagement() {
   const [data, setData] = useState<PaginatedPhotos | null>(null);
@@ -115,7 +115,7 @@ export default function GalleryManagement() {
           id="cat-filter"
           value={categoryId ?? ''}
           onChange={(e) => { setCategoryId(e.target.value ? Number(e.target.value) : null); setPage(1); }}
-          className="bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl py-2.5 pl-3 pr-8 text-xs font-semibold text-slate-700 outline-none md:w-64"
+          className="bg-slate-50 border border-slate-200 focus:border-brand-500 rounded-xl py-2.5 pl-3 pr-8 text-xs font-semibold text-slate-700 outline-none md:w-64"
         >
           <option value="">Toutes les catégories</option>
           {categories.map((c) => (
@@ -133,7 +133,7 @@ export default function GalleryManagement() {
             <Tag className="w-4 h-4" /> Catégories
           </Link>
           <button onClick={openAdd}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
             <Plus className="w-4 h-4" /> Ajouter une photo
           </button>
         </div>
@@ -150,7 +150,7 @@ export default function GalleryManagement() {
             : 'Ajoutez vos premières photos : biens, terrains, chantiers ou locaux. Elles apparaîtront sur la page Galerie du site.'}
           action={
             <button onClick={openAdd}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-5 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer">
+              className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 px-5 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer">
               <Plus className="w-4 h-4" /> Ajouter une photo
             </button>
           }
@@ -160,22 +160,22 @@ export default function GalleryManagement() {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
           {photos.map((p) => (
-            <div key={p.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:border-indigo-200 transition">
+            <div key={p.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:border-brand-200 transition">
               <div className="aspect-square bg-slate-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.image_url} alt={p.title ?? ''} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="p-3 flex-1 flex flex-col gap-1">
-                <p className={`text-xs line-clamp-1 ${p.title ? 'font-bold text-slate-900' : 'italic text-slate-500'}`}>
+                <p className={`text-xs line-clamp-1 ${p.title ? 'font-semibold text-slate-900' : 'italic text-slate-500'}`}>
                   {p.title || 'Sans intitulé'}
                 </p>
-                <span className="self-start text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
+                <span className="self-start text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
                   {p.category?.name || 'Sans catégorie'}
                 </span>
                 {p.description && <p className="text-[10px] text-slate-500 line-clamp-2">{p.description}</p>}
                 <div className="flex items-center gap-1 pt-2 mt-auto border-t border-slate-100">
                   <button onClick={() => openEdit(p)}
-                    className="flex-1 py-1.5 text-[10px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
+                    className="flex-1 py-1.5 text-[10px] font-semibold bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
                     <Edit className="w-3 h-3" /> Modifier
                   </button>
                   <button onClick={() => handleDelete(p)} title="Supprimer" aria-label="Supprimer la photo"
@@ -197,7 +197,7 @@ export default function GalleryManagement() {
           <div onClick={() => setModalOpen(false)} className="absolute inset-0 bg-slate-900/40" />
           <div className="relative w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col z-10 animate-slide-left">
             <div className="h-20 border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
-              <h3 className="font-bold text-slate-900 text-base">{editing ? 'Modifier la photo' : 'Ajouter une photo'}</h3>
+              <h3 className="font-semibold text-slate-900 text-base">{editing ? 'Modifier la photo' : 'Ajouter une photo'}</h3>
               <button onClick={() => setModalOpen(false)} aria-label="Fermer"
                 className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                 <X className="w-5 h-5" />
@@ -223,7 +223,7 @@ export default function GalleryManagement() {
                 </select>
                 {categories.length === 0 && (
                   <p className="text-[10px] text-slate-500">
-                    Aucune catégorie : <Link href="/dashboard/gallery-categories" className="text-indigo-600 font-semibold">créez-en une</Link>.
+                    Aucune catégorie : <Link href="/dashboard/gallery-categories" className="text-brand-600 font-semibold">créez-en une</Link>.
                   </p>
                 )}
               </div>
@@ -239,7 +239,7 @@ export default function GalleryManagement() {
                 Annuler
               </button>
               <button type="submit" onClick={handleSubmit} disabled={isSubmitting}
-                className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
+                className="py-2.5 px-5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
                 {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Enregistrement...</> : 'Enregistrer'}
               </button>
             </div>

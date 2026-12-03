@@ -225,12 +225,12 @@ export default function MessagesPage() {
                         active ? 'bg-slate-100' : 'hover:bg-slate-50'
                       }`}
                     >
-                      <span className={`w-11 h-11 rounded-full flex items-center justify-center text-[13px] font-bold shrink-0 ${avatarTone(m.email)}`}>
+                      <span className={`w-11 h-11 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0 ${avatarTone(m.email)}`}>
                         {initials(m.name)}
                       </span>
                       <span className="flex-1 min-w-0">
                         <span className="flex items-baseline gap-2">
-                          <span className={`truncate text-[14px] ${unread ? 'font-bold text-slate-900' : 'font-medium text-slate-800'}`}>
+                          <span className={`truncate text-[14px] ${unread ? 'font-semibold text-slate-900' : 'font-medium text-slate-800'}`}>
                             {m.name}
                           </span>
                           <span className={`ml-auto text-[11px] shrink-0 tabular-nums ${unread ? 'text-emerald-600 font-semibold' : 'text-slate-500'}`}>
@@ -240,7 +240,7 @@ export default function MessagesPage() {
                         <span className="flex items-center gap-2 mt-0.5">
                           {last.mine && <CheckCheck className="w-3.5 h-3.5 text-sky-500 shrink-0" aria-label="Répondu" />}
                           {m.kind === 'devis' && (
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 rounded px-1.5 py-px shrink-0">Devis</span>
+                            <span className="text-[10px] font-semibold text-amber-800 bg-amber-100 rounded px-1.5 py-px shrink-0">Devis</span>
                           )}
                           <span className={`truncate text-[13px] ${unread ? 'text-slate-800 font-medium' : 'text-slate-500'}`}>
                             {last.text}
@@ -285,7 +285,7 @@ export default function MessagesPage() {
               <button onClick={() => setSelectedId(null)} className="md:hidden p-1.5 -ml-1 rounded-lg hover:bg-slate-100" aria-label="Retour à la liste">
                 <ArrowLeft className="w-5 h-5 text-slate-600" />
               </button>
-              <span className={`w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-bold shrink-0 ${avatarTone(selected.email)}`}>
+              <span className={`w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0 ${avatarTone(selected.email)}`}>
                 {initials(selected.name)}
               </span>
               <div className="min-w-0 flex-1">

@@ -124,7 +124,7 @@ export default function UsersManagement() {
   const pagedUsers = filteredUsers.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   const UserAvatar = ({ user }: { user: UserProfile }) => (
-    <div className="w-9 h-9 rounded-full bg-slate-800 text-indigo-400 flex items-center justify-center font-bold text-sm uppercase shrink-0">
+    <div className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100 flex items-center justify-center font-semibold text-sm uppercase shrink-0">
       {user.full_name?.substring(0, 2) || user.email.substring(0, 2)}
     </div>
   );
@@ -158,22 +158,22 @@ export default function UsersManagement() {
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher par nom ou email..." value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
           {/* Toggle vue */}
           <div className="flex items-center bg-slate-100 rounded-xl p-1 gap-0.5">
             <button onClick={() => setViewMode('table')} title="Vue tableau"
-              className={`p-2 rounded-lg transition ${viewMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
+              className={`p-2 rounded-lg transition ${viewMode === 'table' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
               <LayoutList className="w-4 h-4" />
             </button>
             <button onClick={() => setViewMode('card')} title="Vue carte"
-              className={`p-2 rounded-lg transition ${viewMode === 'card' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
+              className={`p-2 rounded-lg transition ${viewMode === 'card' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
               <LayoutGrid className="w-4 h-4" />
             </button>
           </div>
           <button onClick={handleOpenAdd}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">Ajouter un compte</span>
             <span className="sm:hidden">Ajouter</span>
@@ -184,13 +184,13 @@ export default function UsersManagement() {
       {/* ── Contenu ── */}
       {loading ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-500 mb-4" />
+          <Loader2 className="w-8 h-8 animate-spin text-brand-500 mb-4" />
           <p className="text-xs font-semibold text-slate-400">Chargement des comptes...</p>
         </div>
       ) : filteredUsers.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
           <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <h4 className="font-bold text-slate-800 text-sm">Aucun utilisateur</h4>
+          <h4 className="font-semibold text-slate-800 text-sm">Aucun utilisateur</h4>
           <p className="text-xs text-slate-500 mt-1">
             {searchQuery ? "Aucun compte ne correspond." : "Ajoutez des utilisateurs à votre équipe."}
           </p>
@@ -200,7 +200,7 @@ export default function UsersManagement() {
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs text-slate-600">
-              <thead className="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
+              <thead className="bg-slate-50 text-[10px] font-semibold text-slate-400 border-b border-slate-100">
                 <tr>
                   <th className="px-6 py-4">Nom complet</th>
                   <th className="px-6 py-4">Email</th>
@@ -215,14 +215,14 @@ export default function UsersManagement() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={u} />
-                        <span className="font-bold text-slate-900 text-sm">{u.full_name || 'Non spécifié'}</span>
+                        <span className="font-semibold text-slate-900 text-sm">{u.full_name || 'Non spécifié'}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-slate-500 font-semibold">{u.email}</td>
                     <td className="px-6 py-4 text-center">
                       {u.role === 'admin'
-                        ? <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase tracking-wide border border-indigo-100"><ShieldCheck className="w-3 h-3" />Admin</span>
-                        : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase tracking-wide">Éditeur</span>}
+                        ? <span className="inline-flex items-center gap-1 bg-brand-50 text-brand-700 px-2 py-0.5 rounded font-semibold text-[11px] border border-brand-100"><ShieldCheck className="w-3 h-3" />Admin</span>
+                        : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold text-[11px]">Éditeur</span>}
                     </td>
                     <td className="px-6 py-4 text-center">
                       {u.is_active
@@ -242,12 +242,12 @@ export default function UsersManagement() {
         /* ── VUE CARTE ── */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {pagedUsers.map((u) => (
-            <div key={u.id} className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col gap-3 hover:border-indigo-200 transition-all">
+            <div key={u.id} className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col gap-3 hover:border-brand-200 transition-all">
               {/* En-tête carte */}
               <div className="flex items-center gap-3">
                 <UserAvatar user={u} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-slate-900 text-sm truncate">{u.full_name || 'Non spécifié'}</p>
+                  <p className="font-semibold text-slate-900 text-sm truncate">{u.full_name || 'Non spécifié'}</p>
                   <div className="flex items-center gap-1 mt-0.5">
                     <Mail className="w-3 h-3 text-slate-400 shrink-0" />
                     <p className="text-[11px] text-slate-500 truncate">{u.email}</p>
@@ -257,8 +257,8 @@ export default function UsersManagement() {
               {/* Badges */}
               <div className="flex items-center gap-2">
                 {u.role === 'admin'
-                  ? <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase border border-indigo-100"><ShieldCheck className="w-3 h-3" />Admin</span>
-                  : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[9px] uppercase"><Shield className="w-3 h-3" />Éditeur</span>}
+                  ? <span className="inline-flex items-center gap-1 bg-brand-50 text-brand-700 px-2 py-0.5 rounded font-medium text-[11px] border border-brand-100"><ShieldCheck className="w-3 h-3" />Admin</span>
+                  : <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium text-[11px]"><Shield className="w-3 h-3" />Éditeur</span>}
                 {u.is_active
                   ? <span className="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-100">Actif</span>
                   : <span className="text-[10px] text-red-600 bg-red-50 px-2 py-0.5 rounded font-semibold border border-red-100">Bloqué</span>}
@@ -287,8 +287,8 @@ export default function UsersManagement() {
           <div onClick={() => setModalOpen(false)} className="absolute inset-0 bg-slate-900/40 transition-opacity duration-300" />
           <div className="relative w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col z-10 animate-slide-left">
             <div className="h-20 border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
-              <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                <Users className="w-4 h-4 text-indigo-500" />
+              <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2">
+                <Users className="w-4 h-4 text-brand-500" />
                 Créer un compte d'accès
               </h3>
               <button onClick={() => setModalOpen(false)}
@@ -299,32 +299,32 @@ export default function UsersManagement() {
 
             <form id="user-create-form" onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Nom complet</label>
+                <label className="text-[10px] font-semibold text-slate-400">Nom complet</label>
                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Jean Dupont..."
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Email *</label>
+                <label className="text-[10px] font-semibold text-slate-400">Email *</label>
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jean@innovbtp.com" required
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Mot de passe *</label>
+                <label className="text-[10px] font-semibold text-slate-400">Mot de passe *</label>
                 <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="•••••••• (Min 6 car.)" required minLength={6} autoComplete="new-password"
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
               <fieldset className="space-y-1.5">
-                <legend className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Rôle *</legend>
+                <legend className="text-[10px] font-semibold text-slate-400">Rôle *</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { value: 'user', label: 'Éditeur', hint: 'Gère le contenu et répond aux messages' },
                     { value: 'admin', label: 'Administrateur', hint: 'Tout, y compris comptes et historique' },
                   ].map((r) => (
                     <label key={r.value}
-                      className={`cursor-pointer rounded-xl border p-3 transition ${role === r.value ? 'border-indigo-500 bg-indigo-50/60 ring-1 ring-indigo-500' : 'border-slate-200 bg-slate-50 hover:border-slate-300'}`}>
+                      className={`cursor-pointer rounded-xl border p-3 transition ${role === r.value ? 'border-brand-500 bg-brand-50/60 ring-1 ring-brand-500' : 'border-slate-200 bg-slate-50 hover:border-slate-300'}`}>
                       <input type="radio" name="role" value={r.value} checked={role === r.value}
                         onChange={() => setRole(r.value)} className="sr-only" />
-                      <span className="block text-xs font-bold text-slate-900">{r.label}</span>
+                      <span className="block text-xs font-semibold text-slate-900">{r.label}</span>
                       <span className="block text-[10px] text-slate-500 mt-0.5 leading-snug">{r.hint}</span>
                     </label>
                   ))}
@@ -338,7 +338,7 @@ export default function UsersManagement() {
                 Annuler
               </button>
               <button type="submit" form="user-create-form" disabled={isSubmitting}
-                className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
+                className="py-2.5 px-5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
                 {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Création...</> : "Créer le compte"}
               </button>
             </div>

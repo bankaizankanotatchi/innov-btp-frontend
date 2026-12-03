@@ -54,9 +54,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-400">
-        <Loader2 className="w-10 h-10 animate-spin text-indigo-500 mb-4" />
-        <p className="text-sm font-semibold">Chargement de votre espace...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-brand-950 text-slate-300">
+        <Loader2 className="w-6 h-6 animate-spin text-brass-500 mb-3" strokeWidth={1.75} />
+        <p className="text-sm">Chargement de votre espace</p>
       </div>
     );
   }
@@ -97,7 +97,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="h-screen bg-slate-50 flex overflow-hidden">
+    <div className="h-screen bg-[#f5f6f8] flex overflow-hidden">
 
       {/* Sidebar - Mobile Toggle overlay */}
       {sidebarOpen && (
@@ -108,13 +108,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
 
       {/* Sidebar Container */}
-      <aside className={`fixed inset-y-0 left-0 w-64 bg-slate-900 text-white z-50 transform lg:transform-none lg:static lg:h-full transition-transform duration-300 flex flex-col justify-start border-r border-slate-800 shrink-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      <aside className={`fixed inset-y-0 left-0 w-64 bg-brand-950 text-white z-50 transform lg:transform-none lg:static lg:h-full transition-transform duration-300 flex flex-col justify-between shrink-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}>
         <div>
           {/* Logo & Header avec padding vertical supplémentaire */}
-          <div className="h-24 flex items-center justify-center px-6 border-b border-slate-800/60 relative py-4">
-            <Link href="/dashboard" className="flex items-center justify-center py-2">
-              <Image src="/logo_white.svg" alt="Logo Innov-BTP" width={105} height={35} className="object-contain" />
+          <div className="h-20 flex items-center px-6 border-b border-white/[0.06] relative">
+            <Link href="/dashboard" className="flex items-center gap-3">
+              <Image src="/logo_white.svg" alt="Innov-BTP" width={84} height={28} className="object-contain" />
+              <span className="text-[11px] text-slate-400 leading-tight border-l border-white/10 pl-3">Espace<br />équipe</span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -125,7 +126,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1">
+          <nav className="px-3 py-5 space-y-0.5" aria-label="Navigation du dashboard">
             {menuItems.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -134,16 +135,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   key={item.href}
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-150 ${active
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative flex items-center gap-2.5 h-9 px-3 rounded-lg text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brass-500 ${active
+                    ? 'bg-white/[0.08] text-white'
+                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100'
                     }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  {active && <span aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-brass-500" />}
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   {item.label}
                   {item.href === '/dashboard/messages' && unreadMessages > 0 && (
                     <span
-                      className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold leading-5 text-center tabular-nums"
+                      className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-medium leading-5 text-center tabular-nums"
                       aria-label={`${unreadMessages} message(s) non lu(s)`}
                     >
                       {unreadMessages > 99 ? '99+' : unreadMessages}
@@ -154,12 +157,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             })}
           </nav>
         </div>
+
+        <div className="px-3 pb-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 h-9 px-3 rounded-lg text-[13px] text-slate-400 hover:bg-white/[0.04] hover:text-slate-100 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+            Voir le site
+          </Link>
+        </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Top Navbar */}
-        <header className="h-20 bg-white border-b border-slate-200/80 flex items-center justify-between px-6 lg:px-10 shrink-0 sticky top-0 z-30">
+        <header className="h-16 bg-white border-b border-slate-900/[0.07] flex items-center justify-between px-6 lg:px-8 shrink-0 sticky top-0 z-30">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -167,38 +180,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden lg:flex items-center gap-3">
-              {(() => {
-                const currentItem = menuItems.find(m => m.href === pathname);
-                const Icon = currentItem?.icon;
-                return Icon ? (
-                  <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-indigo-600" />
-                  </div>
-                ) : null;
-              })()}
-              <h2 className="text-lg font-bold text-slate-800">
-                {menuItems.find(m => m.href === pathname)?.label || "Administration"}
-              </h2>
-            </div>
-            {/* Mobile : titre seul */}
-            <div className="lg:hidden">
-              <h2 className="text-lg font-bold text-slate-800">
-                {menuItems.find(m => m.href === pathname)?.label || "Administration"}
-              </h2>
-            </div>
+            <h1 className="text-[15px] font-semibold text-slate-900">
+              {menuItems.find(m => m.href === pathname)?.label || "Administration"}
+            </h1>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-block text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
-              {user.role === 'admin' ? 'Administrateur' : 'Éditeur'}
-            </span>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block text-right leading-tight">
+              <p className="text-[13px] font-medium text-slate-900">{user.full_name || user.email}</p>
+              <p className="text-[11px] text-slate-500">{user.role === 'admin' ? 'Administrateur' : 'Éditeur'}</p>
+            </div>
 
             {/* User Profile Dropdown Menu */}
             <div className="relative">
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="w-10 h-10 rounded-full bg-slate-800 text-indigo-400 flex items-center justify-center font-bold text-sm uppercase cursor-pointer border border-slate-700 hover:bg-slate-700 transition-colors focus:outline-none"
+                aria-label="Mon compte"
+                className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100 flex items-center justify-center font-medium text-[13px] uppercase cursor-pointer hover:bg-brand-100 transition-colors focus-visible:outline-2 focus-visible:outline-brand-600"
               >
                 {user.full_name?.substring(0, 2) || user.email.substring(0, 2)}
               </button>
@@ -256,8 +254,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </header>
 
         {/* Content Body */}
-        <main className="flex-1 p-6 lg:p-10 overflow-y-auto max-w-7xl w-full mx-auto">
+        <main className="flex-1 overflow-y-auto">
+          <div className="max-w-[1400px] w-full mx-auto p-6 lg:p-8">
           {children}
+          </div>
         </main>
       </div>
 
@@ -267,7 +267,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md overflow-hidden shadow-xl animate-in zoom-in-95 duration-200">
             {/* Entête */}
             <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wide">Modifier mon profil</h3>
+              <h3 className="font-semibold text-slate-800 text-xs">Modifier mon profil</h3>
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(false)}
@@ -287,40 +287,40 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
               {/* Email (Non modifiable) */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Adresse Email</label>
+                <label className="text-[10px] font-semibold text-slate-400">Adresse Email</label>
                 <input
                   type="text"
                   value={user.email}
                   disabled
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs text-slate-500 font-semibold cursor-not-allowed"
                 />
-                <p className="text-[9px] text-slate-400 font-medium">L'adresse e-mail ne peut pas être modifiée.</p>
+                <p className="text-[11px] text-slate-400 font-medium">L'adresse e-mail ne peut pas être modifiée.</p>
               </div>
 
               {/* Nom complet */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Nom Complet</label>
+                <label className="text-[10px] font-semibold text-slate-400">Nom Complet</label>
                 <input
                   type="text"
                   value={newFullName}
                   onChange={(e) => setNewFullName(e.target.value)}
                   required
                   placeholder="Ex: Jean Dupont"
-                  className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg px-3.5 py-2 text-xs text-slate-800 font-medium transition outline-none"
+                  className="w-full bg-white border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-lg px-3.5 py-2 text-xs text-slate-800 font-medium transition outline-none"
                 />
               </div>
 
               {/* Nouveau mot de passe (Facultatif) */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Nouveau Mot de Passe (Optionnel)</label>
+                <label className="text-[10px] font-semibold text-slate-400">Nouveau Mot de Passe (Optionnel)</label>
                 <input
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Laisser vide pour ne pas changer"
-                  className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg px-3.5 py-2 text-xs text-slate-800 font-medium transition outline-none"
+                  className="w-full bg-white border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-lg px-3.5 py-2 text-xs text-slate-800 font-medium transition outline-none"
                 />
-                <p className="text-[9px] text-slate-450 font-medium">Laissez ce champ vide si vous ne souhaitez pas modifier votre mot de passe.</p>
+                <p className="text-[11px] text-slate-450 font-medium">Laissez ce champ vide si vous ne souhaitez pas modifier votre mot de passe.</p>
               </div>
 
               {/* Actions */}
@@ -328,14 +328,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <button
                   type="button"
                   onClick={() => setProfileModalOpen(false)}
-                  className="flex-1 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-600 transition cursor-pointer"
+                  className="flex-1 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 transition cursor-pointer"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={updatingProfile}
-                  className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {updatingProfile ? (
                     <>
