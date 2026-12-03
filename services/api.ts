@@ -1,4 +1,5 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === 'production' ? 'https://innov.tadjo.dev' : 'http://localhost:8000');
 
 interface ApiRequestOptions extends RequestInit {
   skipAuth?: boolean;
