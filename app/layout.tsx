@@ -88,7 +88,7 @@ export default function RootLayout({
     "name": "Innov BTP Sarl",
     "image": "https://innov-btp.com/images/hero_acceuil.png",
     "url": "https://innov-btp.com",
-    "telephone": "+237655118623",
+    "telephone": "+237673649658",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Japoma",
