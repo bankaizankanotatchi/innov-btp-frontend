@@ -190,22 +190,22 @@ export default function ProductsManagement() {
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher un produit..." value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
           {/* Toggle vue */}
           <div className="flex items-center bg-slate-100 rounded-xl p-1 gap-0.5">
             <button onClick={() => setViewMode('table')} title="Vue tableau"
-              className={`p-2 rounded-lg transition ${viewMode === 'table' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
+              className={`p-2 rounded-lg transition ${viewMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
               <LayoutList className="w-4 h-4" />
             </button>
             <button onClick={() => setViewMode('card')} title="Vue carte"
-              className={`p-2 rounded-lg transition ${viewMode === 'card' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
+              className={`p-2 rounded-lg transition ${viewMode === 'card' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
               <LayoutGrid className="w-4 h-4" />
             </button>
           </div>
           <button onClick={handleOpenAdd}
-            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">Ajouter un produit</span>
             <span className="sm:hidden">Ajouter</span>
@@ -216,13 +216,13 @@ export default function ProductsManagement() {
       {/* ── Contenu ── */}
       {loading ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-brand-500 mb-4" />
+          <Loader2 className="w-8 h-8 animate-spin text-indigo-500 mb-4" />
           <p className="text-xs font-semibold text-slate-400">Chargement du stock...</p>
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
           <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <h4 className="font-semibold text-slate-800 text-sm">Aucun produit</h4>
+          <h4 className="font-bold text-slate-800 text-sm">Aucun produit</h4>
           <p className="text-xs text-slate-500 mt-1">
             {searchQuery ? "Aucun produit ne correspond à votre recherche." : "Commencez par ajouter votre premier produit."}
           </p>
@@ -232,7 +232,7 @@ export default function ProductsManagement() {
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs text-slate-600">
-              <thead className="bg-slate-50 text-[10px] font-semibold text-slate-400 border-b border-slate-100">
+              <thead className="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
                 <tr>
                   <th className="px-6 py-4">Visuel</th>
                   <th className="px-6 py-4">Désignation</th>
@@ -248,22 +248,22 @@ export default function ProductsManagement() {
                   <tr key={product.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4">
                       <div onClick={() => product.image_url && setLightboxImage(product.image_url)}
-                        className={`w-10 h-10 bg-white rounded-lg overflow-hidden border border-slate-100 flex items-center justify-center ${product.image_url ? 'cursor-zoom-in hover:border-brand-300 transition' : ''}`}>
+                        className={`w-10 h-10 bg-white rounded-lg overflow-hidden border border-slate-100 flex items-center justify-center ${product.image_url ? 'cursor-zoom-in hover:border-indigo-300 transition' : ''}`}>
                         {product.image_url ? <img src={product.image_url} alt={product.name} className="w-full h-full object-contain" /> : <ImageIcon className="w-5 h-5 text-slate-300" />}
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="font-semibold text-slate-900 block text-sm">{product.name}</span>
+                      <span className="font-bold text-slate-900 block text-sm">{product.name}</span>
                       <span className="text-[10px] text-slate-400 line-clamp-1 max-w-xs">{product.description || "—"}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[11px] font-semibold uppercase">
+                      <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase">
                         {product.category?.name || "Sans catégorie"}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right font-semibold text-slate-900">{product.price.toLocaleString('fr-FR')}</td>
+                    <td className="px-6 py-4 text-right font-bold text-slate-900">{product.price.toLocaleString('fr-FR')}</td>
                     <td className="px-6 py-4 text-center">
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                      <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
                         {product.stock}
                       </span>
                     </td>
@@ -277,7 +277,7 @@ export default function ProductsManagement() {
                         <Link href="/quincaillerie" target="_blank" className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-slate-800 transition" title="Voir sur la boutique">
                           <Eye className="w-4 h-4" />
                         </Link>
-                        <button onClick={() => handleOpenEdit(product)} className="p-1.5 hover:bg-brand-50 rounded-lg text-slate-500 hover:text-brand-600 transition cursor-pointer" title="Modifier">
+                        <button onClick={() => handleOpenEdit(product)} className="p-1.5 hover:bg-indigo-50 rounded-lg text-slate-500 hover:text-indigo-600 transition cursor-pointer" title="Modifier">
                           <Edit className="w-4 h-4" />
                         </button>
                         <button onClick={() => handleDelete(product.id, product.name)} className="p-1.5 hover:bg-rose-50 rounded-lg text-slate-500 hover:text-rose-600 transition cursor-pointer" title="Supprimer">
@@ -295,7 +295,7 @@ export default function ProductsManagement() {
         /* ── VUE CARTE ── */
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {pagedProducts.map((product) => (
-            <div key={product.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group hover:border-brand-200 transition-all">
+            <div key={product.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group hover:border-indigo-200 transition-all">
               {/* Image */}
               <div onClick={() => product.image_url && setLightboxImage(product.image_url)}
                 className={`relative aspect-square w-full bg-white flex items-center justify-center p-3 overflow-hidden border-b border-slate-100 ${product.image_url ? 'cursor-zoom-in' : ''}`}>
@@ -303,15 +303,15 @@ export default function ProductsManagement() {
                   ? <img src={product.image_url} alt={product.name} className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105" />
                   : <ImageIcon className="w-10 h-10 text-slate-200" />}
                 {!product.is_active && (
-                  <span className="absolute top-2 left-2 text-[8px] font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">Masqué</span>
+                  <span className="absolute top-2 left-2 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">Masqué</span>
                 )}
               </div>
               {/* Infos */}
               <div className="p-3 flex-1 flex flex-col justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-slate-900 text-xs line-clamp-1">{product.name}</p>
+                  <p className="font-bold text-slate-900 text-xs line-clamp-1">{product.name}</p>
                   {product.category && (
-                    <span className="inline-block mt-0.5 text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
+                    <span className="inline-block mt-0.5 text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
                       {product.category.name}
                     </span>
                   )}
@@ -321,17 +321,17 @@ export default function ProductsManagement() {
                     </p>
                   )}
                   <div className="flex items-center justify-between mt-1.5 gap-2">
-                    <p className="font-semibold text-brand-700 text-sm">
-                      {product.price.toLocaleString('fr-FR')} <span className="text-[11px] font-semibold text-slate-400">FCFA</span>
+                    <p className="font-extrabold text-indigo-700 text-sm">
+                      {product.price.toLocaleString('fr-FR')} <span className="text-[9px] font-bold text-slate-400">FCFA</span>
                     </p>
-                    <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border shrink-0 ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'}`}>
+                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'}`}>
                       {product.stock > 0 ? `${product.stock} en stock` : 'Rupture'}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 pt-2 border-t border-slate-100">
                   <button onClick={() => handleOpenEdit(product)}
-                    className="flex-1 py-1.5 text-[10px] font-semibold bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
+                    className="flex-1 py-1.5 text-[10px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
                     <Edit className="w-3 h-3" /> Modifier
                   </button>
                   <button onClick={() => handleDelete(product.id, product.name)}
@@ -360,7 +360,7 @@ export default function ProductsManagement() {
           <div onClick={() => setModalOpen(false)} className="absolute inset-0 bg-slate-900/40 transition-opacity duration-300" />
           <div className="relative w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col z-10 animate-slide-left">
             <div className="h-20 border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
-              <h3 className="font-semibold text-slate-900 text-base">
+              <h3 className="font-bold text-slate-900 text-base">
                 {editingProduct ? `Modifier "${editingProduct.name}"` : "Créer un produit"}
               </h3>
               <button onClick={() => setModalOpen(false)} className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
@@ -371,7 +371,7 @@ export default function ProductsManagement() {
             <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
               {/* Image */}
               <div className="space-y-2">
-                <label className="text-[10px] font-semibold text-slate-400">Image du produit</label>
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Image du produit</label>
                 <div className="flex items-center gap-4">
                   <div className="relative w-24 h-24 bg-slate-50 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center text-slate-400">
                     {previewUrl ? (
@@ -383,7 +383,7 @@ export default function ProductsManagement() {
                           <X className="w-3 h-3" />
                         </button>
                       </>
-                    ) : uploadingImage ? <Loader2 className="w-6 h-6 animate-spin text-brand-500" /> : <ImageIcon className="w-8 h-8 text-slate-300" />}
+                    ) : uploadingImage ? <Loader2 className="w-6 h-6 animate-spin text-indigo-500" /> : <ImageIcon className="w-8 h-8 text-slate-300" />}
                   </div>
                   {!previewUrl && (
                     <div className="flex-1">
@@ -399,15 +399,15 @@ export default function ProductsManagement() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-semibold text-slate-400">Désignation *</label>
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Désignation *</label>
                 <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Marteau perforateur..." required
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-semibold text-slate-400">Catégorie</label>
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Catégorie</label>
                 <select name="category_id" value={formData.category_id} onChange={handleChange}
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold">
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold">
                   <option value="">Sans catégorie</option>
                   {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
                 </select>
@@ -415,28 +415,28 @@ export default function ProductsManagement() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-semibold text-slate-400">Prix (FCFA) *</label>
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Prix (FCFA) *</label>
                   <input type="number" name="price" value={formData.price} onChange={handleChange} min="0" required
-                    className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
+                    className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-semibold text-slate-400">Stock *</label>
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Stock *</label>
                   <input type="number" name="stock" value={formData.stock} onChange={handleChange} min="0" required
-                    className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
+                    className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-semibold text-slate-400">Description</label>
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Description</label>
                 <textarea name="description" value={formData.description} onChange={handleChange} rows={4} placeholder="Caractéristiques du produit..."
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold resize-none" />
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold resize-none" />
               </div>
 
               <div className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/40">
                 <input type="checkbox" id="is_active" name="is_active" checked={formData.is_active} onChange={handleChange}
-                  className="w-4 h-4 text-brand-600 border-slate-300 rounded cursor-pointer" />
+                  className="w-4 h-4 text-indigo-600 border-slate-300 rounded cursor-pointer" />
                 <div>
-                  <label htmlFor="is_active" className="text-xs font-semibold text-slate-800 cursor-pointer">Activer la visibilité</label>
+                  <label htmlFor="is_active" className="text-xs font-bold text-slate-800 cursor-pointer">Activer la visibilité</label>
                   <p className="text-[10px] text-slate-400 mt-0.5">Le produit apparaîtra dans le catalogue public.</p>
                 </div>
               </div>
@@ -448,7 +448,7 @@ export default function ProductsManagement() {
                 Annuler
               </button>
               <button type="submit" onClick={handleSubmit} disabled={isSubmitting}
-                className="py-2.5 px-5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
+                className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50">
                 {isSubmitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Enregistrement...</> : "Enregistrer"}
               </button>
             </div>

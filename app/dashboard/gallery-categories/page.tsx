@@ -82,7 +82,7 @@ export default function CategoriesPage() {
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input type="search" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Rechercher une catégorie"
-              className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 rounded-xl py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none" />
+              className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none" />
           </div>
           <span className="text-[11px] text-slate-500 font-semibold tabular-nums shrink-0">{categories.length} catégorie(s)</span>
         </div>
@@ -104,18 +104,18 @@ export default function CategoriesPage() {
               const isEditing = editing?.id === c.id;
               return (
                 <li key={c.id} className="flex items-center gap-3 px-4 py-3">
-                  <span className="w-9 h-9 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0">
-                    <Tag className="w-4 h-4 text-brand-600" />
+                  <span className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+                    <Tag className="w-4 h-4 text-indigo-600" />
                   </span>
                   {isEditing ? (
                     <input value={editing.name} autoFocus aria-label="Nouveau nom"
                       onChange={(e) => setEditing({ id: c.id, name: e.target.value })}
                       onKeyDown={(e) => { if (e.key === 'Enter') rename(); if (e.key === 'Escape') setEditing(null); }}
-                      className="flex-1 bg-slate-50 border border-brand-300 rounded-lg px-3 py-2 text-sm outline-none" />
+                      className="flex-1 bg-slate-50 border border-indigo-300 rounded-lg px-3 py-2 text-sm outline-none" />
                   ) : (
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-slate-900 truncate">{c.name}</p>
-                      <Link href="/dashboard/gallery" className="text-[11px] text-slate-500 inline-flex items-center gap-1 hover:text-brand-600">
+                      <Link href="/dashboard/gallery" className="text-[11px] text-slate-500 inline-flex items-center gap-1 hover:text-indigo-600">
                         <Images className="w-3 h-3" />{c.photo_count} photo{c.photo_count > 1 ? 's' : ''}
                       </Link>
                     </div>
@@ -133,7 +133,7 @@ export default function CategoriesPage() {
                   ) : (
                     <>
                       <button onClick={() => setEditing({ id: c.id, name: c.name })} aria-label={`Renommer ${c.name}`}
-                        className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 cursor-pointer">
+                        className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
@@ -164,16 +164,16 @@ export default function CategoriesPage() {
         </section>
 
       <aside className="bg-white rounded-2xl border border-slate-200/80 p-5 lg:sticky lg:top-6">
-        <h2 className="text-sm font-semibold text-slate-900">Nouvelle catégorie</h2>
+        <h2 className="text-sm font-bold text-slate-900">Nouvelle catégorie</h2>
         <p className="text-xs text-slate-500 mt-1 mb-4">
           Une catégorie ne peut être supprimée que si aucune photo ne l&apos;utilise.
         </p>
         <form onSubmit={create} className="space-y-3">
           <label className="sr-only" htmlFor="cat-name">Nom</label>
           <input id="cat-name" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Ex : Terrains"
-            className="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl py-3 px-4 text-sm text-slate-800 outline-none" />
+            className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-sm text-slate-800 outline-none" />
           <button type="submit" disabled={creating || !newName.trim()}
-            className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
             {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Créer la catégorie
           </button>
         </form>

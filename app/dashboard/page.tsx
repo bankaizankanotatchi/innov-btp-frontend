@@ -1,217 +1,262 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight, ImagePlus } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-import { galleryService, GalleryPhoto } from '@/services/gallery';
-import { productService, Product } from '@/services/product';
-import { projectService, Project } from '@/services/project';
-import { contactService, ContactMessage } from '@/services/contact';
-import { auditService, AuditLog } from '@/services/audit';
-
-const ACTION_LABELS: Record<string, string> = {
-  create: 'a créé',
-  update: 'a modifié',
-  delete: 'a supprimé',
-  status: 'a changé le statut de',
-  reply: 'a répondu à',
-};
-
-const ENTITY_LABELS: Record<string, string> = {
-  product: 'le produit',
-  category: 'la catégorie produit',
-  project: 'le projet',
-  gallery_photo: 'la photo',
-  gallery_category: 'la catégorie photo',
-  user: "l'utilisateur",
-  contact_message: 'le message de',
-};
-
-const fcfa = new Intl.NumberFormat('fr-FR');
-
-const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const shortFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-function relative(iso: string): string {
-  const diff = (Date.now() - new Date(iso).getTime()) / 60000;
-  if (diff < 1) return "à l'instant";
-  if (diff < 60) return `il y a ${Math.round(diff)} min`;
-  if (diff < 60 * 24) return `il y a ${Math.round(diff / 60)} h`;
-  return shortFmt.format(new Date(iso));
-}
-
-function Stat({ label, value, hint, href, accent = false }: {
-  label: string; value: number | string | null; hint: string; href: string; accent?: boolean;
-}) {
-  return (
-    <Link href={href}
-      className="group bg-white rounded-xl border border-slate-900/[0.07] px-5 py-4 hover:border-slate-900/15 transition-colors">
-      <p className="text-[13px] text-slate-500">{label}</p>
-      <p className={`mt-1 text-[28px] leading-9 font-semibold tabular-nums ${accent ? 'text-brand-600' : 'text-slate-900'}`}>
-        {value ?? '—'}
-      </p>
-      <p className="mt-1 text-xs text-slate-500">{hint}</p>
-    </Link>
-  );
-}
-
-function Panel({ title, href, linkLabel, children }: {
-  title: string; href?: string; linkLabel?: string; children: React.ReactNode;
-}) {
-  return (
-    <section className="bg-white rounded-xl border border-slate-900/[0.07] overflow-hidden">
-      <header className="h-12 px-5 flex items-center justify-between border-b border-slate-900/[0.06]">
-        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
-        {href && (
-          <Link href={href} className="inline-flex items-center gap-1 text-[13px] text-brand-600 hover:text-brand-800 transition-colors">
-            {linkLabel} <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-          </Link>
-        )}
-      </header>
-      {children}
-    </section>
-  );
-}
+import { productService } from '@/services/product';
+import { categoryService } from '@/services/category';
+import { userService } from '@/services/user';
+import { clientCache } from '@/services/cache';
+import {
+  ShoppingBag,
+  Layers,
+  Users,
+  Coins,
+  ArrowRight,
+  TrendingUp,
+  Boxes,
+  ShieldCheck,
+  Loader2
+} from 'lucide-react';
 
 export default function DashboardHome() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const [stats, setStats] = useState({
+    productsCount: 0,
+    categoriesCount: 0,
+    usersCount: 0,
+    stockValuation: 0,
+    totalStockItems: 0,
+  });
   const [loading, setLoading] = useState(true);
-  const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
-  const [photosTotal, setPhotosTotal] = useState<number | null>(null);
-  const [products, setProducts] = useState<Product[] | null>(null);
-  const [projects, setProjects] = useState<Project[] | null>(null);
-  const [messages, setMessages] = useState<ContactMessage[]>([]);
-  const [messagesTotal, setMessagesTotal] = useState<number | null>(null);
-  const [unread, setUnread] = useState<number | null>(null);
-  const [recent, setRecent] = useState<AuditLog[]>([]);
 
   useEffect(() => {
-    Promise.allSettled([
-      galleryService.getPhotos({ page: 1, size: 6 }),
-      productService.getProductsAdmin(),
-      projectService.getProjectsAdmin(),
-      contactService.list({ page: 1, size: 5 }),
-      isAdmin ? auditService.getLogs({ page: 1, size: 5 }) : Promise.reject(new Error('non admin')),
-    ]).then(([p, prods, projs, m, logs]) => {
-      if (p.status === 'fulfilled') { setPhotos(p.value.items); setPhotosTotal(p.value.total); }
-      if (prods.status === 'fulfilled') setProducts(prods.value);
-      if (projs.status === 'fulfilled') setProjects(projs.value);
-      if (m.status === 'fulfilled') { setMessages(m.value.items); setMessagesTotal(m.value.total); setUnread(m.value.unread_count); }
-      if (logs.status === 'fulfilled') setRecent(logs.value.items);
-      setLoading(false);
-    });
-  }, [isAdmin]);
+    async function loadStats() {
+      const cached = clientCache.get('dashboard-stats');
+      if (cached) {
+        setStats(cached);
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
+      try {
+        const [products, categories, users] = await Promise.all([
+          productService.getProductsAdmin(),
+          categoryService.getCategories(),
+          user?.role === 'admin' ? userService.getUsers() : Promise.resolve([])
+        ]);
 
-  const today = dayFmt.format(new Date());
-  const outOfStock = products?.filter((p) => p.stock <= 0).length ?? 0;
-  const stockValue = products ? products.reduce((n, p) => n + p.price * p.stock, 0) : null;
-  const published = projects?.filter((p) => p.is_published).length ?? 0;
+        const totalStock = products.reduce((acc, p) => acc + p.stock, 0);
+        const valuation = products.reduce((acc, p) => acc + (p.price * p.stock), 0);
+
+        const newStats = {
+          productsCount: products.length,
+          categoriesCount: categories.length,
+          usersCount: users.length,
+          stockValuation: valuation,
+          totalStockItems: totalStock
+        };
+
+        setStats(newStats);
+        clientCache.set('dashboard-stats', newStats);
+        clientCache.set('admin-products', products);
+        clientCache.set('categories', categories);
+        clientCache.set('users', users);
+      } catch (error) {
+        console.error("Erreur lors de la récupération des statistiques du dashboard", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadStats();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-slate-400">
+        <Loader2 className="w-10 h-10 animate-spin text-indigo-500 mb-4" />
+        <p className="text-sm font-semibold">Calcul des indicateurs clés...</p>
+      </div>
+    );
+  }
+
+  const cards = [
+    {
+      label: "Total Produits",
+      value: stats.productsCount,
+      desc: `${stats.totalStockItems} articles en stock`,
+      icon: ShoppingBag,
+      color: "bg-blue-500",
+      link: "/dashboard/products"
+    },
+    {
+      label: "Catégories",
+      value: stats.categoriesCount,
+      desc: "Découpage du catalogue",
+      icon: Layers,
+      color: "bg-indigo-500",
+      link: "/dashboard/categories"
+    },
+    {
+      label: "Utilisateurs",
+      value: stats.usersCount,
+      desc: "Comptes d'accès gérés",
+      icon: Users,
+      color: "bg-emerald-500",
+      link: "/dashboard/users"
+    },
+    {
+      label: "Valorisation du Stock",
+      value: `${stats.stockValuation.toLocaleString('fr-FR')} FCFA`,
+      desc: "Valeur marchande totale",
+      icon: Coins,
+      color: "bg-amber-500",
+      link: "/dashboard/products"
+    },
+  ].filter((card) => card.link !== '/dashboard/users' || user?.role === 'admin');
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-[13px] text-slate-500 first-letter:uppercase">{today}</p>
-        <p className="mt-1 text-xl font-semibold text-slate-900">
-          {loading
-            ? 'Chargement…'
-            : unread
-              ? `${unread} demande${unread > 1 ? 's' : ''} à traiter`
-              : 'Aucune demande en attente'}
-        </p>
+    <div className="space-y-8">
+      {/* Salutations */}
+      <div className="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-xl md:text-2xl font-black text-slate-800">
+            Bonjour, {user?.full_name || 'Admin'}
+          </h1>
+          <p className="text-slate-500 text-sm mt-1">
+            Ravi de vous revoir. Voici les chiffres clés de la quincaillerie pour aujourd'hui.
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <Link
+            href="/dashboard/products"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95"
+          >
+            <Boxes className="w-4 h-4" />
+            Nouveau Produit
+          </Link>
+          <Link
+            href="/quincaillerie"
+            target="_blank"
+            className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95"
+          >
+            Voir la boutique
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat label="Demandes non lues" value={unread} hint={messagesTotal !== null ? `Sur ${messagesTotal} message${messagesTotal > 1 ? 's' : ''} reçu${messagesTotal > 1 ? 's' : ''}` : 'Contact et devis'} href="/dashboard/messages" accent={!!unread} />
-        <Stat label="Produits" value={products?.length ?? null} hint={outOfStock ? `${outOfStock} en rupture de stock` : 'Tous en stock'} href="/dashboard/products" />
-        <Stat label="Valeur du stock" value={stockValue !== null ? `${fcfa.format(stockValue)} FCFA` : null} hint="Prix × quantité en stock" href="/dashboard/products" />
-        <Stat label="Projets" value={projects?.length ?? null} hint={`${published} publié${published > 1 ? 's' : ''} sur le site`} href="/dashboard/projects" />
+      {/* Grid de stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        {cards.map((card, idx) => {
+          const Icon = card.icon;
+          return (
+            <Link
+              key={idx}
+              href={card.link}
+              className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 hover:border-indigo-200 transition-all duration-200 flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <span className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">{card.label}</span>
+                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl ${card.color} text-white flex items-center justify-center`}>
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-xl md:text-2.5xl font-black text-slate-800 tracking-tight group-hover:text-indigo-600 transition-colors">
+                  {card.value}
+                </h3>
+                <p className="text-[10px] sm:text-xs text-slate-500 mt-1 font-medium">{card.desc}</p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] items-start">
-        <Panel title="Dernières demandes" href="/dashboard/messages" linkLabel="Ouvrir les messages">
-          {loading ? (
-            <ul className="divide-y divide-slate-900/[0.06]">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <li key={i} className="h-[68px] px-5 flex items-center"><div className="h-3 w-2/3 rounded bg-slate-100" /></li>
-              ))}
-            </ul>
-          ) : messages.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-slate-500">
-              Les demandes envoyées depuis le formulaire de contact apparaîtront ici.
+      {/* Actions recommandées et avertissements */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        {/* Raccourcis rapides */}
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80">
+          <h3 className="font-bold text-slate-800 text-base mb-4 flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-indigo-500" />
+            Raccourcis d'administration
+          </h3>
+          <div className="grid grid-cols-2 gap-4">
+            <Link
+              href="/dashboard/products"
+              className="p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200/40 text-left transition flex flex-col justify-between h-28"
+            >
+              <ShoppingBag className="w-5 h-5 text-indigo-600" />
+              <div>
+                <span className="font-semibold text-slate-800 text-xs block">Gérer le stock</span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block">Ajouter et éditer les outils</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/dashboard/categories"
+              className="p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200/40 text-left transition flex flex-col justify-between h-28"
+            >
+              <Layers className="w-5 h-5 text-indigo-600" />
+              <div>
+                <span className="font-semibold text-slate-800 text-xs block">Catégories</span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block">Organiser les rayonnages</span>
+              </div>
+            </Link>
+
+{user?.role === 'admin' && (
+            <Link
+              href="/dashboard/users"
+              className="p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200/40 text-left transition flex flex-col justify-between h-28"
+            >
+              <Users className="w-5 h-5 text-indigo-600" />
+              <div>
+                <span className="font-semibold text-slate-800 text-xs block">Utilisateurs</span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block">Modifier les accès d'équipe</span>
+              </div>
+            </Link>
+            )}
+
+            <div
+              className="p-4 bg-emerald-50 rounded-xl border border-emerald-100 text-left flex flex-col justify-between h-28"
+            >
+              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <div>
+                <span className="font-semibold text-emerald-800 text-xs block">Système actif</span>
+                <span className="text-[10px] text-emerald-500 mt-0.5 block">Sécurisé</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Informations complémentaires / Aide */}
+        <div className="bg-indigo-950 text-white p-6 rounded-2xl border border-indigo-900 relative overflow-hidden flex flex-col justify-between min-h-[224px]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_right_bottom,rgba(214,171,35,0.15),transparent_70%)]"></div>
+          <div className="relative z-10 space-y-3">
+            <span className="text-[10px] bg-[#D6AB23] text-[#0a1428] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider">
+              Astuce Stock
+            </span>
+            <h3 className="font-bold text-lg text-white">
+              Gestion de l'image de produit
+            </h3>
+            <p className="text-indigo-200 text-xs leading-relaxed max-w-md">
+              Lors de l'ajout ou de la modification d'un produit, vous pouvez importer directement un fichier image (JPG, PNG, WEBP). L'image est stockée sur votre serveur de stockage sécurisé **MinIO** et son lien public est automatiquement configuré.
             </p>
-          ) : (
-            <ul className="divide-y divide-slate-900/[0.06]">
-              {messages.map((m) => (
-                <li key={m.id}>
-                  <Link href="/dashboard/messages" className="flex items-start gap-3 px-5 py-3.5 hover:bg-slate-50 transition-colors">
-                    <span aria-hidden="true"
-                      className={`mt-2 w-2 h-2 rounded-full shrink-0 ${m.is_read ? 'bg-transparent' : 'bg-emerald-600'}`} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-2">
-                        <p className={`text-sm truncate ${m.is_read ? 'text-slate-700' : 'font-semibold text-slate-900'}`}>{m.name}</p>
-                        {m.kind === 'devis' && <span className="text-[11px] text-brass-600 font-medium">Devis</span>}
-                        <span className="ml-auto text-xs text-slate-500 tabular-nums shrink-0">{relative(m.created_at)}</span>
-                      </div>
-                      <p className="text-[13px] text-slate-500 truncate mt-0.5">{m.message}</p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
+          </div>
+          <div className="relative z-10 mt-4">
+            <Link
+              href="/dashboard/products"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D6AB23] hover:underline"
+            >
+              Aller à la gestion des produits
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
 
-        <Panel title="Dernières photos" href="/dashboard/gallery" linkLabel={photosTotal ? `Galerie · ${photosTotal}` : "Galerie"}>
-          {loading ? (
-            <div className="grid grid-cols-3 gap-1.5 p-4">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="aspect-square rounded-lg bg-slate-100" />)}
-            </div>
-          ) : photos.length === 0 ? (
-            <div className="px-5 py-10 text-center">
-              <p className="text-sm text-slate-500">Aucune photo publiée pour l&apos;instant.</p>
-              <Link href="/dashboard/gallery"
-                className="mt-4 inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[13px] font-medium transition-colors">
-                <ImagePlus className="w-4 h-4" strokeWidth={1.75} /> Ajouter une photo
-              </Link>
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-1.5 p-4">
-              {photos.map((p) => (
-                <Link key={p.id} href="/dashboard/gallery"
-                  className="relative aspect-square rounded-lg overflow-hidden bg-slate-100 ring-1 ring-slate-900/[0.06]">
-                  <Image src={p.image_url} alt={p.title || p.category?.name || 'Photo'} fill sizes="140px" className="object-cover" />
-                </Link>
-              ))}
-            </div>
-          )}
-        </Panel>
       </div>
 
-      {isAdmin && (
-        <Panel title="Dernières actions" href="/dashboard/history" linkLabel="Tout l'historique">
-          {recent.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-slate-500">
-              {loading ? 'Chargement…' : 'Aucune action enregistrée pour le moment.'}
-            </p>
-          ) : (
-            <ul className="divide-y divide-slate-900/[0.06]">
-              {recent.map((log) => (
-                <li key={log.id} className="h-11 px-5 flex items-center gap-3 text-[13px]">
-                  <p className="min-w-0 flex-1 truncate text-slate-600">
-                    <span className="font-medium text-slate-900">{log.user_name}</span>{' '}
-                    {ACTION_LABELS[log.action] ?? log.action} {ENTITY_LABELS[log.entity_type] ?? log.entity_type}
-                    {log.entity_label && <span className="text-slate-900"> « {log.entity_label} »</span>}
-                  </p>
-                  <span className="text-xs text-slate-500 tabular-nums shrink-0">{relative(log.created_at)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-      )}
     </div>
   );
 }

@@ -6,21 +6,6 @@
 }
 
 @theme inline {
-  /* Bleu Innov-BTP (#164D86) et jaune chantier (#FBC12A) — palette du dashboard */
-  --color-brand-50: #eef4fa;
-  --color-brand-100: #dce8f4;
-  --color-brand-200: #b9d0e8;
-  --color-brand-300: #8bb1d6;
-  --color-brand-400: #5a8dc0;
-  --color-brand-500: #2f6ba6;
-  --color-brand-600: #164d86;
-  --color-brand-700: #123f6e;
-  --color-brand-800: #0f3359;
-  --color-brand-900: #0c2844;
-  --color-brand-950: #0a1d31;
-  --color-brass-400: #fcd05c;
-  --color-brass-500: #fbc12a;
-  --color-brass-600: #8a6a06;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

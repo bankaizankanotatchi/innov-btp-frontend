@@ -62,8 +62,8 @@ export function SingleImageUploader({
   }
 
   return (
-    <label className={`w-full aspect-video rounded-xl border-2 border-dashed border-slate-200 hover:border-brand-400 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-400 transition ${uploading ? 'cursor-wait' : 'cursor-pointer'}`}>
-      {uploading ? <Loader2 className="w-7 h-7 animate-spin text-brand-500" /> : <ImagePlus className="w-7 h-7" />}
+    <label className={`w-full aspect-video rounded-xl border-2 border-dashed border-slate-200 hover:border-indigo-400 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-400 transition ${uploading ? 'cursor-wait' : 'cursor-pointer'}`}>
+      {uploading ? <Loader2 className="w-7 h-7 animate-spin text-indigo-500" /> : <ImagePlus className="w-7 h-7" />}
       <span className="text-xs font-semibold text-slate-600">{uploading ? 'Téléversement…' : 'Choisir une photo'}</span>
       <span className="text-[10px]">JPG, PNG, WEBP — max {MAX_MB} Mo. Privilégiez une photo nette et bien éclairée.</span>
       <input type="file" accept="image/*" className="hidden" onChange={handleFile} disabled={uploading} />
@@ -110,7 +110,7 @@ export function MultiImageUploader({
           <div key={url} className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-50 group">
             <img src={url} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
             {i === 0 && (
-              <span className="absolute top-1 left-1 inline-flex items-center gap-0.5 text-[11px] font-semibold bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded">
+              <span className="absolute top-1 left-1 inline-flex items-center gap-0.5 text-[9px] font-bold bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded">
                 <Star className="w-2.5 h-2.5" /> Couverture
               </span>
             )}
@@ -133,8 +133,8 @@ export function MultiImageUploader({
           </div>
         ))}
 
-        <label className={`aspect-square rounded-lg border-2 border-dashed border-slate-200 hover:border-brand-400 bg-slate-50 flex flex-col items-center justify-center gap-1 text-slate-400 transition ${uploading ? 'cursor-wait' : 'cursor-pointer'}`}>
-          {uploading ? <Loader2 className="w-5 h-5 animate-spin text-brand-500" /> : <ImagePlus className="w-5 h-5" />}
+        <label className={`aspect-square rounded-lg border-2 border-dashed border-slate-200 hover:border-indigo-400 bg-slate-50 flex flex-col items-center justify-center gap-1 text-slate-400 transition ${uploading ? 'cursor-wait' : 'cursor-pointer'}`}>
+          {uploading ? <Loader2 className="w-5 h-5 animate-spin text-indigo-500" /> : <ImagePlus className="w-5 h-5" />}
           <span className="text-[10px] font-semibold text-center px-1">
             {uploading ? `Envoi de ${uploading} photo(s)…` : 'Ajouter des photos'}
           </span>
