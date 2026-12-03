@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Pagination from '@/components/ui/Pagination';
 import Link from 'next/link';
 import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
@@ -17,6 +18,7 @@ export default function ProductsManagement() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
 
   // Vue : 'table' ou 'card' — par défaut 'card' sur mobile
   const [viewMode, setViewMode] = useState<'table' | 'card'>('card');
@@ -174,6 +176,11 @@ export default function ProductsManagement() {
     p.category?.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const PER_PAGE = 10;
+  const pageCount = Math.max(1, Math.ceil(filteredProducts.length / PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedProducts = filteredProducts.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
   return (
     <div className="space-y-6">
 
@@ -182,7 +189,7 @@ export default function ProductsManagement() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher un produit..." value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
@@ -237,7 +244,7 @@ export default function ProductsManagement() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                {filteredProducts.map((product) => (
+                {pagedProducts.map((product) => (
                   <tr key={product.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4">
                       <div onClick={() => product.image_url && setLightboxImage(product.image_url)}
@@ -287,7 +294,7 @@ export default function ProductsManagement() {
       ) : (
         /* ── VUE CARTE ── */
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-          {filteredProducts.map((product) => (
+          {pagedProducts.map((product) => (
             <div key={product.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group hover:border-indigo-200 transition-all">
               {/* Image */}
               <div onClick={() => product.image_url && setLightboxImage(product.image_url)}
@@ -335,6 +342,15 @@ export default function ProductsManagement() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filteredProducts.length > PER_PAGE && (
+        <div className="flex flex-col items-center gap-2">
+          <Pagination page={currentPage} pages={pageCount} onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {(currentPage - 1) * PER_PAGE + 1}–{Math.min(currentPage * PER_PAGE, filteredProducts.length)} sur {filteredProducts.length} produits
+          </p>
         </div>
       )}
 

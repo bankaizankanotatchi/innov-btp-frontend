@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Pagination from '@/components/ui/Pagination';
 import { categoryService, Category } from '@/services/category';
 import { productService } from '@/services/product';
 import { toast } from 'react-toastify';
@@ -15,6 +16,7 @@ export default function CategoriesManagement() {
   const [productCounts, setProductCounts] = useState<Record<number, number>>({});
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
 
   // Vue carte/tableau — carte par défaut sur mobile
   const [viewMode, setViewMode] = useState<'table' | 'card'>('card');
@@ -134,6 +136,11 @@ export default function CategoriesManagement() {
     c.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const PER_PAGE = 10;
+  const pageCount = Math.max(1, Math.ceil(filteredCategories.length / PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedCategories = filteredCategories.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
   return (
     <div className="space-y-6">
 
@@ -142,7 +149,7 @@ export default function CategoriesManagement() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher une catégorie..." value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
@@ -194,7 +201,7 @@ export default function CategoriesManagement() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                {filteredCategories.map((cat) => (
+                {pagedCategories.map((cat) => (
                   <tr key={cat.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4 font-bold text-slate-900 text-sm">{cat.name}</td>
                     <td className="px-6 py-4">
@@ -226,7 +233,7 @@ export default function CategoriesManagement() {
       ) : (
         /* VUE CARTE */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filteredCategories.map((cat) => (
+          {pagedCategories.map((cat) => (
             <div key={cat.id} className="bg-white rounded-2xl border border-slate-200/80 p-4 flex items-start justify-between gap-3 hover:border-indigo-200 transition-all group">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
@@ -252,6 +259,15 @@ export default function CategoriesManagement() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filteredCategories.length > PER_PAGE && (
+        <div className="flex flex-col items-center gap-2">
+          <Pagination page={currentPage} pages={pageCount} onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {(currentPage - 1) * PER_PAGE + 1}–{Math.min(currentPage * PER_PAGE, filteredCategories.length)} sur {filteredCategories.length} catégories
+          </p>
         </div>
       )}
 
