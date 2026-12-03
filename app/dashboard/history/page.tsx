@@ -102,7 +102,7 @@ export default function HistoryPage() {
     let cancelled = false;
     setLoading(true);
     auditService
-      .getLogs({ page, size: 30, entity_type: entityType, action })
+      .getLogs({ page, size: 10, entity_type: entityType, action })
       .then((res) => { if (!cancelled) setData(res); })
       .catch(() => toast.error("Impossible de charger l'historique"))
       .finally(() => { if (!cancelled) setLoading(false); });

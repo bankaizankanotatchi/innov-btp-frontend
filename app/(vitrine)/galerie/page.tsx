@@ -1,41 +1,44 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/vitrine/galerie/HeroSection";
-import GalerieGrid, { GalerieItem } from "@/components/vitrine/galerie/GalerieGrid";
-import { getGalleryPhotos, getProjects } from "@/lib/public-api";
+import type { GalerieItem } from "@/components/vitrine/galerie/GalerieGrid";
+import GalerieBrowser from "@/components/vitrine/galerie/GalerieBrowser";
+import { getGalleryFeed } from "@/lib/public-api";
 
 export const metadata: Metadata = {
   title: "Galerie | Innov-BTP",
   description: "Photos de nos chantiers, de nos projets réalisés et de nos locaux.",
 };
 
-export default async function GaleriePage() {
-  const [photos, projets] = await Promise.all([getGalleryPhotos(), getProjects()]);
+type SearchParams = Promise<{ page?: string; categorie?: string }>;
 
-  const items: GalerieItem[] = [
-    ...photos.map((p) => ({
-      key: `photo-${p.id}`,
-      src: p.image_url,
-      title: p.title,
-      description: p.description,
-      category: p.category?.name ?? "Divers",
-    })),
-    ...projets.flatMap((projet) =>
-      projet.images.map((img, i) => ({
-        key: `projet-${projet.id}-${img.id ?? i}`,
-        src: img.image_url,
-        title: img.caption || projet.name,
-        description: projet.client_name ? `Client : ${projet.client_name}` : null,
-        category: "Projets",
-        project: { id: projet.id, name: projet.name },
-      }))
-    ),
-  ];
+export default async function GaleriePage({ searchParams }: { searchParams: SearchParams }) {
+  const sp = await searchParams;
+  const page = Math.max(1, Number(sp.page) || 1);
+  const category = sp.categorie ?? "";
+
+  const feed = await getGalleryFeed({ page, category });
+
+  const items: GalerieItem[] = feed.items.map((it) => ({
+    key: it.key,
+    src: it.image_url,
+    title: it.title ?? "",
+    description: it.description,
+    category: it.category,
+    project: it.project,
+  }));
 
   return (
     <>
       <HeroSection title="Notre" highlight="Galerie" subtitle="chantiers, projets et locaux." />
-      <div className="py-8 md:py-12">
-        <GalerieGrid items={items} emptyMessage="Notre galerie sera bientôt alimentée avec nos dernières photos." />
+      <div className="pt-8 md:pt-12">
+        <GalerieBrowser
+          items={items}
+          filters={feed.filters}
+          category={category}
+          page={feed.page}
+          pages={feed.pages}
+          total={feed.total}
+        />
       </div>
     </>
   );

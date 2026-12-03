@@ -5,12 +5,14 @@ import { userService } from '@/services/user';
 import { UserProfile } from '@/services/auth';
 import { toast } from 'react-toastify';
 import { clientCache } from '@/services/cache';
+import Pagination from '@/components/ui/Pagination';
 import {
   Plus, Trash2, Users, Loader2, X, UserCheck, UserX,
   ShieldCheck, Search, Key, LayoutList, LayoutGrid, Mail, Shield
 } from 'lucide-react';
 
 export default function UsersManagement() {
+  const [page, setPage] = useState(1);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -116,6 +118,10 @@ export default function UsersManagement() {
     u.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
     (u.full_name && u.full_name.toLowerCase().includes(searchQuery.toLowerCase()))
   );
+  const PER_PAGE = 10;
+  const pageCount = Math.max(1, Math.ceil(filteredUsers.length / PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedUsers = filteredUsers.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   const UserAvatar = ({ user }: { user: UserProfile }) => (
     <div className="w-9 h-9 rounded-full bg-slate-800 text-indigo-400 flex items-center justify-center font-bold text-sm uppercase shrink-0">
@@ -151,7 +157,7 @@ export default function UsersManagement() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher par nom ou email..." value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
@@ -204,7 +210,7 @@ export default function UsersManagement() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                {filteredUsers.map((u) => (
+                {pagedUsers.map((u) => (
                   <tr key={u.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -235,7 +241,7 @@ export default function UsersManagement() {
       ) : (
         /* ── VUE CARTE ── */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filteredUsers.map((u) => (
+          {pagedUsers.map((u) => (
             <div key={u.id} className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col gap-3 hover:border-indigo-200 transition-all">
               {/* En-tête carte */}
               <div className="flex items-center gap-3">
@@ -263,6 +269,15 @@ export default function UsersManagement() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filteredUsers.length > PER_PAGE && (
+        <div className="flex flex-col items-center gap-2 py-4">
+          <Pagination page={currentPage} pages={pageCount} onChange={setPage} />
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {(currentPage - 1) * PER_PAGE + 1}–{Math.min(currentPage * PER_PAGE, filteredUsers.length)} sur {filteredUsers.length} comptes
+          </p>
         </div>
       )}
 

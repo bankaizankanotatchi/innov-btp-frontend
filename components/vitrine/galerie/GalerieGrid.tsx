@@ -109,11 +109,11 @@ export default function GalerieGrid({
                     type="button"
                     onClick={() => setLightboxIndex(index)}
                     className="block w-full cursor-zoom-in"
-                    aria-label={`Agrandir : ${item.title}`}
+                    aria-label={`Agrandir : ${item.title || item.category}`}
                   >
                     <Image
                       src={item.src}
-                      alt={item.title}
+                      alt={item.title || item.category}
                       width={900}
                       height={700}
                       sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -122,7 +122,7 @@ export default function GalerieGrid({
                     <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition">
                       <div className="absolute bottom-0 p-4 text-left">
                         <span className="block text-xs text-yellow-400 uppercase">{item.category}</span>
-                        <span className="block text-sm text-white font-semibold">{item.title}</span>
+                        {item.title && <span className="block text-sm text-white font-semibold">{item.title}</span>}
                       </div>
                     </div>
                   </button>
@@ -163,14 +163,14 @@ export default function GalerieGrid({
             >
               <Image
                 src={current.src}
-                alt={current.title}
+                alt={current.title || current.category}
                 width={1600}
                 height={1200}
                 sizes="100vw"
                 className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
               />
               <div className="mt-3 text-white">
-                <p className="font-semibold">{current.title}</p>
+                {current.title && <p className="font-semibold">{current.title}</p>}
                 {current.description && <p className="text-sm text-white/70">{current.description}</p>}
                 {current.project && (
                   <Link href={`/projet/${current.project.id}`} className="text-sm text-[#F5C22A] underline underline-offset-4">

@@ -9,7 +9,7 @@ import {
 import { contactService, ContactMessage, UNREAD_EVENT } from '@/services/contact';
 import { useAuth } from '@/hooks/useAuth';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 const timeFmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
 const dayFmt = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' });

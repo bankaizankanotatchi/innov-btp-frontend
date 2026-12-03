@@ -10,6 +10,7 @@ import {
 import { projectService, Project } from '@/services/project';
 import { clientCache } from '@/services/cache';
 import { MultiImageUploader } from '@/components/dashboard/ImageUploader';
+import Pagination from '@/components/ui/Pagination';
 
 const EMPTY_FORM = {
   name: '',
@@ -25,6 +26,7 @@ const inputClass =
 const labelClass = 'text-[10px] font-bold text-slate-400 uppercase tracking-wide';
 
 export default function ProjectsManagement() {
+  const [page, setPage] = useState(1);
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -133,6 +135,10 @@ export default function ProjectsManagement() {
     p.client_name?.toLowerCase().includes(q) ||
     p.location?.toLowerCase().includes(q)
   );
+  const PER_PAGE = 10;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const paged = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   return (
     <div className="space-y-6">
@@ -141,7 +147,7 @@ export default function ProjectsManagement() {
         <div className="relative w-full sm:max-w-xs">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Rechercher un projet, un client..." value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <button onClick={openAdd}
@@ -165,7 +171,7 @@ export default function ProjectsManagement() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {filtered.map((p) => (
+          {paged.map((p) => (
             <div key={p.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:border-indigo-200 transition">
               <div className="relative aspect-[4/3] bg-slate-100">
                 {p.images[0]
@@ -206,6 +212,15 @@ export default function ProjectsManagement() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filtered.length > PER_PAGE && (
+        <div className="flex flex-col items-center gap-2 py-4">
+          <Pagination page={currentPage} pages={pageCount} onChange={setPage} />
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {(currentPage - 1) * PER_PAGE + 1}–{Math.min(currentPage * PER_PAGE, filtered.length)} sur {filtered.length} projets
+          </p>
         </div>
       )}
 

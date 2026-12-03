@@ -21,6 +21,7 @@ import {
   Images,
   History,
   MessageSquare,
+  Tag,
 } from 'lucide-react';
 import { authService } from '@/services/auth';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
@@ -46,6 +47,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { label: "Catégories", href: "/dashboard/categories", icon: Layers },
     { label: "Projets", href: "/dashboard/projects", icon: Briefcase },
     { label: "Galerie", href: "/dashboard/gallery", icon: Images },
+    { label: "Catégories photos", href: "/dashboard/gallery-categories", icon: Tag },
     { label: "Historique", href: "/dashboard/history", icon: History, adminOnly: true },
     { label: "Utilisateurs", href: "/dashboard/users", icon: Users, adminOnly: true },
   ].filter((item) => !item.adminOnly || user?.role === 'admin');
