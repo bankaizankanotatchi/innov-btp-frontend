@@ -19,9 +19,11 @@ import {
   User,
   Briefcase,
   Images,
-  History
+  History,
+  MessageSquare,
 } from 'lucide-react';
 import { authService } from '@/services/auth';
+import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, logout, refreshUser } = useAuth();
@@ -35,9 +37,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [newPassword, setNewPassword] = React.useState('');
   const [updatingProfile, setUpdatingProfile] = React.useState(false);
   const [profileError, setProfileError] = React.useState<string | null>(null);
+  const unreadMessages = useUnreadMessages(!!user && user.role === 'admin');
 
   const menuItems = [
     { label: "Vue d'ensemble", href: "/dashboard", icon: LayoutDashboard },
+    { label: "Messages", href: "/dashboard/messages", icon: MessageSquare },
     { label: "Produits", href: "/dashboard/products", icon: ShoppingBag },
     { label: "Catégories", href: "/dashboard/categories", icon: Layers },
     { label: "Projets", href: "/dashboard/projects", icon: Briefcase },
@@ -135,6 +139,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 >
                   <Icon className="w-4 h-4 shrink-0" />
                   {item.label}
+                  {item.href === '/dashboard/messages' && unreadMessages > 0 && (
+                    <span
+                      className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold leading-5 text-center tabular-nums"
+                      aria-label={`${unreadMessages} message(s) non lu(s)`}
+                    >
+                      {unreadMessages > 99 ? '99+' : unreadMessages}
+                    </span>
+                  )}
                 </Link>
               );
             })}

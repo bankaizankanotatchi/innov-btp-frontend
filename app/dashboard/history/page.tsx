@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, History, Loader2 } from 'lucide-
 import { auditService, AuditLog, PaginatedAuditLogs } from '@/services/audit';
 
 const ENTITY_LABELS: Record<string, string> = {
+  contact_message: 'Message de contact',
   product: 'Produit',
   category: 'Catégorie produit',
   user: 'Utilisateur',
@@ -39,6 +40,7 @@ const ACTION_STYLES: Record<string, { label: string; className: string }> = {
   update: { label: 'a modifié', className: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
   delete: { label: 'a supprimé', className: 'bg-rose-50 text-rose-700 border-rose-100' },
   status: { label: 'a changé le statut de', className: 'bg-amber-50 text-amber-700 border-amber-100' },
+  reply: { label: 'a répondu à', className: 'bg-emerald-50 text-emerald-700 border-emerald-100' },
 };
 
 const dateFmt = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
@@ -123,6 +125,7 @@ export default function HistoryPage() {
           <option value="update">Modifications</option>
           <option value="delete">Suppressions</option>
           <option value="status">Changements de statut</option>
+          <option value="reply">Réponses aux messages</option>
         </select>
         {data && <span className="sm:ml-auto text-[11px] text-slate-400 font-semibold">{data.total} action(s)</span>}
       </div>

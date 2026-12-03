@@ -98,8 +98,8 @@ export default function RootLayout({
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 4.0163,
-      "longitude": 9.8322
+      "latitude": 4.015931,
+      "longitude": 9.819577
     },
     "openingHoursSpecification": [
       {

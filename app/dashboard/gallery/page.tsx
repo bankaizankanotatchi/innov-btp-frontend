@@ -116,7 +116,7 @@ export default function GalleryManagement() {
   };
 
   const deleteCategory = async (c: GalleryCategory) => {
-    if (!confirm(`Supprimer la catégorie "${c.name}" ? Ses photos passeront "Sans catégorie".`)) return;
+    if (!confirm(`Supprimer la catégorie "${c.name}" ? (Impossible si des photos l'utilisent encore.)`)) return;
     try {
       await galleryService.deleteCategory(c.id);
       if (activeCat === c.id) setActiveCat('all');

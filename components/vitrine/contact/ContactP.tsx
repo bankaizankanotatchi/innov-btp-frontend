@@ -465,7 +465,7 @@ const Contact = () => {
                 </div>
               </div>
               <a
-                href="https://maps.google.com/?q=Japoma,Douala,Cameroun"
+                href="https://www.google.com/maps/search/?api=1&query=4.015931,9.819577"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs font-semibold text-[#164D86] hover:text-[#0e3560] transition-colors duration-200"
@@ -480,7 +480,7 @@ const Contact = () => {
 
             {/* Google Maps embed — Japoma, Douala */}
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15919.5!2d9.7900!3d4.0300!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061128b9d7b2b2f%3A0x0!2sJapoma%2C+Douala%2C+Cameroon!5e0!3m2!1sfr!2sfr!4v1"
+              src="https://maps.google.com/maps?q=4.015931,9.819577&z=17&hl=fr&output=embed"
               width="100%"
               height="400"
               style={{ border: "none", display: "block" }}
