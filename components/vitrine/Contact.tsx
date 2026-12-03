@@ -345,7 +345,7 @@ const Contact = () => {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Lundi - Vendredi</p>
+                    <p className="text-sm text-gray-500">Lundi - Samedi</p>
                     <p className="text-base font-semibold text-[#0d1b2e]">7h30 - 17h30</p>
                   </div>
                 </div>
@@ -356,7 +356,7 @@ const Contact = () => {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Samedi - Dimanche</p>
+                    <p className="text-sm text-gray-500">Dimanche</p>
                     <p className="text-base font-semibold text-[#0d1b2e]">Fermé</p>
                   </div>
                 </div>
@@ -397,7 +397,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Téléphone</p>
-                    <p className="text-base font-semibold text-[#0d1b2e]">+237 670 35 92 59</p>
+                    <p className="text-base font-semibold text-[#0d1b2e]">+237 673 64 96 58</p>
                   </div>
                 </div>
 

@@ -16,7 +16,10 @@ import {
   Menu,
   X,
   Loader2,
-  User
+  User,
+  Briefcase,
+  Images,
+  History
 } from 'lucide-react';
 import { authService } from '@/services/auth';
 
@@ -37,6 +40,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { label: "Vue d'ensemble", href: "/dashboard", icon: LayoutDashboard },
     { label: "Produits", href: "/dashboard/products", icon: ShoppingBag },
     { label: "Catégories", href: "/dashboard/categories", icon: Layers },
+    { label: "Projets", href: "/dashboard/projects", icon: Briefcase },
+    { label: "Galerie", href: "/dashboard/gallery", icon: Images },
+    { label: "Historique", href: "/dashboard/history", icon: History },
     { label: "Utilisateurs", href: "/dashboard/users", icon: Users },
   ];
 

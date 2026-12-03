@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Projets", href: "/projet" },
+  { label: "Galerie", href: "/galerie" },
   { label: "Quincaillerie", href: "/quincaillerie" },
   { label: "Blog", href: "/blog" },
   { label: "À propos", href: "/a-propos" },

@@ -47,9 +47,9 @@ const PROMISES = [
 ];
 
 const STATS = [
-  { value: "2015",   label: "Fondation", gold: false },
+  { value: "2019",   label: "Fondation", gold: false },
   { value: "98%",    label: "Clients satisfaits", gold: true  },
-  { value: "7j/7",   label: "Disponibilité", gold: false },
+  { value: "6j/7",   label: "Disponibilité", gold: false },
   { value: "Clé en main", label: "Accompagnement", gold: true  },
 ];
 
