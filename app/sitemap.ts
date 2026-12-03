@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/data/blog-data";
 import { productService } from "@/services/product";
+import { getProjects } from "@/lib/public-api";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://innov-btp.com";
@@ -10,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/services",
     "/projet",
+    "/galerie",
     "/quincaillerie",
     "/blog",
     "/a-propos",
@@ -45,5 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Erreur lors de la génération du sitemap des produits:", error);
   }
 
-  return [...staticRoutes, ...blogRoutes, ...productRoutes];
+  // 4. Routes des projets réalisés
+  const projectRoutes: MetadataRoute.Sitemap = (await getProjects()).map((project) => ({
+    url: `${baseUrl}/projet/${project.id}`,
+    lastModified: new Date(project.created_at),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...productRoutes, ...projectRoutes];
 }

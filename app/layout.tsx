@@ -109,7 +109,8 @@ export default function RootLayout({
           "Tuesday",
           "Wednesday",
           "Thursday",
-          "Friday"
+          "Friday",
+          "Saturday"
         ],
         "opens": "07:30",
         "closes": "17:30"
