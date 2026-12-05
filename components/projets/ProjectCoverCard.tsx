@@ -35,9 +35,9 @@ export default function ProjectCoverCard({
   const photos = project.images.length;
 
   const body = (
-    <article className="pcard group relative grid h-64 sm:h-[17rem] grid-cols-[1fr_44%] overflow-hidden bg-white shadow-[0_18px_30px_-18px_rgba(13,27,42,0.35)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_26px_40px_-20px_rgba(13,27,42,0.45)]">
+    <article className="pcard group relative flex h-full flex-col overflow-hidden sm:grid sm:min-h-[17rem] sm:grid-cols-[1fr_44%] bg-white shadow-[0_18px_30px_-18px_rgba(13,27,42,0.35)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_26px_40px_-20px_rgba(13,27,42,0.45)]">
       {/* ── Texte ── */}
-      <div className="relative z-20 flex min-w-0 flex-col py-5 pl-5 pr-3 sm:py-6 sm:pl-7">
+      <div className="relative z-20 flex min-w-0 flex-1 flex-col px-5 py-5 sm:py-6 sm:pl-7 sm:pr-3">
         {/* Marque */}
         <p className="flex items-center gap-1.5 text-[11px] sm:text-xs" style={{ color: BLUE }}>
           <HardHat className="pcard-spin h-4 w-4 shrink-0 text-[#D6AB23]" />
@@ -71,7 +71,7 @@ export default function ProjectCoverCard({
       </div>
 
       {/* ── Photo ── */}
-      <div className="relative h-full overflow-hidden bg-[#EAF1F8]">
+      <div className="relative order-first h-48 overflow-hidden bg-[#EAF1F8] sm:order-none sm:h-auto">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -93,7 +93,7 @@ export default function ProjectCoverCard({
   return (
     <>
       {href ? (
-        <Link href={href} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164D86]">
+        <Link href={href} className="block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164D86]">
           {body}
         </Link>
       ) : body}
