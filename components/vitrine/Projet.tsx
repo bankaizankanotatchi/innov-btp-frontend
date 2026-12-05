@@ -1,91 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ProjectCoverCard from "@/components/projets/ProjectCoverCard";
 import Link from "next/link";
 import type { Project } from "@/services/project";
 
 export function ProjetCard({ projet }: { projet: Project }) {
-  const src = projet.images[0]?.image_url;
-  const categorie = projet.client_name || projet.location || "Projet réalisé";
-  const titre = projet.name;
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <Link href={`/projet/${projet.id}`}
-      className="relative overflow-hidden cursor-pointer group"
-      style={{ aspectRatio: "4/3" }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Image */}
-      {src ? (
-      <Image
-        src={src}
-        alt={titre}
-        fill
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover"
-        style={{
-          transform: hovered ? "scale(1.06)" : "scale(1)",
-          transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1)",
-        }}
-      />
-      ) : (
-        <div className="absolute inset-0 bg-[#0D1B2A]" />
-      )}
-
-      {/* Dégradé de lisibilité */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent" />
-
-      {/* Overlay au survol */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "rgba(245,194,42,0.72)",
-          opacity: hovered ? 1 : 0,
-          transition: "opacity 0.4s ease",
-        }}
-      />
-
-      {/* Texte — toujours visible en bas gauche */}
-      <div className="absolute bottom-0 left-0 p-5 z-10">
-        <p
-          className="text-[10.5px] font-semibold uppercase tracking-[0.2em] mb-1"
-          style={{
-            color: hovered ? "#0D1B2A" : "rgba(255,255,255,0.75)",
-            transition: "color 0.3s ease",
-          }}
-        >
-          {categorie}
-        </p>
-        <h3
-          className="font-black uppercase leading-tight"
-          style={{
-            fontSize: "clamp(0.85rem, 1.4vw, 1.1rem)",
-            color: hovered ? "#0D1B2A" : "white",
-            transition: "color 0.3s ease",
-          }}
-        >
-          {titre}
-        </h3>
-      </div>
-
-      {/* Flèche au survol */}
-      <div
-        className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center bg-[#0D1B2A] rounded-full"
-        style={{
-          opacity: hovered ? 1 : 0,
-          transform: hovered ? "scale(1)" : "scale(0.7)",
-          transition: "opacity 0.3s ease, transform 0.3s ease",
-        }}
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7 17L17 7M17 7H7M17 7v10" />
-        </svg>
-      </div>
-    </Link>
-  );
+  return <ProjectCoverCard project={projet} href={`/projet/${projet.id}`} />;
 }
 
 const Projet = ({ projets }: { projets: Project[] }) => {
@@ -148,7 +69,7 @@ const Projet = ({ projets }: { projets: Project[] }) => {
           </div>
 
           {/* ── GRILLE 3×2 ── */}
-          <div className="pj-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="pj-3 grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
             {projets.map((p) => (
               <ProjetCard key={p.id} projet={p} />
             ))}
