@@ -171,7 +171,7 @@ export default function ProjectsManagement() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 rounded-2xl bg-[#F7D6B5] p-4 sm:p-6">
           {paged.map((p) => (
             <ProjectCoverCard
               key={p.id}

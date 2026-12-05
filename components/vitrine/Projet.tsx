@@ -38,7 +38,7 @@ const Projet = ({ projets }: { projets: Project[] }) => {
 
       <section
         ref={sectionRef}
-        className={`bg-white overflow-hidden py-10 md:py-24 ${visible ? "pj-visible" : ""}`}
+        className={`bg-[#F7D6B5] overflow-hidden py-10 md:py-24 ${visible ? "pj-visible" : ""}`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
 
@@ -59,7 +59,7 @@ const Projet = ({ projets }: { projets: Project[] }) => {
 
             {/* Droite — description */}
             <div className="pj-2">
-              <p className="text-[14px] text-gray-500 leading-relaxed">
+              <p className="text-[14px] text-[#7A5A48] leading-relaxed">
                 Nous réalisons des projets de construction sur mesure qui reflètent
                 le savoir-faire et l&apos;innovation d&apos;INNOV-BTP SARL. Nos ingénieurs
                 et architectes s&apos;engagent pour des résultats durables, des matériaux
