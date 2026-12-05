@@ -36,7 +36,7 @@ export default function ProjectCoverCard({
   const photos = project.images.length;
 
   const body = (
-    <article className="group relative grid h-60 sm:h-64 grid-cols-[42%_1fr] overflow-hidden rounded-3xl bg-white border border-[#164D86]/10 shadow-[0_10px_30px_-18px_rgba(13,27,42,0.35)] transition-[box-shadow,border-color] duration-200 ease-out [@media(hover:hover)]:hover:border-[#164D86]/25 [@media(hover:hover)]:hover:shadow-[0_18px_40px_-20px_rgba(13,27,42,0.45)]">
+    <article className="group relative grid h-60 sm:h-64 grid-cols-[42%_1fr] overflow-hidden bg-white shadow-[0_12px_32px_-14px_rgba(13,27,42,0.30)] transition-shadow duration-200 ease-out [@media(hover:hover)]:hover:shadow-[0_20px_44px_-16px_rgba(13,27,42,0.42)]">
       {/* Couverture */}
       <div className="relative h-full overflow-hidden bg-[#EAF1F8]">
         {cover ? (
@@ -60,12 +60,12 @@ export default function ProjectCoverCard({
         )}
       </div>
 
-      {/* Panneau texte : bord arrondi qui mord sur la photo */}
-      <div className="relative -ml-6 flex min-w-0 flex-col rounded-l-[2rem] bg-white py-4 pl-6 pr-4 sm:py-5 sm:pl-7 sm:pr-5">
-        {/* Motif discret façon pétale, aux couleurs de la marque */}
-        <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#FBC12A]/15" />
-        <span aria-hidden="true" className="pointer-events-none absolute -right-2 top-10 h-8 w-8 rounded-full bg-[#164D86]/[0.07]" />
+      {/* Motif en pétales à cheval sur la séparation photo / texte */}
+      <Petals className="pointer-events-none absolute left-[42%] top-[30%] z-10 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-[#FBC12A]/35" />
+      <Petals className="pointer-events-none absolute left-[42%] bottom-2 z-10 h-12 w-12 -translate-x-[15%] text-[#FBC12A]/25" />
 
+      {/* Texte */}
+      <div className="relative z-20 flex min-w-0 flex-col py-4 pl-8 pr-4 sm:py-5 sm:pl-10 sm:pr-5">
         <p className="relative flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8860B]">
           <Building2 className="h-3 w-3 shrink-0" />
           <span className="truncate">{truncate(project.client_name, LIMITS.client) || 'Client privé'}</span>
@@ -98,8 +98,19 @@ export default function ProjectCoverCard({
   );
 
   return href ? (
-    <Link href={href} className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164D86]">
+    <Link href={href} className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164D86]">
       {body}
     </Link>
   ) : body;
+}
+
+/** Fleur décorative à 5 pétales (couleur via `currentColor`). */
+function Petals({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={className} fill="currentColor">
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse key={a} cx="50" cy="27" rx="13" ry="24" transform={`rotate(${a} 50 50)`} />
+      ))}
+    </svg>
+  );
 }
