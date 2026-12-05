@@ -19,12 +19,12 @@ export default async function ProjetsPage() {
   return (
     <>
       <HeroSection title="Nos" highlight="Projets" subtitle="réalisés pour nos clients." />
-      <section className="bg-[#F7D6B5] py-12 md:py-20">
+      <section className="bg-white py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
           {projets.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-[#0D1B2A] font-bold text-lg">Nos réalisations arrivent bientôt.</p>
-              <p className="text-[#7A5A48] text-sm mt-2">
+              <p className="text-gray-500 text-sm mt-2">
                 Nous publions actuellement nos projets. Revenez prochainement ou contactez-nous pour en savoir plus.
               </p>
             </div>

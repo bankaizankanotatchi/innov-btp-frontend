@@ -14,8 +14,6 @@ export function truncate(text: string | null | undefined, max: number): string {
 
 export const LIMITS = { client: 40, name: 60, location: 36, description: 110 };
 
-/** Fond pêche du modèle, à poser derrière la grille de cartes. */
-export const CARD_BG = 'bg-[#F7D6B5]';
 const BROWN = '#9A6A4B';
 
 /**

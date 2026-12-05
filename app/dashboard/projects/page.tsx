@@ -142,7 +142,7 @@ export default function ProjectsManagement() {
   const paged = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   return (
-    <div className="-m-6 lg:-m-10 min-h-full space-y-6 bg-[#F7D6B5] p-6 lg:p-10">
+    <div className="space-y-6">
       {/* Barre d'actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
         <div className="relative w-full sm:max-w-xs">
