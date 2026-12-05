@@ -142,7 +142,7 @@ export default function ProjectsManagement() {
   const paged = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   return (
-    <div className="space-y-6">
+    <div className="-m-6 lg:-m-10 min-h-full space-y-6 bg-[#F7D6B5] p-6 lg:p-10">
       {/* Barre d'actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
         <div className="relative w-full sm:max-w-xs">
@@ -171,7 +171,7 @@ export default function ProjectsManagement() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 rounded-2xl bg-[#F7D6B5] p-4 sm:p-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {paged.map((p) => (
             <ProjectCoverCard
               key={p.id}
