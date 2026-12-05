@@ -2,14 +2,153 @@
 
 import React, { useState, useEffect } from 'react';
 import Pagination from '@/components/ui/Pagination';
-import { categoryService, Category } from '@/services/category';
+import { categoryService, Category, Subcategory } from '@/services/category';
 import { productService } from '@/services/product';
 import { toast } from 'react-toastify';
 import { clientCache } from '@/services/cache';
 import {
   Plus, Edit, Trash2, Layers, Loader2, X, Search,
-  LayoutList, LayoutGrid
+  LayoutList, LayoutGrid, Check, ListTree
 } from 'lucide-react';
+
+/** Panneau latéral : sous-catégories d'une catégorie (lister, ajouter, renommer, supprimer). */
+function SubcategoriesDrawer({ category, onClose, onChanged }: {
+  category: Category;
+  onClose: () => void;
+  onChanged: () => Promise<void>;
+}) {
+  const subs = category.subcategories ?? [];
+  const [newName, setNewName] = useState('');
+  const [editing, setEditing] = useState<{ id: number; name: string } | null>(null);
+  const [busy, setBusy] = useState<number | 'new' | null>(null);
+
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newName.trim()) return;
+    setBusy('new');
+    try {
+      await categoryService.createSubcategory(category.id, newName.trim());
+      toast.success(`Sous-catégorie « ${newName.trim()} » ajoutée`);
+      setNewName('');
+      await onChanged();
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const rename = async () => {
+    if (!editing?.name.trim()) return;
+    setBusy(editing.id);
+    try {
+      await categoryService.updateSubcategory(editing.id, editing.name.trim());
+      setEditing(null);
+      await onChanged();
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const remove = async (sub: Subcategory) => {
+    if (!confirm(`Supprimer la sous-catégorie « ${sub.name} » ?`)) return;
+    setBusy(sub.id);
+    try {
+      await categoryService.deleteSubcategory(sub.id);
+      toast.success('Sous-catégorie supprimée');
+      await onChanged();
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+      <div onClick={onClose} className="absolute inset-0 bg-slate-900/40" />
+      <div className="relative w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col z-10 animate-slide-left">
+        <div className="h-20 border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
+          <div className="min-w-0">
+            <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
+              <ListTree className="w-4 h-4 text-indigo-500" />
+              Sous-catégories
+            </h3>
+            <p className="text-[11px] text-slate-500 truncate">{category.name} · facultatives pour un produit</p>
+          </div>
+          <button onClick={onClose} aria-label="Fermer" className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6">
+          {subs.length === 0 ? (
+            <p className="text-xs text-slate-500 text-center py-10">
+              Aucune sous-catégorie. Les produits de « {category.name} » restent classés dans la catégorie seule.
+            </p>
+          ) : (
+            <ul className="divide-y divide-slate-100 border border-slate-100 rounded-xl">
+              {subs.map((sub) => {
+                const isEditing = editing?.id === sub.id;
+                return (
+                  <li key={sub.id} className="flex items-center gap-2 px-3 py-2.5">
+                    {isEditing ? (
+                      <input value={editing.name} autoFocus aria-label="Nouveau nom"
+                        onChange={(e) => setEditing({ id: sub.id, name: e.target.value })}
+                        onKeyDown={(e) => { if (e.key === 'Enter') rename(); if (e.key === 'Escape') setEditing(null); }}
+                        className="flex-1 bg-slate-50 border border-indigo-300 rounded-lg px-3 py-1.5 text-xs outline-none" />
+                    ) : (
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-slate-800 truncate">{sub.name}</p>
+                        <p className="text-[11px] text-slate-500">{sub.product_count} produit{sub.product_count > 1 ? 's' : ''}</p>
+                      </div>
+                    )}
+                    {isEditing ? (
+                      <>
+                        <button onClick={rename} disabled={busy === sub.id} aria-label="Enregistrer"
+                          className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 cursor-pointer">
+                          {busy === sub.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                        </button>
+                        <button onClick={() => setEditing(null)} aria-label="Annuler" className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+                          <X className="w-4 h-4" />
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button onClick={() => setEditing({ id: sub.id, name: sub.name })} aria-label={`Renommer ${sub.name}`}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer">
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        <button onClick={() => remove(sub)} disabled={sub.product_count > 0 || busy === sub.id}
+                          aria-label={`Supprimer ${sub.name}`}
+                          title={sub.product_count > 0 ? `Utilisée par ${sub.product_count} produit(s) : changez-les de sous-catégorie d'abord` : 'Supprimer'}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-slate-400">
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        <form onSubmit={add} className="border-t border-slate-200/80 p-6 flex gap-2 shrink-0">
+          <label htmlFor="new-sub" className="sr-only">Nouvelle sous-catégorie</label>
+          <input id="new-sub" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Ex : Robinetterie"
+            className="flex-1 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-2.5 px-4 text-xs text-slate-800 outline-none" />
+          <button type="submit" disabled={busy === 'new' || !newName.trim()}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            {busy === 'new' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Ajouter
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
 
 export default function CategoriesManagement() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -29,6 +168,7 @@ export default function CategoriesManagement() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subsForId, setSubsForId] = useState<number | null>(null);
 
   const loadData = async () => {
     const cachedCategories = clientCache.get<Category[]>('categories');
@@ -114,9 +254,11 @@ export default function CategoriesManagement() {
 
   const handleDelete = async (id: number, catName: string) => {
     const count = productCounts[id] || 0;
-    let msg = `Supprimer la catégorie "${catName}" ?`;
-    if (count > 0) msg = `Cette catégorie contient ${count} produit(s). ${msg}`;
-    if (confirm(msg)) {
+    if (count > 0) {
+      toast.error(`« ${catName} » contient ${count} produit(s) : déplacez-les ou supprimez-les d'abord.`);
+      return;
+    }
+    if (confirm(`Supprimer la catégorie "${catName}" et ses sous-catégories ?`)) {
       try {
         await categoryService.deleteCategory(id);
         toast.success("Catégorie supprimée");
@@ -195,7 +337,7 @@ export default function CategoriesManagement() {
               <thead className="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
                 <tr>
                   <th className="px-6 py-4">Nom de catégorie</th>
-                  <th className="px-6 py-4">Description</th>
+                  <th className="px-6 py-4">Sous-catégories</th>
                   <th className="px-6 py-4 text-center">Produits</th>
                   <th className="px-6 py-4 text-center">Actions</th>
                 </tr>
@@ -205,7 +347,11 @@ export default function CategoriesManagement() {
                   <tr key={cat.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4 font-bold text-slate-900 text-sm">{cat.name}</td>
                     <td className="px-6 py-4">
-                      <span className="line-clamp-2 max-w-sm text-slate-500">{cat.description || "—"}</span>
+                      <button onClick={() => setSubsForId(cat.id)}
+                        className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer">
+                        <ListTree className="w-3.5 h-3.5" />
+                        {(cat.subcategories?.length ?? 0) > 0 ? `${cat.subcategories!.length} sous-catégorie${cat.subcategories!.length > 1 ? 's' : ''}` : 'Ajouter'}
+                      </button>
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className="bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded">
@@ -245,6 +391,20 @@ export default function CategoriesManagement() {
                   <span className="inline-block mt-1.5 text-[10px] bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded">
                     {productCounts[cat.id] || 0} produit{(productCounts[cat.id] || 0) > 1 ? 's' : ''}
                   </span>
+                  {(cat.subcategories?.length ?? 0) > 0 && (
+                    <div className="flex flex-wrap gap-1 mt-2">
+                      {cat.subcategories!.slice(0, 4).map((sub) => (
+                        <span key={sub.id} className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{sub.name}</span>
+                      ))}
+                      {cat.subcategories!.length > 4 && (
+                        <span className="text-[10px] text-slate-500 px-1 py-0.5">+{cat.subcategories!.length - 4}</span>
+                      )}
+                    </div>
+                  )}
+                  <button onClick={() => setSubsForId(cat.id)}
+                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                    <ListTree className="w-3 h-3" /> Gérer les sous-catégories
+                  </button>
                 </div>
               </div>
               <div className="flex flex-col gap-1 shrink-0">
@@ -269,6 +429,18 @@ export default function CategoriesManagement() {
             {(currentPage - 1) * PER_PAGE + 1}–{Math.min(currentPage * PER_PAGE, filteredCategories.length)} sur {filteredCategories.length} catégories
           </p>
         </div>
+      )}
+
+      {subsForId !== null && categories.find((c) => c.id === subsForId) && (
+        <SubcategoriesDrawer
+          category={categories.find((c) => c.id === subsForId)!}
+          onClose={() => setSubsForId(null)}
+          onChanged={async () => {
+            clientCache.invalidate('categories');
+            clientCache.invalidate('admin-products');
+            await loadData();
+          }}
+        />
       )}
 
       {/* ── Modale Drawer (Modal Sheet) ── */}

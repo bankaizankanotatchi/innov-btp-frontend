@@ -30,8 +30,11 @@ export default function ProductsManagement() {
 
   const [formData, setFormData] = useState({
     name: '', description: '', price: 0, stock: 0,
-    category_id: '' as string | number, image_url: '', is_active: true
+    category_id: '' as string | number, subcategory_id: '' as string | number,
+    reference: '', price_2: '' as string | number,
+    image_url: '', is_active: true
   });
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'hidden'>('all');
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
@@ -74,6 +77,9 @@ export default function ProductsManagement() {
     const { name, value, type } = e.target;
     if (type === 'checkbox') {
       setFormData(prev => ({ ...prev, [name]: (e.target as HTMLInputElement).checked }));
+    } else if (name === 'category_id') {
+      // Changer de catégorie retire la sous-catégorie (elle appartient à l'ancienne)
+      setFormData(prev => ({ ...prev, category_id: value, subcategory_id: '' }));
     } else {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
@@ -88,7 +94,7 @@ export default function ProductsManagement() {
 
   const handleOpenAdd = () => {
     setEditingProduct(null);
-    setFormData({ name: '', description: '', price: 0, stock: 0, category_id: categories[0]?.id || '', image_url: '', is_active: true });
+    setFormData({ name: '', description: '', price: 0, stock: 0, category_id: categories[0]?.id || '', subcategory_id: '', reference: '', price_2: '', image_url: '', is_active: true });
     setImageFile(null);
     setPreviewUrl('');
     setModalOpen(true);
@@ -100,6 +106,9 @@ export default function ProductsManagement() {
       name: product.name, description: product.description || '',
       price: product.price, stock: product.stock,
       category_id: product.category_id || '',
+      subcategory_id: product.subcategory_id || '',
+      reference: product.reference || '',
+      price_2: product.price_2 ?? '',
       image_url: product.image_url || '', is_active: product.is_active
     });
     setImageFile(null);
@@ -133,6 +142,9 @@ export default function ProductsManagement() {
         price: Number(formData.price),
         stock: Number(formData.stock),
         category_id: formData.category_id ? Number(formData.category_id) : null,
+        subcategory_id: formData.subcategory_id ? Number(formData.subcategory_id) : null,
+        reference: formData.reference.trim() || null,
+        price_2: formData.price_2 === '' ? null : Number(formData.price_2),
         image_url: finalImageUrl,
         is_active: formData.is_active
       };
@@ -170,11 +182,18 @@ export default function ProductsManagement() {
     }
   };
 
+  const q = searchQuery.toLowerCase();
   const filteredProducts = products.filter(p =>
-    p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.category?.name.toLowerCase().includes(searchQuery.toLowerCase())
+    (statusFilter === 'all' || (statusFilter === 'active' ? p.is_active : !p.is_active)) && (
+      p.name.toLowerCase().includes(q) ||
+      p.reference?.toLowerCase().includes(q) ||
+      p.description?.toLowerCase().includes(q) ||
+      p.category?.name.toLowerCase().includes(q) ||
+      p.subcategory?.name.toLowerCase().includes(q)
+    )
   );
+  const hiddenCount = products.filter((p) => !p.is_active).length;
+  const formSubcategories = categories.find((c) => String(c.id) === String(formData.category_id))?.subcategories ?? [];
 
   const PER_PAGE = 10;
   const pageCount = Math.max(1, Math.ceil(filteredProducts.length / PER_PAGE));
@@ -188,11 +207,18 @@ export default function ProductsManagement() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
         <div className="relative w-full sm:max-w-xs">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input type="text" placeholder="Rechercher un produit..." value={searchQuery}
+          <input type="text" placeholder="Nom, code, catégorie..." value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
         <div className="flex items-center gap-2">
+          <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value as typeof statusFilter); setPage(1); }}
+            aria-label="Filtrer par statut"
+            className="bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl py-2.5 px-3 text-xs font-semibold text-slate-700 outline-none cursor-pointer">
+            <option value="all">Tous les produits ({products.length})</option>
+            <option value="active">Visibles ({products.length - hiddenCount})</option>
+            <option value="hidden">Masqués ({hiddenCount})</option>
+          </select>
           {/* Toggle vue */}
           <div className="flex items-center bg-slate-100 rounded-xl p-1 gap-0.5">
             <button onClick={() => setViewMode('table')} title="Vue tableau"
@@ -254,14 +280,19 @@ export default function ProductsManagement() {
                     </td>
                     <td className="px-6 py-4">
                       <span className="font-bold text-slate-900 block text-sm">{product.name}</span>
+                      {product.reference && <span className="text-[10px] text-slate-500 font-mono">Code {product.reference}</span>}
                       <span className="text-[10px] text-slate-400 line-clamp-1 max-w-xs">{product.description || "—"}</span>
                     </td>
                     <td className="px-6 py-4">
                       <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase">
                         {product.category?.name || "Sans catégorie"}
                       </span>
+                      {product.subcategory && <span className="block text-[11px] text-slate-500 mt-1">› {product.subcategory.name}</span>}
                     </td>
-                    <td className="px-6 py-4 text-right font-bold text-slate-900">{product.price.toLocaleString('fr-FR')}</td>
+                    <td className="px-6 py-4 text-right font-bold text-slate-900">
+                      {product.price.toLocaleString('fr-FR')}
+                      {product.price_2 != null && <span className="block text-[10px] font-medium text-slate-500">Prix 2 : {product.price_2.toLocaleString('fr-FR')}</span>}
+                    </td>
                     <td className="px-6 py-4 text-center">
                       <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
                         {product.stock}
@@ -312,7 +343,7 @@ export default function ProductsManagement() {
                   <p className="font-bold text-slate-900 text-xs line-clamp-1">{product.name}</p>
                   {product.category && (
                     <span className="inline-block mt-0.5 text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
-                      {product.category.name}
+                      {product.category.name}{product.subcategory ? ` › ${product.subcategory.name}` : ''}
                     </span>
                   )}
                   {product.description && (
@@ -404,19 +435,41 @@ export default function ProductsManagement() {
                   className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 placeholder-slate-400 outline-none text-xs font-semibold" />
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Catégorie</label>
-                <select name="category_id" value={formData.category_id} onChange={handleChange}
-                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold">
-                  <option value="">Sans catégorie</option>
-                  {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
-                </select>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Catégorie</label>
+                  <select name="category_id" value={formData.category_id} onChange={handleChange}
+                    className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold">
+                    <option value="">Sans catégorie</option>
+                    {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Sous-catégorie</label>
+                  <select name="subcategory_id" value={formData.subcategory_id} onChange={handleChange}
+                    disabled={formSubcategories.length === 0}
+                    className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold disabled:opacity-60 disabled:cursor-not-allowed">
+                    <option value="">{formSubcategories.length === 0 ? 'Aucune pour cette catégorie' : 'Aucune (facultatif)'}</option>
+                    {formSubcategories.map((sub) => <option key={sub.id} value={sub.id}>{sub.name}</option>)}
+                  </select>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Code article</label>
+                <input type="text" name="reference" value={formData.reference} onChange={handleChange} placeholder="Ex : 121-A"
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold font-mono" />
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Prix (FCFA) *</label>
                   <input type="number" name="price" value={formData.price} onChange={handleChange} min="0" required
+                    className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Prix 2 (FCFA)</label>
+                  <input type="number" name="price_2" value={formData.price_2} onChange={handleChange} min="0" placeholder="Facultatif"
                     className="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl py-3 px-4 text-slate-800 outline-none text-xs font-semibold" />
                 </div>
                 <div className="space-y-1.5">

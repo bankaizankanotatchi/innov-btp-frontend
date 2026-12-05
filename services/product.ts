@@ -1,6 +1,11 @@
 import { apiFetch } from './api';
 import { Category } from './category';
 
+export interface SubcategoryRef {
+  id: number;
+  name: string;
+}
+
 export interface Product {
   id: number;
   name: string;
@@ -9,8 +14,12 @@ export interface Product {
   stock: number;
   image_url: string | null;
   category_id: number | null;
+  subcategory_id?: number | null;
+  reference?: string | null;
+  price_2?: number | null;
   is_active: boolean;
   category?: Category | null;
+  subcategory?: SubcategoryRef | null;
 }
 
 export interface PaginatedProducts {
@@ -26,6 +35,7 @@ export interface ProductFilterParams {
   size?: number;
   q?: string;
   category_id?: number | null;
+  subcategory_id?: number | null;
   min_price?: number;
   max_price?: number;
 }
@@ -37,6 +47,7 @@ export const productService = {
     if (params.size) searchParams.append('size', params.size.toString());
     if (params.q) searchParams.append('q', params.q);
     if (params.category_id) searchParams.append('category_id', params.category_id.toString());
+    if (params.subcategory_id) searchParams.append('subcategory_id', params.subcategory_id.toString());
     if (params.min_price !== undefined) searchParams.append('min_price', params.min_price.toString());
     if (params.max_price !== undefined) searchParams.append('max_price', params.max_price.toString());
 

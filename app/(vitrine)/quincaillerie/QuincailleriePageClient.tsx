@@ -29,10 +29,64 @@ function ProductImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+/** Liste des catégories ; la catégorie choisie déplie ses sous-catégories. */
+function CategoryFilter({ categories, category, subcategory, onSelect, compact = false }: {
+  categories: Category[];
+  category: number | null;
+  subcategory: number | null;
+  onSelect: (category: number | null, subcategory: number | null) => void;
+  compact?: boolean;
+}) {
+  const row = compact ? 'px-3 py-2 rounded-xl text-xs font-semibold' : 'px-3 py-2 rounded-xl text-sm font-medium';
+  const on = 'bg-[#164D86]/10 text-[#164D86] font-bold';
+  const off = 'text-slate-600 hover:bg-slate-50';
+  return (
+    <div className="space-y-1">
+      <button onClick={() => onSelect(null, null)} aria-pressed={category === null}
+        className={`w-full text-left ${row} transition-colors flex items-center justify-between cursor-pointer ${category === null ? on : off}`}>
+        <span>Toutes</span>
+      </button>
+      {categories.map((cat) => {
+        const open = category === cat.id;
+        const subs = cat.subcategories ?? [];
+        return (
+          <div key={cat.id}>
+            <button onClick={() => onSelect(cat.id, null)} aria-pressed={open && subcategory === null} aria-expanded={subs.length ? open : undefined}
+              className={`w-full text-left ${row} transition-colors flex items-center justify-between gap-2 cursor-pointer ${open && subcategory === null ? on : open ? 'text-[#164D86] font-bold hover:bg-slate-50' : off}`}>
+              <span>{cat.name}</span>
+              {subs.length > 0 && (
+                <svg aria-hidden="true" viewBox="0 0 20 20" className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`}>
+                  <path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </button>
+            {open && subs.length > 0 && (
+              <div className="ml-3 mt-1 mb-2 pl-3 border-l border-slate-200 space-y-0.5">
+                {subs.map((sub) => (
+                  <button key={sub.id} onClick={() => onSelect(cat.id, sub.id)} aria-pressed={subcategory === sub.id}
+                    className={`w-full text-left px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${subcategory === sub.id ? on : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}>
+                    {sub.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function QuincailleriePageClient() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<number | null>(null);
+  const selectCategory = (category: number | null, subcategory: number | null) => {
+    setSelectedCategory(category);
+    setSelectedSubcategory(subcategory);
+    setPage(1);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [minPrice, setMinPrice] = useState<number | undefined>(undefined);
   const [maxPrice, setMaxPrice] = useState<number | undefined>(undefined);
@@ -67,6 +121,7 @@ export default function QuincailleriePageClient() {
       const cacheKey = `products-${JSON.stringify({
         page,
         selectedCategory,
+        selectedSubcategory,
         searchQuery,
         minPrice,
         maxPrice
@@ -88,6 +143,7 @@ export default function QuincailleriePageClient() {
           size: 9,
           q: searchQuery || undefined,
           category_id: selectedCategory,
+          subcategory_id: selectedSubcategory,
           min_price: minPrice,
           max_price: maxPrice
         });
@@ -106,11 +162,12 @@ export default function QuincailleriePageClient() {
     }, 300); // Debounce pour la recherche et les prix
 
     return () => clearTimeout(delayDebounce);
-  }, [page, selectedCategory, searchQuery, minPrice, maxPrice]);
+  }, [page, selectedCategory, selectedSubcategory, searchQuery, minPrice, maxPrice]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedCategory(null);
+    setSelectedSubcategory(null);
     setMinPrice(undefined);
     setMaxPrice(undefined);
     setPage(1);
@@ -175,29 +232,8 @@ export default function QuincailleriePageClient() {
             {/* Catégories */}
             <div className="mb-8">
               <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4">Catégories</h3>
-              <div className="space-y-1">
-                <button
-                  onClick={() => { setSelectedCategory(null); setPage(1); }}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-all duration-150 flex items-center justify-between font-medium cursor-pointer ${selectedCategory === null
-                    ? 'bg-[#164D86]/10 text-[#164D86] font-bold'
-                    : 'text-slate-600 hover:bg-slate-50'
-                    }`}
-                >
-                  <span>Toutes</span>
-                </button>
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => { setSelectedCategory(cat.id); setPage(1); }}
-                    className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-all duration-150 flex items-center justify-between font-medium cursor-pointer ${selectedCategory === cat.id
-                      ? 'bg-[#164D86]/10 text-[#164D86] font-bold'
-                      : 'text-slate-600 hover:bg-slate-50'
-                      }`}
-                  >
-                    <span>{cat.name}</span>
-                  </button>
-                ))}
-              </div>
+              <CategoryFilter categories={categories} category={selectedCategory} subcategory={selectedSubcategory}
+                onSelect={selectCategory} />
             </div>
 
             {/* Prix */}
@@ -459,28 +495,9 @@ export default function QuincailleriePageClient() {
                 {/* Catégories */}
                 <div className="mb-8">
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Catégories</h3>
-                  <div className="space-y-1 max-h-60 overflow-y-auto pr-2">
-                    <button
-                      onClick={() => { setSelectedCategory(null); setPage(1); }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between font-semibold ${selectedCategory === null
-                        ? 'bg-[#164D86]/10 text-[#164D86]'
-                        : 'text-slate-600 hover:bg-slate-50'
-                        }`}
-                    >
-                      Toutes
-                    </button>
-                    {categories.map((cat) => (
-                      <button
-                        key={cat.id}
-                        onClick={() => { setSelectedCategory(cat.id); setPage(1); }}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between font-semibold ${selectedCategory === cat.id
-                          ? 'bg-[#164D86]/10 text-[#164D86]'
-                          : 'text-slate-600 hover:bg-slate-50'
-                          }`}
-                      >
-                        {cat.name}
-                      </button>
-                    ))}
+                  <div className="max-h-72 overflow-y-auto pr-2">
+                    <CategoryFilter categories={categories} category={selectedCategory} subcategory={selectedSubcategory}
+                      onSelect={selectCategory} compact />
                   </div>
                 </div>
 
