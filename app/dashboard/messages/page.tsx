@@ -7,7 +7,6 @@ import {
   MapPin, Phone, Search, Send, Trash2,
 } from 'lucide-react';
 import { contactService, ContactMessage, UNREAD_EVENT } from '@/services/contact';
-import { useAuth } from '@/hooks/useAuth';
 
 const PAGE_SIZE = 10;
 
@@ -49,7 +48,6 @@ function lastActivity(m: ContactMessage): { text: string; at: string; mine: bool
 }
 
 export default function MessagesPage() {
-  const { user } = useAuth();
   const [items, setItems] = useState<ContactMessage[]>([]);
   const [total, setTotal] = useState(0);
   const [pages, setPages] = useState(1);
@@ -344,9 +342,9 @@ export default function MessagesPage() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } }}
-                rows={Math.min(6, Math.max(1, draft.split('\n').length))}
+                rows={Math.min(10, Math.max(4, draft.split('\n').length + 1))}
                 placeholder={`Répondre à ${selected.name}… (envoyé à ${selected.email})`}
-                className="flex-1 resize-none bg-white border border-slate-200 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-[14px] text-slate-800 placeholder:text-slate-500 outline-none leading-relaxed"
+                className="flex-1 resize-none bg-white border border-slate-200 focus:border-emerald-500 rounded-xl px-4 py-3 min-h-[7rem] text-[14px] text-slate-800 placeholder:text-slate-500 outline-none leading-relaxed"
               />
               <button
                 type="submit"
@@ -357,9 +355,6 @@ export default function MessagesPage() {
                 {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
               </button>
             </form>
-            <p className="px-4 pb-2 bg-slate-50 text-[11px] text-slate-500">
-              Signé « {user?.full_name || user?.email} » au nom de l&apos;entreprise · Ctrl + Entrée pour envoyer
-            </p>
           </>
         )}
       </section>
