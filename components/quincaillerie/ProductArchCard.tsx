@@ -54,7 +54,7 @@ export default function ProductArchCard({
               src={product.image_url}
               alt={product.name}
               loading="lazy"
-              className="absolute inset-0 m-auto h-[78%] w-[78%] object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
             />
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-[#164D86]/25">
@@ -63,13 +63,13 @@ export default function ProductArchCard({
             </div>
           )}
 
-          {/* Repères de cadrage */}
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[58%] aspect-square">
+          {/* Repères de cadrage (seulement sans photo) */}
+          {!product.image_url && <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[58%] aspect-square">
             <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-lg border-l-2 border-t-2 border-[#164D86]/35" />
             <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-lg border-r-2 border-t-2 border-[#164D86]/35" />
             <span className="absolute left-0 bottom-0 h-5 w-5 rounded-bl-lg border-l-2 border-b-2 border-[#164D86]/35" />
             <span className="absolute right-0 bottom-0 h-5 w-5 rounded-br-lg border-r-2 border-b-2 border-[#164D86]/35" />
-          </div>
+          </div>}
         </div>
 
         {badge && (
