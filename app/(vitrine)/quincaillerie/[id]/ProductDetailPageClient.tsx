@@ -20,12 +20,26 @@ import {
   Eye
 } from 'lucide-react';
 
-export default function ProductDetailPageClient({ id }: { id: number }) {
+/**
+ * Cache mémoire du navigateur : une fiche déjà vue (ou un produit vu dans une liste)
+ * s'affiche instantanément ; on rafraîchit ensuite en arrière-plan sans écran de chargement.
+ */
+const productCache = new Map<number, Product>();
+const relatedCache = new Map<number, Product[]>();
+
+function rememberProducts(items: Product[]) {
+  for (const p of items) productCache.set(p.id, p);
+}
+
+export default function ProductDetailPageClient({ id, initialProduct }: { id: number; initialProduct?: Product | null }) {
   const router = useRouter();
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = initialProduct ?? productCache.get(id) ?? null;
+  const [product, setProduct] = useState<Product | null>(cached);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>(
+    () => (cached?.category_id ? relatedCache.get(cached.category_id)?.filter((p) => p.id !== id).slice(0, 4) : undefined) ?? []
+  );
+  const [loading, setLoading] = useState(!cached);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -34,32 +48,35 @@ export default function ProductDetailPageClient({ id }: { id: number }) {
       setLoading(false);
       return;
     }
+    let cancelled = false;
 
-    async function loadProductData() {
-      setLoading(true);
+    async function refresh() {
       try {
-        const prodData = await productService.getProduct(id);
+        const prodData = initialProduct ?? await productService.getProduct(id);
+        if (cancelled) return;
+        productCache.set(id, prodData);
         setProduct(prodData);
-        setImageLoaded(false);
 
-        // Charger les produits similaires dans la même catégorie
+        // Produits similaires : depuis le cache si la catégorie a déjà été chargée
         if (prodData.category_id) {
-          const related = await productService.getProducts({
-            category_id: prodData.category_id,
-            size: 5
-          });
-          // Filtrer le produit actuel
-          setRelatedProducts(related.items.filter(item => item.id !== prodData.id).slice(0, 4));
+          let related = relatedCache.get(prodData.category_id);
+          if (!related) {
+            related = (await productService.getProducts({ category_id: prodData.category_id, size: 5 })).items;
+            relatedCache.set(prodData.category_id, related);
+            rememberProducts(related);
+          }
+          if (!cancelled) setRelatedProducts(related.filter((item) => item.id !== prodData.id).slice(0, 4));
         }
       } catch (e) {
         console.error("Erreur de chargement du produit", e);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
 
-    loadProductData();
-  }, [id]);
+    refresh();
+    return () => { cancelled = true; };
+  }, [id, initialProduct]);
 
   if (loading) {
     return (
@@ -143,6 +160,7 @@ export default function ProductDetailPageClient({ id }: { id: number }) {
                     <img
                       src={product.image_url}
                       alt={product.name}
+                      ref={(el) => { if (el?.complete && el.naturalWidth) setImageLoaded(true); }}
                       onLoad={() => setImageLoaded(true)}
                       className={`object-contain w-full h-full max-h-full transition-all duration-500 ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
                         }`}

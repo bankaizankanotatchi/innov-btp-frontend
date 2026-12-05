@@ -2,7 +2,9 @@
  * Lecture côté serveur (RSC) des données publiques de l'API.
  * Revalidation ISR : le contenu ajouté depuis le dashboard apparaît sous 60 s.
  */
+import { cache } from 'react';
 import type { Project } from '@/services/project';
+import type { Product } from '@/services/product';
 import type { GalleryCategory } from '@/services/gallery';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ||
@@ -57,3 +59,7 @@ export function getGalleryFeed({ page = 1, category = '' }: { page?: number; cat
 export function getGalleryCategories(): Promise<GalleryCategory[]> {
   return getJson<GalleryCategory[]>('/api/gallery/categories', []);
 }
+
+/** Fiche produit (ISR 60 s), dédupliquée entre generateMetadata et la page. */
+export const getPublicProduct = cache((id: number): Promise<Product | null> =>
+  getJson<Product | null>(`/api/products/${id}`, null));

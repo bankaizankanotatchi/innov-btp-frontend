@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { productService } from "@/services/product";
+import { getPublicProduct } from "@/lib/public-api";
 import ProductDetailPageClient from "./ProductDetailPageClient";
 
 type Props = {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (isNaN(productId)) return {};
 
   try {
-    const product = await productService.getProduct(productId);
+    const product = await getPublicProduct(productId);
     if (!product) return {};
 
     return {
@@ -43,12 +43,8 @@ export default async function Page({ params }: Props) {
   const productId = Number(id);
   if (isNaN(productId)) return notFound();
 
-  try {
-    const product = await productService.getProduct(productId);
-    if (!product) return notFound();
-  } catch (error) {
-    return notFound();
-  }
+  const product = await getPublicProduct(productId);
+  if (!product) return notFound();
 
-  return <ProductDetailPageClient id={productId} />;
+  return <ProductDetailPageClient key={productId} id={productId} initialProduct={product} />;
 }
