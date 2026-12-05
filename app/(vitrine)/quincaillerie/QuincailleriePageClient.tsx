@@ -315,7 +315,7 @@ export default function QuincailleriePageClient() {
                           ? <ArchBadge tone="ok">Disponible</ArchBadge>
                           : <ArchBadge tone="warn">Rupture</ArchBadge>}
                       >
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-[7fr_3fr] sm:grid-cols-2 gap-2">
                           <Link
                             href={`/contact?product=${encodeURIComponent(product.name)}`}
                             className="bg-[#164D86] hover:bg-[#0f3a66] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
