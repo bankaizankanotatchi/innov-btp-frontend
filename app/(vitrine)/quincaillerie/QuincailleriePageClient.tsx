@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
 import { clientCache } from '@/services/cache';
-import { Search, SlidersHorizontal, Loader2, ShoppingBag, PhoneCall, FileText, X } from 'lucide-react';
+import { Search, SlidersHorizontal, Loader2, ShoppingBag, FileText, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import Pagination from '@/components/ui/Pagination';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 /** Liste des catégories ; la catégorie choisie déplie ses sous-catégories. */
 function CategoryFilter({ categories, category, subcategory, onSelect, compact = false }: {
@@ -324,12 +325,13 @@ export default function QuincailleriePageClient() {
                           </Link>
                           <a
                             href={`https://wa.me/237655118623?text=${whatsappText}`}
+                          aria-label="Commander sur WhatsApp"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="bg-[#2EAA2E] hover:bg-[#238323] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
                           >
-                            <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                            WhatsApp
+                            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                            <span className="hidden sm:inline">WhatsApp</span>
                           </a>
                         </div>
                       </ProductArchCard>

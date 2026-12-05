@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { productService, Product } from '@/services/product';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import {
   ArrowLeft,
@@ -319,12 +320,13 @@ export default function ProductDetailPageClient({ id, initialProduct }: { id: nu
                       </Link>
                       <a
                         href={`https://wa.me/237655118623?text=${itemWhatsappText}`}
+                          aria-label="Commander sur WhatsApp"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="bg-[#2EAA2E] hover:bg-[#238323] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
                       >
-                        <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                        WhatsApp
+                        <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                        <span className="hidden sm:inline">WhatsApp</span>
                       </a>
                     </div>
                   </ProductArchCard>
