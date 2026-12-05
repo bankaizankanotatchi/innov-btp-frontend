@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { productService, Product } from '@/services/product';
+import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import {
   ArrowLeft,
   ShoppingBag,
@@ -276,74 +277,46 @@ export default function ProductDetailPageClient({ id }: { id: number }) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-10 pt-3">
               {relatedProducts.map((item) => {
                 const itemWhatsappText = encodeURIComponent(
                   `Bonjour, je souhaite commander ou obtenir des informations complémentaires sur le produit "${item.name}" (Prix: ${item.price.toLocaleString('fr-FR')} FCFA) vu sur Innov-BTP.`
                 );
                 return (
-                  <div
+                  <ProductArchCard
                     key={item.id}
-                    className="bg-white rounded-xl border border-slate-100 hover:border-[#1A2B5F]/20 transition-all duration-300 flex flex-col group overflow-hidden"
+                    product={item}
+                    href={`/quincaillerie/${item.id}`}
+                    onImageClick={() => router.push(`/quincaillerie/${item.id}`)}
+                    badge={item.stock > 0
+                      ? <ArchBadge tone="ok">Disponible</ArchBadge>
+                      : <ArchBadge tone="warn">Rupture</ArchBadge>}
+                    cornerAction={
+                      <Link href={`/quincaillerie/${item.id}`} aria-label={`Voir ${item.name}`}
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FBC12A] text-[#0D1B2A] shadow-md ring-2 ring-white transition-transform duration-150 ease-out active:scale-[0.94]">
+                        <Eye className="h-4 w-4" />
+                      </Link>
+                    }
                   >
-                    {/* Image Container */}
-                    <div
-                      onClick={() => item.image_url && router.push(`/quincaillerie/${item.id}`)}
-                      className={`relative aspect-square w-full bg-white flex items-center justify-center p-3 sm:p-5 overflow-hidden ${item.image_url ? 'cursor-pointer' : ''
-                        }`}
-                    >
-                      {item.image_url ? (
-                        <img
-                          src={item.image_url}
-                          alt={item.name}
-                          className="object-contain w-full h-full max-h-full transition-transform duration-500 group-hover:scale-106"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="flex flex-col items-center justify-center text-slate-350">
-                          <ShoppingBag className="w-8 h-8 stroke-[1.2]" />
-                        </div>
-                      )}
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link
+                        href={`/contact?product=${encodeURIComponent(item.name)}`}
+                        className="bg-[#164D86] hover:bg-[#0f3a66] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
+                      >
+                        <FileText className="w-3.5 h-3.5 shrink-0" />
+                        Devis
+                      </Link>
+                      <a
+                        href={`https://wa.me/237655118623?text=${itemWhatsappText}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-[#2EAA2E] hover:bg-[#238323] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
+                      >
+                        <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                        WhatsApp
+                      </a>
                     </div>
-
-                    {/* Content */}
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        {/* Title & Eye Link */}
-                        <Link href={`/quincaillerie/${item.id}`} className="flex items-center justify-between gap-2 group/title mb-1.5">
-                          <h3
-                            className="font-bold text-slate-800 text-xs sm:text-sm hover:text-[#1A2B5F] group-hover/title:text-[#1A2B5F] transition-colors duration-200 line-clamp-1 cursor-pointer"
-                          >
-                            {item.name}
-                          </h3>
-                          <Eye className="w-3.5 h-3.5 text-slate-400 hover:text-[#1A2B5F] group-hover/title:text-[#1A2B5F] transition-colors shrink-0" />
-                        </Link>
-                        {/* Price */}
-                        <div className="text-slate-900 font-extrabold text-xs sm:text-sm mt-1 text-[#1A2B5F]">
-                          {item.price.toLocaleString('fr-FR')} <span className="text-[9px] font-bold text-[#2EAA2E]">FCFA</span>
-                        </div>
-                      </div>
-
-                      {/* Devis / WhatsApp Grid */}
-                      <div className="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-slate-100">
-                        <Link
-                          href={`/contact?product=${encodeURIComponent(item.name)}`}
-                          className="bg-[#1A2B5F] hover:bg-[#132047] text-white text-center font-bold py-2 rounded-lg text-[9px] sm:text-[10px] flex items-center justify-center gap-1 transition"
-                        >
-                          Devis
-                        </Link>
-                        <a
-                          href={`https://wa.me/237655118623?text=${itemWhatsappText}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bg-[#2EAA2E] hover:bg-[#238323] text-white text-center font-bold py-2 rounded-lg text-[9px] sm:text-[10px] flex items-center justify-center gap-1 transition"
-                        >
-                          WA
-                        </a>
-                      </div>
-                    </div>
-
-                  </div>
+                  </ProductArchCard>
                 );
               })}
             </div>
