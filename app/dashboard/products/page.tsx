@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Pagination from '@/components/ui/Pagination';
 import Link from 'next/link';
-import { productService, Product } from '@/services/product';
+import { productService, Product, shownPrice, priceSettingService, type PriceMode } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
 import { toast } from 'react-toastify';
 import { clientCache } from '@/services/cache';
@@ -43,6 +43,8 @@ export default function ProductsManagement() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [priceMode, setPriceMode] = useState<PriceMode | null>(null);
+  const [savingPriceMode, setSavingPriceMode] = useState(false);
 
   const loadData = async () => {
     const cachedProducts = clientCache.get<Product[]>('admin-products');
@@ -72,7 +74,26 @@ export default function ProductsManagement() {
     }
   };
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => {
+    loadData();
+    priceSettingService.get().then((r) => setPriceMode(r.price_mode)).catch(() => setPriceMode('1'));
+  }, []);
+
+  const changePriceMode = async (mode: PriceMode) => {
+    if (mode === priceMode || savingPriceMode) return;
+    setSavingPriceMode(true);
+    try {
+      await priceSettingService.set(mode);
+      setPriceMode(mode);
+      clientCache.invalidate('admin-products');
+      await loadData();
+      toast.success(`Le site affiche maintenant le Prix ${mode} de chaque produit`);
+    } catch (error: any) {
+      toast.error(error.message || 'Impossible de changer le prix affiché');
+    } finally {
+      setSavingPriceMode(false);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -239,6 +260,29 @@ export default function ProductsManagement() {
         </div>
       </div>
 
+      {/* ── Prix affiché sur le site ── */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80">
+        <div>
+          <p className="text-xs font-bold text-slate-800">Prix affiché sur le site</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">S&apos;applique à tous les produits. Si le prix choisi manque, l&apos;autre est utilisé ; sinon 0.</p>
+        </div>
+        <div role="radiogroup" aria-label="Prix affiché sur le site" className="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1 w-full lg:w-auto">
+          {(['1', '2'] as PriceMode[]).map((mode) => {
+            const active = priceMode === mode;
+            return (
+              <button key={mode} type="button" role="radio" aria-checked={active}
+                disabled={priceMode === null || savingPriceMode}
+                onClick={() => changePriceMode(mode)}
+                className={`flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-[background-color,color,transform] active:scale-[0.97] cursor-pointer disabled:cursor-wait ${active ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-800'}`}>
+                {savingPriceMode && !active ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                Afficher le Prix {mode}
+                <span className="hidden sm:inline font-normal text-[10px] text-slate-400">(sinon Prix {mode === '1' ? '2' : '1'})</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* ── Contenu ── */}
       {loading ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 flex flex-col items-center justify-center py-20">
@@ -290,8 +334,10 @@ export default function ProductsManagement() {
                       {product.subcategory && <span className="block text-[11px] text-slate-500 mt-1">› {product.subcategory.name}</span>}
                     </td>
                     <td className="px-6 py-4 text-right font-bold text-slate-900">
-                      {product.price.toLocaleString('fr-FR')}
-                      {product.price_2 != null && <span className="block text-[10px] font-medium text-slate-500">Prix 2 : {product.price_2.toLocaleString('fr-FR')}</span>}
+                      {shownPrice(product).toLocaleString('fr-FR')}
+                      <span className="block text-[10px] font-medium text-slate-500 whitespace-nowrap">
+                        P1 : {product.price ? product.price.toLocaleString('fr-FR') : '—'} · P2 : {product.price_2 ? product.price_2.toLocaleString('fr-FR') : '—'}
+                      </span>
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>

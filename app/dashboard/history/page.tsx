@@ -13,12 +13,19 @@ const ENTITY_LABELS: Record<string, string> = {
   project: 'Projet',
   gallery_photo: 'Photo galerie',
   gallery_category: 'Catégorie galerie',
+  subcategory: 'Sous-catégorie',
+  setting: 'Réglage du site',
 };
 
 const FIELD_LABELS: Record<string, string> = {
   name: 'Nom',
   description: 'Description',
-  price: 'Prix',
+  price: 'Prix 1',
+  price_2: 'Prix 2',
+  price_mode: 'Prix affiché',
+  reference: 'Code article',
+  subcategory: 'Sous-catégorie',
+  subcategory_id: 'Sous-catégorie',
   stock: 'Stock',
   image_url: 'Image',
   category_id: 'Catégorie',

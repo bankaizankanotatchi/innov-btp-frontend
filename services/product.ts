@@ -17,6 +17,8 @@ export interface Product {
   subcategory_id?: number | null;
   reference?: string | null;
   price_2?: number | null;
+  /** Prix montré aux clients selon le réglage « Prix 1 / Prix 2 » (calculé par l'API). */
+  display_price?: number;
   is_active: boolean;
   category?: Category | null;
   subcategory?: SubcategoryRef | null;
@@ -102,4 +104,20 @@ export const productService = {
       body: formData,
     });
   }
+};
+
+/** Prix à afficher au client (repli sur le prix 1 si l'API ne l'a pas calculé). */
+export function shownPrice(p: Pick<Product, 'price' | 'display_price'>): number {
+  return p.display_price ?? p.price ?? 0;
+}
+
+export type PriceMode = '1' | '2';
+
+export const priceSettingService = {
+  get(): Promise<{ price_mode: PriceMode }> {
+    return apiFetch('/api/settings/price-mode', { method: 'GET', skipAuth: true });
+  },
+  set(price_mode: PriceMode): Promise<{ price_mode: PriceMode }> {
+    return apiFetch('/api/settings/price-mode', { method: 'PUT', body: JSON.stringify({ price_mode }) });
+  },
 };

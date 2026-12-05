@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShoppingBag } from 'lucide-react';
-import type { Product } from '@/services/product';
+import { shownPrice, type Product } from '@/services/product';
 
 /**
  * Carte produit « en arche » (site public et dashboard).
@@ -86,7 +86,7 @@ export default function ProductArchCard({
         ) : name}
 
         <p className="mt-2 inline-flex items-baseline gap-1 rounded-full bg-[#0D1B2A] px-3 py-1 text-white tabular-nums">
-          <span className="text-sm sm:text-[15px] font-bold">{product.price.toLocaleString('fr-FR')}</span>
+          <span className="text-sm sm:text-[15px] font-bold">{shownPrice(product).toLocaleString('fr-FR')}</span>
           <span className="text-[10px] font-medium text-[#FBC12A]">FCFA</span>
         </p>
 

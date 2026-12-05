@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { productService, Product } from '@/services/product';
+import { productService, Product, shownPrice } from '@/services/product';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import {
@@ -108,7 +108,7 @@ export default function ProductDetailPageClient({ id, initialProduct }: { id: nu
   }
 
   const whatsappText = encodeURIComponent(
-    `Bonjour, je souhaite commander ou obtenir des informations complémentaires sur le produit "${product.name}" (Prix: ${product.price.toLocaleString('fr-FR')} FCFA) vu sur Innov-BTP.`
+    `Bonjour, je souhaite commander ou obtenir des informations complémentaires sur le produit "${product.name}" (Prix: ${shownPrice(product).toLocaleString('fr-FR')} FCFA) vu sur Innov-BTP.`
   );
 
   return (
@@ -210,7 +210,7 @@ export default function ProductDetailPageClient({ id, initialProduct }: { id: nu
                     Tarif Unitaire
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-[#1A2B5F] flex items-baseline gap-1">
-                    {product.price.toLocaleString('fr-FR')}
+                    {shownPrice(product).toLocaleString('fr-FR')}
                     <span className="text-sm font-bold text-[#2EAA2E]">FCFA</span>
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export default function ProductDetailPageClient({ id, initialProduct }: { id: nu
             <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-10 pt-3">
               {relatedProducts.map((item) => {
                 const itemWhatsappText = encodeURIComponent(
-                  `Bonjour, je souhaite commander ou obtenir des informations complémentaires sur le produit "${item.name}" (Prix: ${item.price.toLocaleString('fr-FR')} FCFA) vu sur Innov-BTP.`
+                  `Bonjour, je souhaite commander ou obtenir des informations complémentaires sur le produit "${item.name}" (Prix: ${shownPrice(item).toLocaleString('fr-FR')} FCFA) vu sur Innov-BTP.`
                 );
                 return (
                   <ProductArchCard
