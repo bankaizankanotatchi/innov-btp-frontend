@@ -212,16 +212,16 @@ export default function ProductsManagement() {
             onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl text-xs outline-none transition-all placeholder-slate-400 text-slate-800 font-medium" />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value as typeof statusFilter); setPage(1); }}
             aria-label="Filtrer par statut"
-            className="bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl py-2.5 px-3 text-xs font-semibold text-slate-700 outline-none cursor-pointer">
+            className="min-w-0 flex-1 sm:flex-none bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl py-2.5 px-3 text-xs font-semibold text-slate-700 outline-none cursor-pointer">
             <option value="all">Tous les produits ({products.length})</option>
             <option value="active">Visibles ({products.length - hiddenCount})</option>
             <option value="hidden">Masqués ({hiddenCount})</option>
           </select>
           {/* Toggle vue */}
-          <div className="flex items-center bg-slate-100 rounded-xl p-1 gap-0.5">
+          <div className="flex shrink-0 items-center bg-slate-100 rounded-xl p-1 gap-0.5">
             <button onClick={() => setViewMode('table')} title="Vue tableau"
               className={`p-2 rounded-lg transition ${viewMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-400 hover:text-slate-600'}`}>
               <LayoutList className="w-4 h-4" />
@@ -232,10 +232,9 @@ export default function ProductsManagement() {
             </button>
           </div>
           <button onClick={handleOpenAdd}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
             <Plus className="w-4 h-4" />
-            <span className="hidden sm:inline">Ajouter un produit</span>
-            <span className="sm:hidden">Ajouter</span>
+            Ajouter un produit
           </button>
         </div>
       </div>
