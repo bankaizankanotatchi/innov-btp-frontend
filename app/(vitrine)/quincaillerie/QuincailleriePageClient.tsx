@@ -7,27 +7,8 @@ import { categoryService, Category } from '@/services/category';
 import { clientCache } from '@/services/cache';
 import { Search, SlidersHorizontal, Loader2, ShoppingBag, PhoneCall, FileText, X, Eye } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-
-function ProductImage({ src, alt }: { src: string; alt: string }) {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      {!loaded && (
-        <div className="absolute inset-0 bg-slate-50 flex items-center justify-center">
-          <ShoppingBag className="w-12 h-12 text-[#1A2B5F]/10 stroke-[1.2]" />
-        </div>
-      )}
-      <img
-        src={src}
-        alt={alt}
-        onLoad={() => setLoaded(true)}
-        className={`object-contain w-full h-full max-h-full transition-all duration-500 group-hover:scale-106 ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-          }`}
-        loading="lazy"
-      />
-    </div>
-  );
-}
+import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
+import Pagination from '@/components/ui/Pagination';
 
 /** Liste des catégories ; la catégorie choisie déplie ses sous-catégories. */
 function CategoryFilter({ categories, category, subcategory, onSelect, compact = false }: {
@@ -260,7 +241,7 @@ export default function QuincailleriePageClient() {
           </aside>
 
           {/* Section Principale */}
-          <div className="flex-1 space-y-6">
+          <div className="flex-1 min-w-0 space-y-6">
 
             {/* Barre de Recherche et Bouton Filtres Mobile */}
             <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col sm:flex-row gap-4 items-center justify-between">
@@ -319,137 +300,54 @@ export default function QuincailleriePageClient() {
             ) : (
               <div>
                 <div
-                  className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6"
+                  className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-10 pt-3"
                 >
                   {products.map((product) => {
                     const whatsappText = `Bonjour,%20je%20souhaite%20obtenir%20des%20informations%20et%20acheter%20le%20produit%20"${product.name}"%20sur%20Innov-BTP.`;
                     return (
-                      <div
+                      <ProductArchCard
                         key={product.id}
-                        className="bg-white rounded-xl border border-slate-100 hover:border-[#1A2B5F]/20 hover:shadow-xl hover:shadow-[#1A2B5F]/5 transition-all duration-300 flex flex-col group overflow-hidden"
+                        product={product}
+                        href={`/quincaillerie/${product.id}`}
+                        onImageClick={product.image_url ? () => setActiveImage(product.image_url!) : undefined}
+                        badge={product.stock > 0
+                          ? <ArchBadge tone="ok">Disponible</ArchBadge>
+                          : <ArchBadge tone="warn">Rupture</ArchBadge>}
+                        cornerAction={
+                          <Link href={`/quincaillerie/${product.id}`} aria-label={`Voir ${product.name}`}
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FBC12A] text-[#0D1B2A] shadow-md ring-2 ring-white transition-transform duration-150 ease-out active:scale-[0.94]">
+                            <Eye className="h-4 w-4" />
+                          </Link>
+                        }
                       >
-                        {/* Image Container with Subtle Background */}
-                        <div
-                          onClick={() => product.image_url && setActiveImage(product.image_url)}
-                          className={`relative aspect-square w-full bg-white flex items-center justify-center p-3 sm:p-5 overflow-hidden ${product.image_url ? 'cursor-zoom-in' : ''}`}
-                        >
-                          {product.image_url ? (
-                            <ProductImage
-                              src={product.image_url}
-                              alt={product.name}
-                            />
-                          ) : (
-                            <div className="flex flex-col items-center justify-center text-slate-350">
-                              <ShoppingBag className="w-8 h-8 sm:w-12 sm:h-12 stroke-[1.2]" />
-                              <span className="text-[8px] sm:text-[10px] uppercase font-bold mt-1">Aucun visuel</span>
-                            </div>
-                          )}
-
-                          {/* Tag Catégorie - Bottom Left (Floating) */}
-                          {product.category && (
-                            <span className="absolute bottom-3 left-3 bg-white/95 border border-slate-200 text-[#1A2B5F] text-[8px] sm:text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
-                              {product.category.name}
-                            </span>
-                          )}
-
-                          {/* Tag Stock - Top Right (Floating) */}
-                          <span className={`absolute top-3 right-3 text-[8px] sm:text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide border shadow-xs ${product.stock > 0
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
-                            : 'bg-red-50 text-red-655 border-red-100'
-                            }`}>
-                            {product.stock > 0 ? `Disponible` : 'Rupture'}
-                          </span>
+                        <div className="grid grid-cols-2 gap-2">
+                          <Link
+                            href={`/contact?product=${encodeURIComponent(product.name)}`}
+                            className="bg-[#164D86] hover:bg-[#0f3a66] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
+                          >
+                            <FileText className="w-3.5 h-3.5 shrink-0" />
+                            Devis
+                          </Link>
+                          <a
+                            href={`https://wa.me/237655118623?text=${whatsappText}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-[#2EAA2E] hover:bg-[#238323] text-white font-semibold py-2 rounded-full text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
+                          >
+                            <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                            WhatsApp
+                          </a>
                         </div>
-
-                        {/* Infos Container */}
-                        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                          <div>
-                            {/* Title */}
-                            <Link href={`/quincaillerie/${product.id}`} className="flex items-center justify-between gap-2 group/title mb-1.5">
-                              <h3 className="font-bold text-slate-800 text-sm sm:text-base hover:text-[#1A2B5F] group-hover/title:text-[#1A2B5F] transition-colors duration-200 line-clamp-1 cursor-pointer">
-                                {product.name}
-                              </h3>
-                              <Eye className="w-4 h-4 text-slate-400 hover:text-[#1A2B5F] group-hover/title:text-[#1A2B5F] transition-colors shrink-0" />
-                            </Link>
-                            {/* Description: Limité à 60 caractères */}
-                            <p className="text-slate-400 text-[10px] sm:text-xs leading-normal line-clamp-1 min-h-[1.2rem]">
-                              {product.description && product.description.trim() ? (
-                                product.description.length > 60
-                                  ? `${product.description.slice(0, 60)}...`
-                                  : product.description
-                              ) : ""}
-                            </p>
-                          </div>
-
-                          {/* Prix & Boutons */}
-                          <div className="mt-4 pt-3 border-t border-slate-100">
-                            <div className="flex items-baseline justify-between mb-3.5">
-                              <span className="text-[9px] text-slate-455 font-semibold uppercase tracking-wider">Tarif</span>
-                              <span className="text-base sm:text-lg font-black text-[#1A2B5F]">
-                                {product.price.toLocaleString('fr-FR')} <span className="text-[10px] font-bold text-[#2EAA2E]">FCFA</span>
-                              </span>
-                            </div>
-
-                            {/* Grid Boutons */}
-                            <div className="grid grid-cols-2 gap-2">
-                              {/* Bouton Devis */}
-                              <Link
-                                href={`/contact?product=${encodeURIComponent(product.name)}`}
-                                className="bg-[#1A2B5F] hover:bg-[#132047] text-white text-center font-bold py-2 px-1.5 sm:py-2.5 rounded-lg text-[10px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 transition-all duration-300 cursor-pointer active:scale-[0.98]"
-                              >
-                                <FileText className="w-3.5 h-3.5 shrink-0" />
-                                <span className="hidden sm:inline">Devis</span>
-                              </Link>
-
-                              {/* Bouton WhatsApp */}
-                              <a
-                                href={`https://wa.me/237655118623?text=${whatsappText}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-[#2EAA2E] hover:bg-[#238323] text-white text-center font-bold py-2 px-1.5 sm:py-2.5 rounded-lg text-[10px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 transition-all duration-300 cursor-pointer active:scale-[0.98]"
-                              >
-                                <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                                <span className="hidden sm:inline">WhatsApp</span>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      </ProductArchCard>
                     );
                   })}
                 </div>
 
                 {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="flex items-center justify-center gap-2 mt-12">
-                    <button
-                      onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      disabled={page === 1}
-                      className="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent text-xs font-semibold cursor-pointer"
-                    >
-                      Précédent
-                    </button>
-                    {Array.from({ length: totalPages }).map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setPage(idx + 1)}
-                        className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${page === idx + 1
-                          ? 'bg-[#164D86] text-white shadow-md'
-                          : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
-                          }`}
-                      >
-                        {idx + 1}
-                      </button>
-                    ))}
-                    <button
-                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                      disabled={page === totalPages}
-                      className="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent text-xs font-semibold cursor-pointer"
-                    >
-                      Suivant
-                    </button>
-                  </div>
-                )}
+                <div className="mt-12">
+                  <Pagination page={page} pages={totalPages} tone="site"
+                    onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+                </div>
               </div>
             )}
           </div>

@@ -7,6 +7,7 @@ import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
 import { toast } from 'react-toastify';
 import { clientCache } from '@/services/cache';
+import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import {
   Plus, Edit, Trash2, Upload, Search, X, Loader2,
   Image as ImageIcon, CheckCircle, XCircle, Eye,
@@ -324,54 +325,39 @@ export default function ProductsManagement() {
         </div>
       ) : (
         /* ── VUE CARTE ── */
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-8 md:gap-x-4 pt-3">
           {pagedProducts.map((product) => (
-            <div key={product.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group hover:border-indigo-200 transition-all">
-              {/* Image */}
-              <div onClick={() => product.image_url && setLightboxImage(product.image_url)}
-                className={`relative aspect-square w-full bg-white flex items-center justify-center p-3 overflow-hidden border-b border-slate-100 ${product.image_url ? 'cursor-zoom-in' : ''}`}>
-                {product.image_url
-                  ? <img src={product.image_url} alt={product.name} className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105" />
-                  : <ImageIcon className="w-10 h-10 text-slate-200" />}
-                {!product.is_active && (
-                  <span className="absolute top-2 left-2 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">Masqué</span>
-                )}
+            <ProductArchCard
+              key={product.id}
+              product={product}
+              muted={!product.is_active}
+              onImageClick={product.image_url ? () => setLightboxImage(product.image_url!) : undefined}
+              badge={!product.is_active
+                ? <ArchBadge tone="muted">Masqué</ArchBadge>
+                : product.stock > 0
+                  ? <ArchBadge tone="ok">{product.stock} en stock</ArchBadge>
+                  : <ArchBadge tone="warn">Rupture</ArchBadge>}
+              cornerAction={
+                <button onClick={() => handleOpenEdit(product)} aria-label={`Modifier ${product.name}`}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FBC12A] text-[#0D1B2A] shadow-md ring-2 ring-white transition-transform duration-150 ease-out active:scale-[0.94] cursor-pointer">
+                  <Edit className="h-4 w-4" />
+                </button>
+              }
+            >
+              {product.reference && (
+                <p className="mb-2 text-[10px] font-mono text-slate-400">Code {product.reference}</p>
+              )}
+              <div className="flex items-center gap-1.5">
+                <button onClick={() => handleOpenEdit(product)}
+                  className="flex-1 py-2 text-[11px] font-semibold bg-[#164D86] hover:bg-[#0f3a66] text-white rounded-full transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer">
+                  <Edit className="w-3 h-3" /> Modifier
+                </button>
+                <button onClick={() => handleDelete(product.id, product.name)} aria-label={`Supprimer ${product.name}`}
+                  className="h-8 w-8 flex items-center justify-center rounded-full border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer">
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
               </div>
-              {/* Infos */}
-              <div className="p-3 flex-1 flex flex-col justify-between gap-2">
-                <div>
-                  <p className="font-bold text-slate-900 text-xs line-clamp-1">{product.name}</p>
-                  {product.category && (
-                    <span className="inline-block mt-0.5 text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold uppercase">
-                      {product.category.name}{product.subcategory ? ` › ${product.subcategory.name}` : ''}
-                    </span>
-                  )}
-                  {product.description && (
-                    <p className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
-                  )}
-                  <div className="flex items-center justify-between mt-1.5 gap-2">
-                    <p className="font-extrabold text-indigo-700 text-sm">
-                      {product.price.toLocaleString('fr-FR')} <span className="text-[9px] font-bold text-slate-400">FCFA</span>
-                    </p>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${product.stock > 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'}`}>
-                      {product.stock > 0 ? `${product.stock} en stock` : 'Rupture'}
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1 pt-2 border-t border-slate-100">
-                  <button onClick={() => handleOpenEdit(product)}
-                    className="flex-1 py-1.5 text-[10px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
-                    <Edit className="w-3 h-3" /> Modifier
-                  </button>
-                  <button onClick={() => handleDelete(product.id, product.name)}
-                    className="p-1.5 hover:bg-rose-50 rounded-lg text-slate-400 hover:text-rose-600 transition cursor-pointer">
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
+            </ProductArchCard>
           ))}
         </div>
       )}
