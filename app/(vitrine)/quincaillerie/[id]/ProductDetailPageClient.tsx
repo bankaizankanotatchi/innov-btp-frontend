@@ -17,7 +17,6 @@ import {
   Award,
   Sparkles,
   Loader2,
-  Eye
 } from 'lucide-react';
 
 /**
@@ -309,12 +308,6 @@ export default function ProductDetailPageClient({ id, initialProduct }: { id: nu
                     badge={item.stock > 0
                       ? <ArchBadge tone="ok">Disponible</ArchBadge>
                       : <ArchBadge tone="warn">Rupture</ArchBadge>}
-                    cornerAction={
-                      <Link href={`/quincaillerie/${item.id}`} aria-label={`Voir ${item.name}`}
-                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FBC12A] text-[#0D1B2A] shadow-md ring-2 ring-white transition-transform duration-150 ease-out active:scale-[0.94]">
-                        <Eye className="h-4 w-4" />
-                      </Link>
-                    }
                   >
                     <div className="grid grid-cols-2 gap-2">
                       <Link

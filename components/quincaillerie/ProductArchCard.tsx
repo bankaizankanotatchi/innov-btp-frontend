@@ -46,7 +46,7 @@ export default function ProductArchCard({
       <div className="relative p-2.5">
         <div
           onClick={onImageClick}
-          className={`relative aspect-[4/5] w-full overflow-hidden rounded-t-[calc(50cqw-10px)] rounded-b-2xl bg-gradient-to-b from-[#EAF1F8] to-[#F7FAFD] ${onImageClick ? 'cursor-zoom-in' : ''}`}
+          className={`relative aspect-[4/5] w-full overflow-hidden rounded-t-[calc(50cqw-10px)] rounded-b-2xl bg-gradient-to-b from-[#EAF1F8] to-[#F7FAFD] ${onImageClick ? 'z-10 cursor-zoom-in' : ''}`}
         >
           {product.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -81,7 +81,8 @@ export default function ProductArchCard({
       {/* Infos */}
       <div className="flex flex-1 flex-col items-center px-3 sm:px-4 pb-4 pt-1 text-center">
         {href ? (
-          <Link href={href} className="hover:opacity-80 transition-opacity">{name}</Link>
+          // Lien « étiré » : toute la carte (zones blanches comprises) ouvre la fiche
+          <Link href={href} className="hover:opacity-80 transition-opacity after:absolute after:inset-0 after:rounded-[inherit] after:content-['']">{name}</Link>
         ) : name}
 
         <p className="mt-2 inline-flex items-baseline gap-1 rounded-full bg-[#0D1B2A] px-3 py-1 text-white tabular-nums">
@@ -96,7 +97,7 @@ export default function ProductArchCard({
           <p className="mt-1 text-[11px] sm:text-xs leading-relaxed text-slate-400 line-clamp-2">{product.description}</p>
         )}
 
-        {children && <div className="mt-auto w-full pt-3">{children}</div>}
+        {children && <div className="relative z-10 mt-auto w-full pt-3">{children}</div>}
       </div>
     </article>
     </div>

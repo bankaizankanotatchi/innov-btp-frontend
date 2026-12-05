@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { productService, Product } from '@/services/product';
 import { categoryService, Category } from '@/services/category';
 import { clientCache } from '@/services/cache';
-import { Search, SlidersHorizontal, Loader2, ShoppingBag, PhoneCall, FileText, X, Eye } from 'lucide-react';
+import { Search, SlidersHorizontal, Loader2, ShoppingBag, PhoneCall, FileText, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductArchCard, { ArchBadge } from '@/components/quincaillerie/ProductArchCard';
 import Pagination from '@/components/ui/Pagination';
@@ -313,12 +313,6 @@ export default function QuincailleriePageClient() {
                         badge={product.stock > 0
                           ? <ArchBadge tone="ok">Disponible</ArchBadge>
                           : <ArchBadge tone="warn">Rupture</ArchBadge>}
-                        cornerAction={
-                          <Link href={`/quincaillerie/${product.id}`} aria-label={`Voir ${product.name}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FBC12A] text-[#0D1B2A] shadow-md ring-2 ring-white transition-transform duration-150 ease-out active:scale-[0.94]">
-                            <Eye className="h-4 w-4" />
-                          </Link>
-                        }
                       >
                         <div className="grid grid-cols-2 gap-2">
                           <Link
